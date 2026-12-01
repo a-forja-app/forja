@@ -9,6 +9,13 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `supabase.js`: supabase-js 2.45.4 (UMD) incluído localmente.
 - `sw.js`: service worker (rede primeiro, cópia em cache como reserva). Aumente `VERSION` ao trocar ícones ou arquivos do shell.
 - `supabase/schema.sql`: tabelas `states` (progresso privado) e `players` (ficha pública), regras RLS, grants e bucket `checkins` para fotos.
+- `supabase/pilot.sql`: piloto — `events` (registro de uso via `track()`), `feedback` (sugestões, pesquisa semanal, interesse no Pro), `admins`,
+  funções `pilot_activity`/`pilot_days` (métricas só para admins) e `delete_my_account`. Rode depois do schema.sql.
+
+## Piloto
+- O painel do piloto aparece em Perfil só para quem está na tabela `admins`.
+- Eventos: use `track(tipo, props)`; são enviados em lote. `day_closed` resume cada dia fechado (água, treino, refeições, XP).
+- Retenção no painel usa janelas já encerradas (dia 1, dias 7–13, dias 30–36) a partir do primeiro evento de cada jogador.
 
 ## Regras importantes
 - Use só caminhos relativos: o site vive em `/forja/`, não na raiz do domínio.

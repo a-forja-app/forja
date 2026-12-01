@@ -311,6 +311,48 @@ td.r,th.r{text-align:right}
 .code{font-family:var(--display);font-weight:900;font-style:italic;font-size:28px;letter-spacing:.08em}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ink);color:var(--on-ink);border-radius:16px;padding:12px 14px 12px 18px;font-weight:600;font-size:14px}
 .banner .btn{background:var(--accent);color:var(--on-accent)}
+/* piloto: modais, tutorial, painel */
+textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:10px 12px;width:100%;min-height:88px;resize:vertical}
+textarea:focus{border-color:var(--accent);outline:none}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.modal{position:fixed;inset:0;z-index:50;background:#0008;display:flex;align-items:flex-end;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:640px){.modal{align-items:center}}
+.sheet{background:var(--surface);border-radius:24px;width:100%;max-width:520px;max-height:100%;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px #0005}
+.sheet h3{font-size:22px}
+.sheet p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55}
+.sheet h4{margin:4px 0 0;font-size:14px}
+.slide-art{display:flex;justify-content:center;align-items:flex-end;gap:10px;background:linear-gradient(180deg,var(--stage-warm-a),var(--stage-warm-b));border-radius:18px;padding:14px 10px 0;min-height:170px}
+.slide-art svg{height:150px;width:auto}
+.slide-art .big{font-family:var(--display);font-weight:900;font-style:italic;font-size:44px;align-self:center;color:var(--accent)}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:all .2s}
+.dots i.on{width:20px;background:var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:left;justify-content:flex-start}
+.opts button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.procard{background:linear-gradient(135deg,#16181E,#2a1810);color:#fff;border:0}
+.procard .note{color:#ffffffb3}
+.procard h2 span{color:#FF8A4C}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi b{font-family:var(--display);font-weight:800;font-style:italic;font-size:28px;line-height:1.1}
+.kpi small{font-size:12px;color:var(--muted)}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;width:max-content}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.good{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.st.mid{color:#B7791F;background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.st.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.st.na{color:var(--muted);background:var(--surface2)}
+.chartbox{position:relative}
+.dau{display:block;width:100%;height:auto}.dau .bar{fill:var(--accent)} .dau .bar:hover,.dau .bar.hl{fill:color-mix(in srgb,var(--accent) 75%,var(--ink))}
+.dau .gl{stroke:var(--line)} .dau .tx{fill:var(--muted);font-size:11px;font-family:var(--body)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--on-ink);font-size:12.5px;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%)}
+.hbar{height:8px;border-radius:99px;background:var(--accent);min-width:2px}
+.fbl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fbl li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.fbl li:first-child{border-top:0}
+.fbl small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(30px)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
@@ -374,7 +416,18 @@ td.r,th.r{text-align:right}
       <p class="note" style="margin:0;font-size:13px">Já criou sua conta antes? Use <b>Entrar</b> com o mesmo e-mail e senha. No iPhone, o app instalado pede login uma vez, separado do Safari.</p>
       <p class="note" id="aMsg" style="margin:0;font-size:13.5px" hidden></p>
       <div class="row"><button class="btn primary" id="aLogin" style="flex:1">Entrar</button><button class="btn" id="aSignup" style="flex:1">Criar conta</button></div>
+      <div class="row" style="justify-content:center"><button class="linkbtn" id="aForgot">Esqueci minha senha</button></div>
       <button class="btn ghost sm" id="aLocal">Usar sem conta (fica só neste aparelho)</button>
+    </div>
+  </section>
+
+  <section id="recoverView" class="auth" hidden>
+    <div class="card stack" style="gap:16px">
+      <div><h2 style="font-size:24px">Criar nova senha</h2><p class="note" style="margin:6px 0 0;font-size:14px">Escolha uma senha nova para a sua conta.</p></div>
+      <div class="field"><label class="label" for="rPass">Nova senha</label><input type="password" id="rPass" autocomplete="new-password" minlength="6"></div>
+      <div class="field"><label class="label" for="rPass2">Repita a nova senha</label><input type="password" id="rPass2" autocomplete="new-password" minlength="6"></div>
+      <p class="note" id="rMsg" style="margin:0;font-size:13.5px" hidden></p>
+      <button class="btn primary" id="rSave">Salvar nova senha</button>
     </div>
   </section>
 
@@ -453,6 +506,7 @@ td.r,th.r{text-align:right}
 
       <!-- HOJE -->
       <div id="tab-hoje" class="col">
+        <div class="card stack" id="surveyCard" hidden></div>
         <div class="card stack">
           <div class="ch"><div class="tile w"><span data-ic="drop"></span></div><h2>Água</h2><span class="note" id="waterCalc"></span></div>
           <div class="water">
@@ -563,6 +617,26 @@ td.r,th.r{text-align:right}
           <p class="note" style="margin:0;font-size:14px" id="acctTxt"></p>
           <div class="row" id="acctBtns"></div>
         </div>
+        <div class="card stack" id="adminCard" hidden>
+          <div class="ch"><div class="tile a"><span data-ic="chart"></span></div><h2>Painel do piloto</h2></div>
+          <p class="note" style="margin:0;font-size:14px">Só você vê isto. Retenção, uso por função, respostas da pesquisa e sugestões de todos os jogadores.</p>
+          <div><button class="btn primary" id="adminOpen">Abrir painel</button></div>
+        </div>
+        <div class="card stack procard" id="proCard">
+          <div class="ch"><div class="tile" style="background:#ffffff1a;color:#FF8A4C"><span data-ic="flame"></span></div><h2>Forja <span>Pro</span></h2></div>
+          <p class="note" style="margin:0;font-size:14px">Em breve: plano de treino montado para você, análise da refeição por foto, ligas semanais e desafios exclusivos. <b style="color:#fff">R$ 14,90/mês</b>.</p>
+          <div class="row"><button class="btn" id="proBtn" style="background:#FF5A1F;color:#fff">Tenho interesse</button><span class="note" id="proTxt"></span></div>
+        </div>
+        <div class="card stack" id="fbCard">
+          <div class="ch"><div class="tile"><span data-ic="feed"></span></div><h2>Fale com a gente</h2></div>
+          <p class="note" style="margin:0;font-size:14px">Achou um erro, sentiu falta de algo ou tem uma ideia? Escreva aqui. Cada mensagem é lida.</p>
+          <textarea id="fbText" maxlength="2000" placeholder="Escreva sua sugestão, dúvida ou problema" aria-label="Sua mensagem"></textarea>
+          <div class="row"><button class="btn primary" id="fbSend">Enviar</button><span class="note" id="fbNote"></span></div>
+        </div>
+        <div class="card stack">
+          <div class="ch"><div class="tile"><span data-ic="target"></span></div><h2>Ajuda</h2></div>
+          <div class="row"><button class="btn" id="tutOpen">Como funciona a Forja</button><button class="btn" id="privOpen">Privacidade e dados</button></div>
+        </div>
         <div class="card stack">
           <div class="ch"><div class="tile a"><span data-ic="bolt"></span></div><h2>Simulador</h2></div>
           <p class="note" style="margin:0;font-size:14px">Teste semanas inteiras em segundos, a partir do seu personagem atual. Nada é salvo.</p>
@@ -573,11 +647,52 @@ td.r,th.r{text-align:right}
           <p class="note" style="margin:0;font-size:14px">Apaga seu personagem, histórico, pesos e cargas. Não dá para desfazer.</p>
           <div class="row"><button class="btn danger" id="resetBtn">Apagar meu progresso</button><button class="btn danger" id="resetYes" hidden>Sim, apagar tudo</button><button class="btn sm" id="resetNo" hidden>Cancelar</button></div>
         </div>
+        <div class="card stack" id="delCard" hidden>
+          <h2>Excluir minha conta</h2>
+          <p class="note" style="margin:0;font-size:14px">Apaga de vez seu login, personagem, histórico, fotos, registros de uso e mensagens. Não dá para desfazer.</p>
+          <div class="row"><button class="btn danger" id="delBtn">Excluir minha conta</button></div>
+          <div class="stack" id="delConfirm" hidden style="gap:10px">
+            <label class="note" for="delWord" style="font-size:14px">Para confirmar, digite <b>EXCLUIR</b>:</label>
+            <div class="row"><input type="text" id="delWord" autocomplete="off" style="width:150px;text-transform:uppercase"><button class="btn danger" id="delYes">Excluir para sempre</button><button class="btn sm" id="delNo">Cancelar</button></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
+  <section id="adminView" class="stack" hidden style="gap:16px">
+    <div class="between"><div><h2 style="font-size:26px">Painel do piloto</h2><span class="note" id="admUpd"></span></div>
+      <div class="row"><button class="btn" id="admRefresh">Atualizar</button><button class="btn primary" id="admBack">Voltar ao app</button></div></div>
+    <div id="admBody" class="stack" style="gap:16px"><div class="card loading">Carregando métricas…</div></div>
+  </section>
 </div>
 
+<div class="modal" id="tutorial" hidden role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="sheet">
+    <div class="slide-art" id="tutArt"></div>
+    <h3 id="tutTitle"></h3>
+    <p id="tutText"></p>
+    <div class="dots" id="tutDots"></div>
+    <div class="between"><button class="btn ghost" id="tutSkip">Pular</button><button class="btn primary" id="tutNext">Próximo</button></div>
+  </div>
+</div>
+
+<div class="modal" id="privacy" hidden role="dialog" aria-modal="true" aria-labelledby="privTitle">
+  <div class="sheet">
+    <h3 id="privTitle">Privacidade e dados</h3>
+    <h4>O que a Forja guarda</h4>
+    <p>Seu e-mail e senha (a senha é guardada criptografada pelo Supabase, nem nós conseguimos ler), o seu personagem, os registros de treino, água, alimentação e peso, as fotos de check-in e os registros de uso do app (quais funções você usa e quando).</p>
+    <h4>O que outras pessoas veem</h4>
+    <p>Quem tem conta na Forja pode ver no ranking e no feed: seu apelido, o desenho do personagem, nível, XP, streak, força estimada, progresso percentual da meta de peso, seus check-ins e as fotos que você publicar. Seu peso, refeições e cargas detalhadas não aparecem para ninguém.</p>
+    <h4>Para que usamos</h4>
+    <p>Para o app funcionar e, durante o piloto, para entender o que funciona e melhorar a Forja. Não vendemos nem compartilhamos seus dados com anunciantes.</p>
+    <h4>Onde ficam</h4>
+    <p>No Supabase, um serviço de banco de dados na nuvem, na região de São Paulo.</p>
+    <h4>Seus direitos</h4>
+    <p>Você pode excluir sua conta e todos os seus dados a qualquer momento em Perfil → Excluir minha conta. Dúvidas: use “Fale com a gente” no Perfil.</p>
+    <button class="btn primary" id="privClose">Entendi</button>
+  </div>
+</div>
 <script>
 /* ====================== Constantes ====================== */
 const REG=['arms','torso','legs','core'];
@@ -820,6 +935,7 @@ function pushFeed(Q,text,kind,d,ph){
 function rollover(Q){
   const t=todayStr(); if(Q.today.d>=t)return[];
   const c=choicesFromToday(Q), r=processDay(Q,c,Q.today.d);
+  if(Q===P)track('day_closed',{d:Q.today.d,water:Q.today.waterMl,waterOk:c.water,trained:c.trained,lift:c.liftDay,rest:c.rest,logged:c.logged,food:Math.round(c.foodScore*100),protein:c.protein,prs:c.prs.length,checkin:c.checkin,weighed:c.weighed,xp:r.xp,grp:!!Q.group});
   recordLifts(Q,c.validEx,Q.today.d);
   for(const e of r.ev)if(e[0]==='gold'&&/Evolução|nível|PR em/.test(e[1]))pushFeed(Q,e[1],'event',Q.today.d);
   let d=addDays(Q.today.d,1), n=0;
@@ -1083,6 +1199,7 @@ const CFG=window.FORJA_CONFIG||{};
   if(!m){const d=raw.match(/supabase\.com\/dashboard\/project\/([a-z0-9]{10,40})/i);if(d)m=[0,d[1]]}
   CFG.supabaseUrl=m?`https://${m[1].toLowerCase()}.supabase.co`:raw.replace(/\/+$/,'');
   CFG.supabaseAnonKey=String(CFG.supabaseAnonKey||'').replace(/\s+/g,'').replace(/^['"]|['"]$/g,'');})();
+let isAdmin=false, evq=[], evFlushing=false, lastOpenEv=0, tutStep=0, recovering=false;
 let lastUser=null, sb=null, userEmail='', pendingGroup='', rankScope='grupo', timersOn=false, deferredInstall=null;
 const cacheKey=()=>mode==='cloud'?'forja_u_'+uid:'forja_v2';
 /* ---- Sincronização entre aparelhos ----
@@ -1152,6 +1269,29 @@ async function pullRemote(){
   }catch(e){}
 }
 window.addEventListener('online',()=>{if(P&&mode==='cloud'){pullRemote().then(()=>{if(isDirty())save()})}});
+/* ---- Registro de uso (piloto) ---- */
+const osName=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':/android/i.test(navigator.userAgent)?'android':'desktop';
+const isPWA=()=>!!(matchMedia('(display-mode: standalone)').matches||navigator.standalone);
+function track(type,props){
+  if(mode!=='cloud'||!uid||S)return;
+  evq.push({user_id:uid,type,props:props||{},created_at:new Date().toISOString()});
+  if(evq.length>300)evq=evq.slice(-300);
+  try{localStorage.setItem('forja_evq_'+uid,JSON.stringify(evq))}catch(e){}
+  clearTimeout(track.t); track.t=setTimeout(flushEvents,4000);
+}
+async function flushEvents(){
+  if(mode!=='cloud'||!sb||evFlushing||!evq.length||!navigator.onLine)return;
+  evFlushing=true; const batch=evq.slice(0,100);
+  try{const{error}=await sb.from('events').insert(batch);if(!error){evq=evq.slice(batch.length);try{localStorage.setItem('forja_evq_'+uid,JSON.stringify(evq))}catch(e){}}}
+  catch(e){} finally{evFlushing=false; if(evq.length)setTimeout(flushEvents,8000)}
+}
+function trackOpen(){const now=Date.now();if(now-lastOpenEv<20*60000)return;lastOpenEv=now;track('open',{pwa:isPWA(),os:osName()})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushEvents()});
+async function checkAdmin(){
+  isAdmin=false;
+  try{const{data}=await sb.from('admins').select('user_id').eq('user_id',uid).maybeSingle();isAdmin=!!data}catch(e){}
+  $('adminCard').hidden=!isAdmin;
+}
 function photoUrl(p){return `${CFG.supabaseUrl}/storage/v1/object/public/checkins/${p}`}
 const okPhoto=x=>typeof x==='string'&&/^[0-9a-f-]{36}\/[0-9]{10,16}\.jpg$/.test(x);
 async function loadPlayers(){
@@ -1163,11 +1303,11 @@ async function loadPlayers(){
   if(P&&tab==='rank'&&!S)renderRanking();
 }
 /* ====================== Render ====================== */
-function show(view){document.querySelector('.lvlbox').hidden=document.querySelector('.pills').hidden=view!=='game';$('loadingView').hidden=view!=='loading';$('authView').hidden=view!=='auth';$('onbView').hidden=view!=='onb';$('gameView').hidden=view!=='game'}
+function show(view){document.querySelector('.lvlbox').hidden=document.querySelector('.pills').hidden=view!=='game';$('loadingView').hidden=view!=='loading';$('authView').hidden=view!=='auth';$('recoverView').hidden=view!=='recover';$('adminView').hidden=view!=='admin';$('onbView').hidden=view!=='onb';$('gameView').hidden=view!=='game'}
 function stateNow(){return S||P}
 
 function renderAll(){
-  if(!P)return;
+  if(!P)return; renderSurvey();
   renderTabs(); live(); renderWorkout(); renderFood(); renderEvo(); renderProfile();
 }
 function live(){
@@ -1415,6 +1555,8 @@ function lookControls(pre,lk,onChange,lvl){
   on('Acc','button',b=>{const v=b.dataset.v;lk.acc=lk.acc.includes(v)?lk.acc.filter(x=>x!==v):[...lk.acc,v]});
 }
 function renderAccount(){
+  $('delCard').hidden=mode!=='cloud'; $('fbCard').hidden=mode!=='cloud'; $('proCard').hidden=mode!=='cloud';
+  $('proTxt').textContent=P&&P.proAt?'Anotado! Você será avisado quando lançar.':'';
   $('acctTxt').textContent=mode==='cloud'?`Conectado como ${userEmail}. Seu progresso fica salvo na nuvem.`:sb?'Sem conta: seu progresso fica só neste aparelho e você não aparece no ranking.':'Modo local: o app ainda não foi ligado a um servidor, então o progresso fica só neste aparelho.';
   $('acctBtns').innerHTML=mode==='cloud'?'<button class="btn" id="logoutBtn">Sair da conta</button>':sb?'<button class="btn primary" id="toAuthBtn">Criar conta ou entrar</button>':'';
 }
@@ -1467,14 +1609,15 @@ function toast(evs){
 
 /* ====================== Eventos ====================== */
 function changed(full){if(full)renderAll();else live();scheduleSave()}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;try{localStorage.setItem('forja_tab',tab)}catch(_){}renderTabs();if(tab==='rank'){renderRanking();loadPlayers()}if(tab==='evo')renderEvo();if(tab==='perfil')renderProfile();if(matchMedia('(max-width:880px)').matches)window.scrollTo({top:0})};
-$('wAdd').onclick=()=>{P.today.waterMl+=500;const c=choicesFromToday(P);if(c.water&&P.today.waterMl-500<waterGoalFor(P,c.trained))toast([['good','Meta de água batida! +20 XP']]);changed()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;try{localStorage.setItem('forja_tab',tab)}catch(_){}renderTabs();track('view_'+tab);if(tab==='rank'){renderRanking();loadPlayers()}if(tab==='evo')renderEvo();if(tab==='perfil')renderProfile();if(matchMedia('(max-width:880px)').matches)window.scrollTo({top:0})};
+$('wAdd').onclick=()=>{P.today.waterMl+=500;track('water',{ml:P.today.waterMl});const c=choicesFromToday(P);if(c.water&&P.today.waterMl-500<waterGoalFor(P,c.trained))toast([['good','Meta de água batida! +20 XP']]);changed()};
 $('wSub').onclick=()=>{P.today.waterMl=Math.max(0,P.today.waterMl-500);changed()};
 document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{for(const n of TPL[b.dataset.tpl])if(!P.today.ex.some(e=>e.n===n))P.today.ex.push({n,kg:0,reps:0});renderWorkout();changed()});
 $('exAdd').onchange=e=>{const n=e.target.value;if(n&&EX[n]){P.today.ex.push({n,kg:0,reps:0});renderWorkout();changed()}};
 $('exList').addEventListener('input',e=>{
   const row=e.target.closest('.exrow');if(!row)return;const i=+row.dataset.i,ex=P.today.ex[i],f=e.target.dataset.f;if(!ex||!f)return;
   ex[f]=Math.max(0,parseFloat(String(e.target.value).replace(',','.'))||0);
+  if(ex.kg>0&&ex.reps>0&&!ex.tk){ex.tk=true;track('workout',{n:ex.n})}
   const best=bestE1(P,ex.n),e1=ex.kg>0&&ex.reps>0?epley(ex.kg,ex.reps):0;
   if(best>0&&e1>best&&e1<=best*1.15&&!ex.prT){ex.prT=true;toast([['gold',`PR em ${ex.n}! 1RM estimado ${nf(e1)} kg`]])}
   changed();
@@ -1487,13 +1630,13 @@ $('checkin').onclick=()=>{
   let txt; if(c.validEx.length){txt='treinou: '+c.validEx.slice(0,3).map(x=>{const b=bestE1(P,x.n),e1=epley(x.kg,x.reps);return `${x.n} ${nf(x.kg)} kg × ${x.reps}${b>0&&e1>b&&e1<=b*1.15?' (PR!)':''}`}).join(', ')+(c.validEx.length>3?` e mais ${c.validEx.length-3}`:'')}
   else if(c.cardio>=20)txt=`fez ${c.cardio} min de cardio`; else if(P.today.rest)txt='está no dia de descanso planejado'; else txt='fez check-in';
   txt+=` · água ${fmtL(P.today.waterMl)}`;
-  P.today.checkin=true; pushFeed(P,txt,'checkin',P.today.d,P.today.photo); toast([['good',P.today.photo?'Check-in com foto publicado. +10 XP':'Check-in publicado no feed. +10 XP']]); changed();
+  P.today.checkin=true; track('checkin',{photo:!!P.today.photo}); pushFeed(P,txt,'checkin',P.today.d,P.today.photo); toast([['good',P.today.photo?'Check-in com foto publicado. +10 XP':'Check-in publicado no feed. +10 XP']]); changed();
 };
 $('meals').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return; const M=P.today.meals=P.today.meals||{};
   if(b.dataset.open){pickMeal=pickMeal===b.dataset.open?null:b.dataset.open;pickQ='';renderFood();return}
   if(b.dataset.cat){pickCat=b.dataset.cat;pickQ='';renderFood();return}
-  if(b.dataset.add){const k=pickMeal;if(!k||!FOOD[b.dataset.add])return;const it=M[k]=mealItems(P,k);const ex=it.find(x=>x[0]===b.dataset.add);if(ex)ex[1]=Math.min(10,ex[1]+1);else it.push([b.dataset.add,1]);
+  if(b.dataset.add){const k=pickMeal;if(!k||!FOOD[b.dataset.add])return;track('meal_add',{meal:k,food:b.dataset.add});const it=M[k]=mealItems(P,k);const ex=it.find(x=>x[0]===b.dataset.add);if(ex)ex[1]=Math.min(10,ex[1]+1);else it.push([b.dataset.add,1]);
     renderFood();changed();toast([['',`${FOOD[b.dataset.add][1]} adicionado em ${MEALS.find(m=>m[0]===k)[1]}`]]);return}
   if(b.dataset.step){const[k,i,d]=b.dataset.step.split(':');const it=M[k]=mealItems(P,k);const x=it[+i];if(!x)return;x[1]=clamp(x[1]+(+d)*.5,.5,10);renderFood();changed();return}
   if(b.dataset.rm){const[k,i]=b.dataset.rm.split(':');const it=M[k]=mealItems(P,k);it.splice(+i,1);renderFood();changed();return}
@@ -1505,7 +1648,7 @@ $('photoIn').onchange=async e=>{
   photoBusy=true; renderPhoto();
   try{const blob=await shrinkImage(file); const path=`${uid}/${Date.now()}.jpg`;
     const{error}=await sb.storage.from('checkins').upload(path,blob,{contentType:'image/jpeg',upsert:false}); if(error)throw error;
-    const old=P.today.photo; P.today.photo=path; if(old&&!P.feed.some(f=>f.ph===old))sb.storage.from('checkins').remove([old]).catch(()=>{});
+    track('photo'); const old=P.today.photo; P.today.photo=path; if(old&&!P.feed.some(f=>f.ph===old))sb.storage.from('checkins').remove([old]).catch(()=>{});
     toast([['good','Foto pronta. Toque em “Fazer check-in no feed” para publicar.']]); changed();}
   catch(err){toast([['bad',navigator.onLine?'Não foi possível enviar a foto agora. Tente outra ou tente de novo.':'Sem internet: a foto não pôde ser enviada.']])}
   finally{photoBusy=false;renderPhoto()}
@@ -1513,7 +1656,7 @@ $('photoIn').onchange=async e=>{
 $('photoDel').onclick=()=>{const old=P.today.photo;if(!old)return;P.today.photo=null;if(mode==='cloud'&&!P.feed.some(f=>f.ph===old))sb.storage.from('checkins').remove([old]).catch(()=>{});renderPhoto();changed()};
 $('feed').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b||!P)return;
   const k=b.dataset.rk,i=+b.dataset.e; P.reacts=(P.reacts||[]).filter(r=>r[0]!==k);
-  if(b.getAttribute('aria-pressed')!=='true')P.reacts.push([k,i]); if(P.reacts.length>150)P.reacts=P.reacts.slice(-150);
+  if(b.getAttribute('aria-pressed')!=='true'){P.reacts.push([k,i]);track('react')} if(P.reacts.length>150)P.reacts=P.reacts.slice(-150);
   renderRanking(); scheduleSave()});
 $('scopeSeg').onclick=e=>{const b=e.target.closest('[data-scope]');if(b){rankScope=b.dataset.scope;rankState='loading';renderRanking();loadPlayers()}};
 $('boardSeg').onclick=e=>{const b=e.target.closest('[data-board]');if(b){board=b.dataset.board;renderRanking()}};
@@ -1523,7 +1666,7 @@ $('wSave').onclick=()=>{
   const d=P.today.d, last=P.weights[P.weights.length-1];
   if(last&&last.d===d)last.kg=kg; else P.weights.push({d,kg});
   if(P.weights.length>400)P.weights.shift();
-  const first=!P.today.weighed; P.today.weighed=true; $('wIn').value='';
+  track('weight'); const first=!P.today.weighed; P.today.weighed=true; $('wIn').value='';
   toast([['good',`Peso registrado: ${nf(kg)} kg${first?' · +15 XP':''}`]]); renderEvo(); changed();
 };
 $('liftSel').onchange=renderLift;
@@ -1543,17 +1686,17 @@ $('backToday').onclick=()=>{viewIdx=null;live()};
 // simulador
 $('groupBody').addEventListener('click',async e=>{
   const b=e.target.closest('button'); if(!b||!P)return;
-  if(b.id==='gNew'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(6));for(const x of r)c+=A[x%A.length];setGroup(c);toast([['gold',`Grupo ${c} criado! Agora mande o convite.`]])}
-  if(b.id==='gJoin'){const c=($('gCode').value||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(c)){toast([['bad','Digite um código de 4 a 8 letras ou números']]);return}setGroup(c);toast([['good',`Você entrou no grupo ${c}`]])}
+  if(b.id==='gNew'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(6));for(const x of r)c+=A[x%A.length];setGroup(c);track('group_create');toast([['gold',`Grupo ${c} criado! Agora mande o convite.`]])}
+  if(b.id==='gJoin'){const c=($('gCode').value||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(c)){toast([['bad','Digite um código de 4 a 8 letras ou números']]);return}setGroup(c);track('group_join');toast([['good',`Você entrou no grupo ${c}`]])}
   if(b.id==='gLeave'){setGroup('');toast([['','Você saiu do grupo']])}
-  if(b.id==='gShare'){const url=`${location.origin}${location.pathname}?g=${P.group}`, text=`Bora treinar comigo na Forja! Meu grupo: ${P.group}`;
+  if(b.id==='gShare'){const url=`${location.origin}${location.pathname}?g=${P.group}`, text=`Bora treinar comigo na Forja! Meu grupo: ${P.group}`; track('invite');
     if(navigator.share){try{await navigator.share({title:'Forja',text,url})}catch(_){}}
     else{try{await navigator.clipboard.writeText(`${text} ${url}`);toast([['good','Convite copiado. Cole no WhatsApp ou onde quiser.']])}catch(_){toast([['','Copie o link mostrado abaixo do código']])}}}
 });
 $('acctBtns').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='logoutBtn'){try{await sb.auth.signOut()}catch(_){}location.reload()}
   if(b.id==='toAuthBtn'){try{localStorage.removeItem('forja_mode')}catch(_){}show('auth')}});
-$('simOpen').onclick=()=>{S=structuredClone(P);S.today=newToday(S,S.today.d);viewIdx=null;window.scrollTo({top:0,behavior:'smooth'});renderTabs();live()};
+$('simOpen').onclick=()=>{track('sim_open');S=structuredClone(P);S.today=newToday(S,S.today.d);viewIdx=null;window.scrollTo({top:0,behavior:'smooth'});renderTabs();live()};
 $('simExit').onclick=()=>{S=null;viewIdx=null;renderTabs();live();toast([['','Simulador fechado. Seu progresso real continua igual.']])};
 $('sTrain').onclick=e=>{const b=e.target.closest('button');if(b){simChoice.tpl=b.dataset.v;if(!TPL[simChoice.tpl])simChoice.pr=false;renderSimPanel()}};
 $('sFood').onclick=e=>{const b=e.target.closest('button');if(b){simChoice.food=+b.dataset.v;renderSimPanel()}};
@@ -1582,8 +1725,213 @@ $('oCreate').onclick=async()=>{
   if(pendingGroup&&mode==='cloud')P.group=pendingGroup;
   Object.assign(disp,{...P.game.mass,vit:P.game.vit});
   tab='hoje'; show('game'); renderAll(); save(); startTimers(); loadPlayers();
-  toast([['gold','Personagem criado! Registre água, treino e refeições ao longo do dia.']]);
+  track('character_created',{goal:P.profile.goal,base:P.profile.look.base}); trackOpen(); openTutorial();
 };
+
+/* ====================== Piloto: pesquisa, feedback, Pro, tutorial, privacidade, conta ====================== */
+const SURVEY=[['muito','Muito chateado(a)'],['pouco','Um pouco chateado(a)'],['nada','Não faria diferença']];
+let surveyPick='';
+function renderSurvey(){
+  const c=$('surveyCard'); const t=todayStr();
+  const start=(P.game.history[0]||{}).d||t;
+  const due=mode==='cloud'&&!S&&daysBetween(start,t)>=5&&(!P.surveyAt||daysBetween(P.surveyAt,t)>=7)&&P.surveySkip!==t;
+  c.hidden=!due; if(!due)return;
+  c.innerHTML=`<div class="ch"><div class="tile a"><span data-ic="target"></span></div><h2>Pergunta rápida</h2><button class="x" id="svClose" aria-label="Agora não">×</button></div>
+    <p class="note" style="margin:0;font-size:14.5px;color:var(--ink)">Como você se sentiria se não pudesse mais usar a Forja?</p>
+    <div class="opts">${SURVEY.map(([v,l])=>`<button class="btn" data-sv="${v}" aria-pressed="${surveyPick===v}">${l}</button>`).join('')}</div>
+    <textarea id="svText" maxlength="1000" placeholder="Opcional: o que faria você usar a Forja todo dia?" aria-label="Comentário opcional"></textarea>
+    <div><button class="btn primary" id="svSend" ${surveyPick?'':'disabled'}>Enviar resposta</button></div>`;
+  paintIcons(c);
+}
+$('surveyCard').addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.id==='svClose'){P.surveySkip=todayStr();renderSurvey();scheduleSave();return}
+  if(b.dataset.sv){surveyPick=b.dataset.sv;const txt=$('svText').value;renderSurvey();$('svText').value=txt;return}
+  if(b.id==='svSend'&&surveyPick){
+    b.disabled=true; const msg=$('svText').value.trim().slice(0,1000);
+    const{error}=await sb.from('feedback').insert({user_id:uid,kind:'survey',answer:surveyPick,message:msg||null});
+    if(error){b.disabled=false;toast([['bad','Não deu para enviar agora. Tente de novo.']]);return}
+    track('survey',{answer:surveyPick}); P.surveyAt=todayStr(); surveyPick=''; renderSurvey(); scheduleSave();
+    toast([['good','Obrigado pela resposta!']]);
+  }
+});
+$('fbSend').onclick=async()=>{
+  const msg=$('fbText').value.trim(); if(msg.length<3){$('fbNote').textContent='Escreva sua mensagem antes de enviar.';return}
+  $('fbSend').disabled=true; $('fbNote').textContent='Enviando…';
+  const{error}=await sb.from('feedback').insert({user_id:uid,kind:'feedback',message:msg.slice(0,2000)});
+  $('fbSend').disabled=false;
+  if(error){$('fbNote').textContent='Não deu para enviar agora. Verifique a internet e tente de novo.';return}
+  $('fbText').value=''; $('fbNote').textContent='Mensagem enviada. Obrigado!'; track('feedback');
+};
+$('proBtn').onclick=async()=>{
+  if(P.proAt){toast([['','Você já está na lista. Obrigado!']]);return}
+  const{error}=await sb.from('feedback').insert({user_id:uid,kind:'pro',answer:'interesse'});
+  if(error){toast([['bad','Não deu para registrar agora. Tente de novo.']]);return}
+  track('pro_interest'); P.proAt=todayStr(); scheduleSave(); renderAccount(); toast([['gold','Anotado! Você será avisado quando o Forja Pro lançar.']]);
+};
+/* Tutorial */
+function tutSlides(){
+  const lk=P?P.profile.look:draftLook, m=(a)=>({arms:a,torso:a,legs:a,core:a});
+  const fig=(a,v)=>`<svg viewBox="40 20 220 430" aria-hidden="true">${charSVG(m(a),v,lk,{mini:true,uid:'t'+a+v})}</svg>`;
+  return[
+    {t:'Seu personagem é você',x:'Cada treino registrado faz a região trabalhada crescer: braços, tronco, pernas e core. Ficar mais de 6 dias sem treinar uma região faz ela perder massa aos poucos.',a:fig(18,70)+'<span class="big">→</span>'+fig(70,90)},
+    {t:'Água e comida mudam o humor',x:'A vitalidade responde na hora: beba sua meta de água, bata a proteína e escolha bem as refeições para o personagem ficar disposto. Se descuidar, ele fica cansado e apagado.',a:fig(45,15)+'<span class="big">→</span>'+fig(45,95)},
+    {t:'XP, missões e streak',x:'Tudo que você registra vale XP e sobe seu nível. Todo dia aparecem 3 missões, e toda semana, desafios. Treinar em dias seguidos aumenta o streak e multiplica seu XP.',a:'<span class="big" style="font-size:64px">+125 XP</span>'},
+    {t:'Treine com os amigos',x:'Crie um grupo em Perfil e mande o convite. Vocês disputam o ranking da semana, fazem check-in com foto e reagem aos treinos uns dos outros.',a:fig(40,80)+fig(60,90)+fig(30,75)}
+  ];
+}
+function openTutorial(){tutStep=0;$('tutorial').hidden=false;renderTut();$('tutNext').focus()}
+function renderTut(){
+  const sl=tutSlides(), s1=sl[tutStep];
+  $('tutArt').innerHTML=s1.a; $('tutTitle').textContent=s1.t; $('tutText').textContent=s1.x;
+  $('tutDots').innerHTML=sl.map((_,i)=>`<i class="${i===tutStep?'on':''}"></i>`).join('');
+  $('tutNext').textContent=tutStep===sl.length-1?'Começar':'Próximo'; $('tutSkip').hidden=tutStep===sl.length-1;
+}
+function closeTutorial(done){$('tutorial').hidden=true;if(P&&!P.tutorialDone){P.tutorialDone=true;scheduleSave();track(done?'tutorial_done':'tutorial_skip',{step:tutStep})}}
+$('tutNext').onclick=()=>{if(tutStep>=tutSlides().length-1){closeTutorial(true);return}tutStep++;renderTut()};
+$('tutSkip').onclick=()=>closeTutorial(false);
+$('tutOpen').onclick=openTutorial;
+$('privOpen').onclick=()=>{$('privacy').hidden=false;$('privClose').focus()};
+$('privClose').onclick=()=>{$('privacy').hidden=true};
+for(const id of['tutorial','privacy'])$(id).addEventListener('click',e=>{if(e.target.id===id){if(id==='tutorial')closeTutorial(false);else $(id).hidden=true}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('tutorial').hidden)closeTutorial(false);$('privacy').hidden=true}});
+/* Excluir conta */
+$('delBtn').onclick=()=>{$('delConfirm').hidden=false;$('delWord').value='';$('delWord').focus()};
+$('delNo').onclick=()=>{$('delConfirm').hidden=true};
+$('delYes').onclick=async()=>{
+  if(($('delWord').value||'').trim().toUpperCase()!=='EXCLUIR'){toast([['bad','Digite EXCLUIR para confirmar']]);return}
+  $('delYes').disabled=true; setSync('Excluindo sua conta…');
+  try{
+    try{const{data}=await sb.storage.from('checkins').list(uid,{limit:1000});if(data&&data.length)await sb.storage.from('checkins').remove(data.map(f=>`${uid}/${f.name}`))}catch(e){}
+    const{error}=await sb.rpc('delete_my_account'); if(error)throw error;
+    try{for(const k of[cacheKey(),'forja_evq_'+uid,'forja_dirty_'+uid,'forja_v2'])localStorage.removeItem(k)}catch(e){}
+    try{await sb.auth.signOut()}catch(e){}
+    try{sessionStorage.setItem('forja_deleted','1')}catch(e){}
+    location.replace(location.pathname);
+  }catch(e){$('delYes').disabled=false;setSync('Não foi possível excluir agora');toast([['bad','Não foi possível excluir a conta agora. Tente de novo.']])}
+};
+/* Esqueci a senha */
+$('aForgot').onclick=async()=>{
+  const email=$('aEmail').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){authMsg('Digite seu e-mail no campo acima e toque de novo em “Esqueci minha senha”.');$('aEmail').focus();return}
+  authMsg('Enviando…');
+  try{const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+    if(error){const m=String(error.message||'');authMsg(/rate|seconds|limit/i.test(m)?'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.':'Não deu certo: '+m);return}
+    authMsg(`Se existir uma conta com ${email}, enviamos um link para criar uma senha nova. Confira também o spam.`);
+  }catch(e){authMsg('Sem conexão. Verifique a internet e tente de novo.')}
+};
+function recMsg(t){$('rMsg').textContent=t;$('rMsg').hidden=!t}
+$('rSave').onclick=async()=>{
+  const a=$('rPass').value,b=$('rPass2').value;
+  if(a.length<6){recMsg('A senha precisa ter pelo menos 6 caracteres.');return}
+  if(a!==b){recMsg('As duas senhas não são iguais.');return}
+  $('rSave').disabled=true; recMsg('Salvando…');
+  try{const{data,error}=await sb.auth.updateUser({password:a});
+    if(error){recMsg('Não deu certo: '+String(error.message||''));return}
+    recovering=false; history.replaceState(null,'',location.pathname+location.search);
+    toast([['good','Senha alterada!']]); track('password_reset'); await startCloud(data.user);
+  }catch(e){recMsg('Sem conexão. Verifique a internet e tente de novo.')}
+  finally{$('rSave').disabled=false}
+};
+
+/* ====================== Painel do piloto (só administradores) ====================== */
+async function fetchAll(q){const out=[];for(let i=0;i<50;i++){const{data,error}=await q().range(i*1000,i*1000+999);if(error)throw error;out.push(...(data||[]));if(!data||data.length<1000)break}return out}
+const pct=(a,b)=>b?Math.round(a/b*100):null;
+function stTag(v,good,bad){if(v==null)return'<span class="st na">sem dados ainda</span>';return v>=good?'<span class="st good">Forte</span>':v<bad?'<span class="st bad">Fraco</span>':'<span class="st mid">Intermediário</span>'}
+async function openAdmin(){show('admin');window.scrollTo({top:0});await loadAdmin()}
+async function loadAdmin(){
+  const body=$('admBody'); body.innerHTML='<div class="card loading">Carregando métricas…</div>';
+  try{
+    const[act,days,pls,fbs]=await Promise.all([
+      fetchAll(()=>sb.rpc('pilot_activity')),fetchAll(()=>sb.rpc('pilot_days')),
+      fetchAll(()=>sb.from('players').select('user_id,grp,data')),
+      sb.from('feedback').select('user_id,kind,answer,message,created_at').order('created_at',{ascending:false}).limit(500).then(r=>{if(r.error)throw r.error;return r.data||[]})]);
+    renderAdmin(act,days,pls,fbs);
+    $('admUpd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){body.innerHTML=`<div class="card stack"><b>Não consegui carregar as métricas.</b><span class="note">${esc(String(e.message||e.code||e))}. Confira se você rodou o arquivo pilot.sql no Supabase.</span></div>`}
+}
+function renderAdmin(act,days,pls,fbs){
+  const t=todayStr(), U={};
+  for(const r of act){const u=U[r.user_id]=U[r.user_id]||{days:new Set(),first:r.day,types:{}};u.days.add(r.day);if(r.day<u.first)u.first=r.day;
+    for(const k in r.counts||{})u.types[k]=(u.types[k]||0)+1}
+  const P2={};for(const p of pls)P2[p.user_id]=p;
+  const ids=Object.keys(U), total=new Set([...ids,...Object.keys(P2)]).size;
+  const nick=id=>{const d=P2[id]&&P2[id].data;return(d&&String(d.nick||'').trim())||'Atleta'};
+  const inLast=(u,n)=>[...u.days].some(d=>daysBetween(d,t)<n);
+  const act7=ids.filter(id=>inLast(U[id],7)), actToday=ids.filter(id=>U[id].days.has(t)), new7=ids.filter(id=>daysBetween(U[id].first,t)<7);
+  const ret=(from,to,list)=>{const el=(list||ids).filter(id=>daysBetween(U[id].first,t)>to);const ok=el.filter(id=>[...U[id].days].some(d=>{const k=daysBetween(U[id].first,d);return k>=from&&k<=to}));return{v:pct(ok.length,el.length),n:el.length}};
+  const d1=ret(1,1), w2=ret(7,13), m2=ret(30,36);
+  const dpw=act7.length?Math.round(act7.reduce((a,id)=>a+[...U[id].days].filter(d=>daysBetween(d,t)<7).length,0)/act7.length*10)/10:null;
+  const DC={};for(const r of days){const d=r.props&&r.props.d;if(d)DC[r.user_id+'|'+d]=r.props}
+  const dcs=Object.values(DC).filter(x=>x.trained||x.water>0||x.logged>0);
+  const food2=pct(dcs.filter(x=>x.logged>=2).length,dcs.length), waterOk=pct(dcs.filter(x=>x.waterOk).length,dcs.length), trainedD=pct(dcs.filter(x=>x.trained).length,dcs.length);
+  const grpIds=ids.filter(id=>P2[id]&&P2[id].grp), soloIds=ids.filter(id=>!(P2[id]&&P2[id].grp));
+  const w2g=ret(7,13,grpIds), w2s=ret(7,13,soloIds);
+  const lastSurvey={};for(const f of fbs)if(f.kind==='survey'&&!lastSurvey[f.user_id])lastSurvey[f.user_id]=f.answer;
+  const sv=Object.values(lastSurvey), svMuito=pct(sv.filter(a=>a==='muito').length,sv.length);
+  const proN=new Set(fbs.filter(f=>f.kind==='pro').map(f=>f.user_id)).size, proP=pct(proN,total);
+  const kpi=(label,val,unit,tag,hint)=>`<div class="kpi"><span class="label">${label}</span><b class="num">${val==null?'—':val+(unit||'')}</b>${tag||''}<small>${hint}</small></div>`;
+  let h=`<div class="kpis">
+    ${kpi('Jogadores',total,'','',`${new7.length} novos nos últimos 7 dias`)}
+    ${kpi('Ativos hoje',actToday.length,'','',`${act7.length} ativos nos últimos 7 dias`)}
+    ${kpi('Voltou no dia seguinte',d1.v,'%','',`dia 1 · ${d1.n} elegíveis`)}
+    ${kpi('Ainda usa na 2ª semana',w2.v,'%',stTag(w2.v,40,20),`dias 7 a 13 · ${w2.n} elegíveis · meta 40%`)}
+    ${kpi('Ainda usa no 2º mês',m2.v,'%',stTag(m2.v,20,10),`dias 30 a 36 · ${m2.n} elegíveis · meta 20%`)}
+    ${kpi('Dias de uso por semana',dpw,'',stTag(dpw,4,2),'média entre os ativos · meta 4')}
+    ${kpi('“Muito chateado” sem o app',svMuito,'%',stTag(svMuito,40,20),`${sv.length} respostas · meta 40%`)}
+    ${kpi('Interesse no Forja Pro',proP,'%',stTag(proP,15,5),`${proN} pessoas · meta 15%`)}
+  </div>`;
+  // usuários ativos por dia (30 dias)
+  const N=30, series=[];for(let i=N-1;i>=0;i--){const d=addDays(t,-i);series.push({d,v:ids.filter(id=>U[id].days.has(d)).length})}
+  h+=`<div class="card stack"><div class="between"><h2>Jogadores ativos por dia</h2><span class="note">últimos 30 dias</span></div>
+    <div class="chartbox" id="dauBox"><svg class="dau chart" id="dauSvg" role="img" aria-label="Gráfico de jogadores ativos por dia"></svg><div class="tip" id="dauTip" hidden></div></div></div>`;
+  // uso por função
+  const FEAT=[['water','Registrou água'],['workout','Registrou treino'],['meal_add','Registrou refeição'],['checkin','Fez check-in'],['photo','Postou foto'],['weight','Registrou peso'],['react','Reagiu no feed'],['view_rank','Abriu o ranking']];
+  const userDays=act.length;
+  h+=`<div class="card stack"><div class="between"><h2>Uso por função</h2><span class="note">% dos dias de uso em que a função foi usada</span></div><div class="tbl-wrap"><table><thead><tr><th>Função</th><th class="r">% dos dias</th><th style="width:40%"></th></tr></thead><tbody>
+    ${FEAT.map(([k,l])=>{const n=act.filter(r=>r.counts&&r.counts[k]).length,v=pct(n,userDays);return `<tr><td>${l}</td><td class="r num">${v==null?'—':v+'%'}</td><td><div class="hbar" style="width:${v||0}%"></div></td></tr>`}).join('')}
+    </tbody></table></div></div>`;
+  h+=`<div class="kpis">
+    ${kpi('Dias com 2+ refeições',food2,'%',stTag(food2,50,25),'mede se registrar comida é aguentável')}
+    ${kpi('Dias com meta de água',waterOk,'%','',`${dcs.length} dias fechados com uso`)}
+    ${kpi('Dias com treino',trainedD,'%','','entre os dias com algum registro')}
+    ${kpi('2ª semana: em grupo',w2g.v,'%','',`${grpIds.length} jogadores em grupo · ${w2g.n} elegíveis`)}
+    ${kpi('2ª semana: sozinhos',w2s.v,'%','',`${soloIds.length} jogadores sem grupo · ${w2s.n} elegíveis`)}
+  </div>`;
+  // pesquisa e sugestões
+  const sc={muito:0,pouco:0,nada:0};for(const a of sv)if(a in sc)sc[a]++;
+  h+=`<div class="card stack"><h2>Pesquisa: “sem a Forja, você ficaria…”</h2><div class="tbl-wrap"><table><tbody>
+    ${SURVEY.map(([k,l])=>`<tr><td>${l}</td><td class="r num">${sc[k]}</td><td class="r num">${sv.length?pct(sc[k],sv.length)+'%':'—'}</td></tr>`).join('')}</tbody></table></div></div>`;
+  const msgs=fbs.filter(f=>f.message).slice(0,60);
+  h+=`<div class="card stack"><h2>Sugestões e comentários</h2>${msgs.length?`<ul class="fbl">${msgs.map(f=>`<li><small>${esc(nick(f.user_id))} · ${new Date(f.created_at).toLocaleDateString('pt-BR')} · ${f.kind==='survey'?'pesquisa':'sugestão'}</small>${esc(f.message)}</li>`).join('')}</ul>`:'<p class="note" style="margin:0">Nenhuma mensagem ainda.</p>'}</div>`;
+  h+=`<p class="note" style="margin:0">Elegíveis: jogadores que começaram há tempo suficiente para a janela já ter passado. Com poucos elegíveis, os percentuais oscilam muito.</p>`;
+  $('admBody').innerHTML=h;
+  dauSeries=series; drawDau();
+  const box=$('dauBox'), tip=$('dauTip');
+  box.addEventListener('pointermove',e=>{const el=e.target.closest('[data-i]');box.querySelectorAll('.bar.hl').forEach(b=>b.classList.remove('hl'));if(!el){tip.hidden=true;return}
+    const i=+el.dataset.i,p=series[i],r=box.getBoundingClientRect();const bar=box.querySelector(`.bar[data-i="${i}"]`);if(bar)bar.classList.add('hl');
+    tip.textContent=`${fmtD(p.d)}: ${p.v} ativo${p.v===1?'':'s'}`;tip.style.left=(e.clientX-r.left)+'px';tip.style.top=(e.clientY-r.top)+'px';tip.hidden=false});
+  box.addEventListener('pointerleave',()=>{tip.hidden=true;box.querySelectorAll('.bar.hl').forEach(b=>b.classList.remove('hl'))});
+}
+let dauSeries=[];
+/* Desenha o gráfico na largura real da tela (texto sempre com 11px) */
+function drawDau(){
+  const box=$('dauBox'); if(!box||!dauSeries.length)return;
+  const series=dauSeries, N=series.length, W=Math.max(280,Math.round(box.clientWidth)), H=200, L=30, R=8, B=24, bw=(W-L-R)/N;
+  const mx=Math.max(4,...series.map(x=>x.v)), step=Math.max(1,Math.ceil(mx/4)), top=step*Math.ceil(mx/step);
+  const Y=v=>H-B-(v/top)*(H-B-10);
+  let svg='';for(let v=0;v<=top;v+=step)svg+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tx" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  const every=bw<14?7:5;
+  series.forEach((p,i)=>{const x=L+i*bw+1,w=Math.max(1,bw-2),hh=H-B-Y(p.v),r=Math.min(4,w/2,hh);
+    if(p.v>0)svg+=`<path class="bar" data-i="${i}" d="M${x},${H-B} V${Y(p.v)+r} q0,-${r} ${r},-${r} h${Math.max(0,w-2*r)} q${r},0 ${r},${r} V${H-B} Z"/>`;
+    svg+=`<rect data-i="${i}" x="${L+i*bw}" y="0" width="${bw}" height="${H-B}" fill="transparent"/>`;
+    const last=i===N-1;if(last||(N-1-i)%every===0)svg+=`<text class="tx" x="${last?W-R:L+i*bw+bw/2}" y="${H-7}" text-anchor="${last?'end':'middle'}">${fmtD(p.d)}</text>`});
+  const el=$('dauSvg'); el.setAttribute('viewBox',`0 0 ${W} ${H}`); el.setAttribute('width',W); el.setAttribute('height',H); el.innerHTML=svg;
+}
+window.addEventListener('resize',()=>{if(!$('adminView').hidden)drawDau()});
+$('adminOpen').onclick=()=>{track('admin_open');openAdmin()};
+$('admRefresh').onclick=loadAdmin;
+$('admBack').onclick=()=>{show('game');renderAll()};
 
 /* ====================== Início ====================== */
 function migrate(d){
@@ -1599,9 +1947,15 @@ async function init(){
   if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   try{const t=localStorage.getItem('forja_tab');if(['hoje','rank','evo','perfil'].includes(t))tab=t}catch(e){}
   const g=new URLSearchParams(location.search).get('g'); if(g&&/^[A-Za-z0-9]{4,8}$/.test(g))pendingGroup=g.toUpperCase();
+  const hash=location.hash||'', isRecovery=/type=recovery/.test(hash), linkErr=/error_code=|error=/.test(hash);
   if(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase){
-    sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+    sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'&&!recovering){recovering=true;show('recover');setSync('Crie sua nova senha')}});
     let session=null; try{session=(await sb.auth.getSession()).data.session}catch(e){}
+    let deleted=false; try{deleted=sessionStorage.getItem('forja_deleted')==='1';sessionStorage.removeItem('forja_deleted')}catch(e){}
+    if(deleted){show('auth');authMsg('Sua conta e todos os seus dados foram excluídos.');setSync('Conta excluída');return}
+    if(session&&(isRecovery||recovering)){recovering=true;show('recover');setSync('Crie sua nova senha');return}
+    if(linkErr&&!session){history.replaceState(null,'',location.pathname+location.search);show('auth');authMsg('Esse link expirou ou já foi usado. Peça um novo em “Esqueci minha senha”.');return}
     if(session){await startCloud(session.user);return}
     let local=false; try{local=localStorage.getItem('forja_mode')==='local'}catch(e){}
     if(!local){show('auth');setSync('Entre para salvar na nuvem');return}
@@ -1643,18 +1997,20 @@ function enterGame(){
   show('game'); renderAll(); setSync(mode==='cloud'?'Salvo na nuvem':'Salvo neste aparelho');
   if(ev.length){toast(ev);save()}
   startTimers();
+  if(mode==='cloud'){try{evq=JSON.parse(localStorage.getItem('forja_evq_'+uid)||'[]')}catch(e){evq=[]} trackOpen(); flushEvents(); checkAdmin()}
+  if(!P.tutorialDone)setTimeout(openTutorial,600);
 }
 function startTimers(){
   if(timersOn)return; timersOn=true;
   setInterval(()=>{if(P&&!S&&P.today.d<todayStr()){const e=rollover(P);renderAll();toast(e);save()}},60000);
   setInterval(()=>{if(document.hidden)return;if(mode==='cloud')pullRemote();if(mode==='cloud'&&tab==='rank')loadPlayers()},30000);
-  const resume=async()=>{if(document.hidden||!P||S)return;if(mode==='cloud')await pullRemote();if(P.today.d<todayStr()){const e=rollover(P);renderAll();toast(e);save()}};
+  const resume=async()=>{if(document.hidden||!P||S)return;trackOpen();if(mode==='cloud')await pullRemote();if(P.today.d<todayStr()){const e=rollover(P);renderAll();toast(e);save()}};
   document.addEventListener('visibilitychange',resume); window.addEventListener('focus',resume); window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
 }
 function setupInstall(){
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;renderInstall();
     let later=false;try{later=localStorage.getItem('forja_install_later')==='1'}catch(_){} $('installBanner').hidden=later});
-  window.addEventListener('appinstalled',()=>{deferredInstall=null;$('installBanner').hidden=true;renderInstall();toast([['good','Forja instalada!']])});
+  window.addEventListener('appinstalled',()=>{deferredInstall=null;$('installBanner').hidden=true;renderInstall();toast([['good','Forja instalada!']]);track('install',{os:osName()})});
   const go=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(_){}deferredInstall=null;$('installBanner').hidden=true;renderInstall()};
   $('installBtn').onclick=go; $('installBtn2').onclick=go;
   $('installLater').onclick=()=>{$('installBanner').hidden=true;try{localStorage.setItem('forja_install_later','1')}catch(_){}};
@@ -1668,7 +2024,7 @@ async function doAuth(kind){
     const r=kind==='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password});
     if(r.error){const m=String(r.error.message||'');authMsg(/invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered|already exists/i.test(m)?'Esse e-mail já tem conta. Toque em Entrar.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos e depois toque em Entrar.':/fetch|network/i.test(m)?'Sem conexão. Verifique a internet e tente de novo.':'Não deu certo: '+m);return}
     if(!r.data.session){authMsg(`Conta criada! Abra o e-mail que enviamos para ${email}, confirme e depois toque em Entrar.`);return}
-    authMsg(''); await startCloud(r.data.session.user);
+    authMsg(''); await startCloud(r.data.session.user); track(kind==='in'?'login':'signup',{os:osName(),pwa:isPWA()});
   }catch(e){authMsg('Sem conexão. Verifique a internet e tente de novo.')}
   finally{$('aLogin').disabled=$('aSignup').disabled=false}
 }

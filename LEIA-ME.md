@@ -23,6 +23,14 @@ Tempo estimado: uns 20 minutos.
    - **Project URL**, algo como `https://abcdxyz.supabase.co`
    - A chave **anon public**, um texto longo começando com `eyJ…`
 
+## Passo 1b: recursos do piloto
+
+Depois do `schema.sql`, rode também o `supabase/pilot.sql` (mesmo jeito: SQL Editor → + → Create a new snippet → Run). Ele cria o registro de uso, o feedback, o painel de métricas e a exclusão de conta. Para ver o painel, adicione seu usuário como administrador:
+
+```sql
+insert into public.admins (user_id) select id from auth.users where email = 'SEU-EMAIL-AQUI' on conflict do nothing;
+```
+
 ## Passo 2: ligar o app ao banco
 
 Abra o arquivo `config.js` num editor de texto (Bloco de Notas, TextEdit) e cole os dois valores entre as aspas:
@@ -61,7 +69,7 @@ O app fica no repositório **a-forja-app/forja** e é publicado pelo GitHub Page
   - O que aparece no ranking (apelido, personagem, nível, XP, feed e fotos dos check-ins) pode ser lido por qualquer pessoa com conta no app.
   - Os grupos filtram o que cada um vê na tela, mas não são uma trava de segurança.
   - As fotos ficam acessíveis a quem tiver o link delas.
-- **Esqueci a senha:** ainda não existe no app. Por enquanto, dá para redefinir pelo painel do Supabase, em **Authentication → Users**.
+- **Esqueci a senha:** o app envia o link por e-mail. O envio de e-mails padrão do Supabase só entrega para membros do projeto; para chegar aos jogadores, configure um SMTP próprio em **Authentication → Emails → SMTP Settings** (por exemplo, Brevo, gratuito).
 - **Lojas de apps (Google Play / App Store):** é possível empacotar este mesmo app depois, com Capacitor ou PWABuilder. Custa US$ 25 (Google, uma vez) e US$ 99 por ano (Apple).
 
 ## Arquivos
