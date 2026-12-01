@@ -31,6 +31,12 @@ Depois do `schema.sql`, rode também o `supabase/pilot.sql` (mesmo jeito: SQL Ed
 insert into public.admins (user_id) select id from auth.users where email = 'SEU-EMAIL-AQUI' on conflict do nothing;
 ```
 
+## Passo 1c: lembretes no celular
+
+1. No Supabase, em **Database → Extensions**, ative **pg_cron** e **pg_net**.
+2. Em **Edge Functions → Deploy a new function → Via Editor**, crie a função **forja-lembretes** colando o arquivo `supabase/functions/forja-lembretes/index.ts`. Depois, nas configurações dela, desligue a verificação de JWT.
+3. Rode o `supabase/reminders.sql` no SQL Editor.
+
 ## Passo 2: ligar o app ao banco
 
 Abra o arquivo `config.js` num editor de texto (Bloco de Notas, TextEdit) e cole os dois valores entre as aspas:

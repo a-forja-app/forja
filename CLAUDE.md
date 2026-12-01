@@ -12,6 +12,13 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `supabase/pilot.sql`: piloto — `events` (registro de uso via `track()`), `feedback` (sugestões, pesquisa semanal, interesse no Pro), `admins`,
   funções `pilot_activity`/`pilot_days` (métricas só para admins) e `delete_my_account`. Rode depois do schema.sql.
 
+## Lembretes (Web Push)
+- `supabase/functions/forja-lembretes/index.ts`: Edge Function chamada pelo pg_cron a cada 15 min; decide (`decide()`) e envia no máximo 3 lembretes/dia
+  por aparelho, no fuso de cada um. Web Push + VAPID implementados com WebCrypto (sem bibliotecas). Chaves VAPID ficam em `push_config` (só servidor);
+  a pública é publicada em `app_public`. `supabase/reminders.sql` cria tabelas, agendamento e a primeira chamada. A função precisa ter a verificação de JWT desligada
+  (o cron se autentica pelo cabeçalho `x-cron-secret`).
+- No app: cartão Lembretes (Perfil) e convite na aba Hoje. No iPhone só funciona com o app instalado (iOS 16.4+).
+
 ## Piloto
 - O painel do piloto aparece em Perfil só para quem está na tabela `admins`.
 - Eventos: use `track(tipo, props)`; são enviados em lote. `day_closed` resume cada dia fechado (água, treino, refeições, XP).

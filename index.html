@@ -331,6 +331,8 @@ textarea:focus{border-color:var(--accent);outline:none}
 .opts{display:flex;flex-direction:column;gap:8px}
 .opts button{text-align:left;justify-content:flex-start}
 .opts button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.opts button{flex-wrap:wrap;row-gap:2px}
+.opts button[aria-pressed="true"] .note{color:color-mix(in srgb,var(--on-ink) 72%,transparent)}
 .procard{background:linear-gradient(135deg,#16181E,#2a1810);color:#fff;border:0}
 .procard .note{color:#ffffffb3}
 .procard h2 span{color:#FF8A4C}
@@ -507,6 +509,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <!-- HOJE -->
       <div id="tab-hoje" class="col">
         <div class="card stack" id="surveyCard" hidden></div>
+        <div class="card stack" id="pushNudge" hidden></div>
         <div class="card stack">
           <div class="ch"><div class="tile w"><span data-ic="drop"></span></div><h2>Água</h2><span class="note" id="waterCalc"></span></div>
           <div class="water">
@@ -606,6 +609,10 @@ textarea:focus{border-color:var(--accent);outline:none}
         <div class="card stack" id="groupCard">
           <div class="ch"><div class="tile a"><span data-ic="trophy"></span></div><h2>Grupo</h2></div>
           <div id="groupBody" class="stack"></div>
+        </div>
+        <div class="card stack" id="pushCard" hidden>
+          <div class="ch"><div class="tile w"><span data-ic="bell"></span></div><h2>Lembretes</h2></div>
+          <div id="pushBody" class="stack"></div>
         </div>
         <div class="card stack" id="installCard" hidden>
           <div class="ch"><div class="tile"><span data-ic="bolt"></span></div><h2>Instalar o app</h2></div>
@@ -1172,6 +1179,7 @@ const ICONS={
   user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
   scale:'M5 7h14l-2 13H7zM9 11.5a3 3 0 0 1 6 0M12 11.5l1.5-2',
   feed:'M4 6h16M4 12h16M4 18h10',
+  bell:'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
   camera:'M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'
 };
 function paintIcons(root){(root||document).querySelectorAll('[data-ic]').forEach(el=>{if(el.firstChild)return;el.outerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[el.dataset.ic]}"/></svg>`})}
@@ -1307,7 +1315,7 @@ function show(view){document.querySelector('.lvlbox').hidden=document.querySelec
 function stateNow(){return S||P}
 
 function renderAll(){
-  if(!P)return; renderSurvey();
+  if(!P)return; renderSurvey(); renderPush();
   renderTabs(); live(); renderWorkout(); renderFood(); renderEvo(); renderProfile();
 }
 function live(){
@@ -1726,6 +1734,7 @@ $('oCreate').onclick=async()=>{
   Object.assign(disp,{...P.game.mass,vit:P.game.vit});
   tab='hoje'; show('game'); renderAll(); save(); startTimers(); loadPlayers();
   track('character_created',{goal:P.profile.goal,base:P.profile.look.base}); trackOpen(); openTutorial();
+  if(mode==='cloud'){checkAdmin();refreshPush()}
 };
 
 /* ====================== Piloto: pesquisa, feedback, Pro, tutorial, privacidade, conta ====================== */
@@ -1787,7 +1796,7 @@ function renderTut(){
   $('tutDots').innerHTML=sl.map((_,i)=>`<i class="${i===tutStep?'on':''}"></i>`).join('');
   $('tutNext').textContent=tutStep===sl.length-1?'Começar':'Próximo'; $('tutSkip').hidden=tutStep===sl.length-1;
 }
-function closeTutorial(done){$('tutorial').hidden=true;if(P&&!P.tutorialDone){P.tutorialDone=true;scheduleSave();track(done?'tutorial_done':'tutorial_skip',{step:tutStep})}}
+function closeTutorial(done){$('tutorial').hidden=true;if(P&&!P.tutorialDone){P.tutorialDone=true;scheduleSave();track(done?'tutorial_done':'tutorial_skip',{step:tutStep})}if(P)renderNudge()}
 $('tutNext').onclick=()=>{if(tutStep>=tutSlides().length-1){closeTutorial(true);return}tutStep++;renderTut()};
 $('tutSkip').onclick=()=>closeTutorial(false);
 $('tutOpen').onclick=openTutorial;
@@ -1802,6 +1811,7 @@ $('delYes').onclick=async()=>{
   if(($('delWord').value||'').trim().toUpperCase()!=='EXCLUIR'){toast([['bad','Digite EXCLUIR para confirmar']]);return}
   $('delYes').disabled=true; setSync('Excluindo sua conta…');
   try{
+    try{if(pushSub)await pushSub.unsubscribe()}catch(e){}
     try{const{data}=await sb.storage.from('checkins').list(uid,{limit:1000});if(data&&data.length)await sb.storage.from('checkins').remove(data.map(f=>`${uid}/${f.name}`))}catch(e){}
     const{error}=await sb.rpc('delete_my_account'); if(error)throw error;
     try{for(const k of[cacheKey(),'forja_evq_'+uid,'forja_dirty_'+uid,'forja_v2'])localStorage.removeItem(k)}catch(e){}
@@ -1833,6 +1843,98 @@ $('rSave').onclick=async()=>{
   }catch(e){recMsg('Sem conexão. Verifique a internet e tente de novo.')}
   finally{$('rSave').disabled=false}
 };
+
+/* ====================== Lembretes no celular (Web Push) ====================== */
+const PUSH_TYPES=[['agua','Água','de manhã e à tarde, se estiver abaixo da meta'],['treino','Treino','no fim da tarde, se ainda não treinou'],['noite','Fechar o dia','à noite, se faltar refeição ou água'],['saudade','Quando eu sumir','se ficar 2 dias ou mais sem abrir']];
+const PUSH_DEF={agua:true,treino:true,noite:true,saudade:true};
+let pushSub=null, pushPrefs=null, pushBusy=false;
+const b64uToBytes=str=>{str=String(str).replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const bin=atob(str),o=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)o[i]=bin.charCodeAt(i);return o};
+function pushSupport(){
+  if(osName()==='ios'&&!isPWA())return'ios-install';
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return'unsupported';
+  if(Notification.permission==='denied')return'denied';
+  return'ok';
+}
+async function refreshPush(){
+  if(mode!=='cloud'||pushSupport()!=='ok'){pushSub=null;renderPush();return}
+  try{const reg=await navigator.serviceWorker.ready;pushSub=await reg.pushManager.getSubscription()}catch(e){pushSub=null}
+  if(pushSub){
+    const{data}=await sb.from('push_subs').select('prefs').eq('endpoint',pushSub.endpoint).maybeSingle();
+    if(data)pushPrefs={...PUSH_DEF,...(data.prefs||{})};else{try{await savePushSub(pushSub)}catch(e){}}
+  }
+  renderPush();
+}
+async function savePushSub(sub,prefs){
+  const j=sub.toJSON();
+  pushPrefs={...PUSH_DEF,...(prefs||pushPrefs||{})};
+  const{error}=await sb.from('push_subs').upsert({endpoint:j.endpoint,user_id:uid,p256dh:j.keys.p256dh,auth:j.keys.auth,
+    tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'America/Sao_Paulo',prefs:pushPrefs,updated_at:new Date().toISOString()});
+  if(error)throw error;
+}
+async function enablePush(){
+  if(pushBusy)return; const sup=pushSupport(); if(sup!=='ok'){renderPush();return}
+  pushBusy=true; renderPush();
+  try{
+    const perm=await Notification.requestPermission();   // precisa ser a primeira coisa depois do toque (iPhone)
+    if(perm!=='granted'){toast([['bad',perm==='denied'?'As notificações foram bloqueadas. Dá para liberar nos ajustes do celular.':'Sem permissão, a Forja não consegue te lembrar.']]);return}
+    const{data,error}=await sb.from('app_public').select('value').eq('key','vapid_public').maybeSingle();
+    if(error||!data){toast([['bad','Os lembretes ainda estão sendo configurados no servidor. Tente de novo em alguns minutos.']]);return}
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToBytes(data.value)});
+    pushSub=sub; await savePushSub(sub); track('push_on',{os:osName(),pwa:isPWA()});
+    if(P){P.pushNudgeAt=todayStr();scheduleSave()}
+    toast([['good','Lembretes ativados! No máximo 3 por dia.']]);
+  }catch(e){console.error('Forja: lembretes',e);toast([['bad','Não deu para ativar os lembretes agora. Tente de novo.']])}
+  finally{pushBusy=false;renderPush()}
+}
+async function disablePush(){
+  if(!pushSub)return; pushBusy=true; renderPush();
+  try{const ep=pushSub.endpoint;await pushSub.unsubscribe();await sb.from('push_subs').delete().eq('endpoint',ep);pushSub=null;track('push_off');toast([['','Lembretes desativados neste aparelho.']])}
+  catch(e){toast([['bad','Não deu para desativar agora. Tente de novo.']])}
+  finally{pushBusy=false;renderPush()}
+}
+async function testPush(){
+  pushBusy=true; renderPush();
+  try{const{data,error}=await sb.functions.invoke('forja-lembretes',{body:{action:'test'}});
+    if(error)throw error; toast([[data&&data.sent?'good':'bad',data&&data.sent?'Notificação de teste enviada. Ela chega em alguns segundos.':'Não encontrei este aparelho. Desative e ative os lembretes de novo.']]);track('push_test')}
+  catch(e){toast([['bad','O servidor de lembretes não respondeu. Confira se a função forja-lembretes foi criada.']])}
+  finally{pushBusy=false;renderPush()}
+}
+function renderPush(){
+  const card=$('pushCard'), body=$('pushBody'); card.hidden=mode!=='cloud'; renderNudge(); if(card.hidden)return;
+  const sup=pushSupport(); let h='';
+  if(sup==='ios-install')h=`<p class="note" style="margin:0;font-size:14px">No iPhone, os lembretes só funcionam com a Forja <b>instalada na tela de início</b>. Abra o app pelo ícone e ative aqui.</p>`;
+  else if(sup==='unsupported')h=`<p class="note" style="margin:0;font-size:14px">Este navegador não aceita notificações. No Android, use o Chrome; no iPhone, instale o app na tela de início.</p>`;
+  else if(sup==='denied')h=`<p class="note" style="margin:0;font-size:14px">As notificações da Forja estão bloqueadas neste aparelho. No iPhone: <b>Ajustes → Notificações → Forja</b>. No Android: toque e segure o ícone da Forja → <b>Informações do app → Notificações</b>.</p>`;
+  else if(!pushSub)h=`<p class="note" style="margin:0;font-size:14px">A Forja te avisa quando estiver na hora da água, do treino ou de fechar o dia. Só quando faltar algo, e no máximo 3 por dia.</p>
+    <div><button class="btn primary" data-push="on" ${pushBusy?'disabled':''}>${pushBusy?'Ativando…':'Ativar lembretes'}</button></div>`;
+  else{const pr=pushPrefs||PUSH_DEF;
+    h=`<p class="note" style="margin:0;font-size:14px"><b style="color:var(--good)">Ativados neste aparelho.</b> Escolha o que quer receber:</p>
+    <div class="opts">${PUSH_TYPES.map(([k,l,d])=>`<button class="btn" data-pref="${k}" aria-pressed="${!!pr[k]}">${pr[k]?'✓ ':''}${l}<span class="note" style="margin-left:auto;font-weight:400;padding-left:8px">${d}</span></button>`).join('')}</div>
+    <div class="row"><button class="btn" data-push="test" ${pushBusy?'disabled':''}>Enviar notificação de teste</button><button class="btn ghost sm" data-push="off" ${pushBusy?'disabled':''}>Desativar</button></div>`}
+  body.innerHTML=h;
+}
+function renderNudge(){
+  const c=$('pushNudge'); const t=todayStr();
+  const show=mode==='cloud'&&!S&&P&&P.tutorialDone&&pushSupport()==='ok'&&!pushSub&&Notification.permission==='default'&&(!P.pushNudgeAt||daysBetween(P.pushNudgeAt,t)>=7);
+  c.hidden=!show; if(!show)return;
+  c.innerHTML=`<div class="ch"><div class="tile w"><span data-ic="bell"></span></div><h2>Quer lembretes?</h2><button class="x" data-push="later" aria-label="Agora não">×</button></div>
+    <p class="note" style="margin:0;font-size:14px">A Forja pode te avisar na hora da água, do treino e de fechar o dia. Só quando faltar algo, no máximo 3 por dia.</p>
+    <div class="row"><button class="btn primary" data-push="on" ${pushBusy?'disabled':''}>Ativar lembretes</button><button class="btn ghost sm" data-push="later">Agora não</button></div>`;
+  paintIcons(c);
+}
+for(const id of['pushBody','pushNudge'])$(id).addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const a=b.dataset.push;
+  if(a==='on')return enablePush();
+  if(a==='off')return disablePush();
+  if(a==='test')return testPush();
+  if(a==='later'){P.pushNudgeAt=todayStr();scheduleSave();track('push_later');renderNudge();return}
+  if(b.dataset.pref&&pushSub){const k=b.dataset.pref;const prev=pushPrefs||PUSH_DEF;const next={...prev,[k]:!prev[k]};pushPrefs=next;renderPush();
+    try{await savePushSub(pushSub,next);track('push_pref',{[k]:next[k]})}catch(err){pushPrefs=prev;renderPush();toast([['bad','Não deu para salvar a preferência.']])}}
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.type==='push_open')track('push_open')});
 
 /* ====================== Painel do piloto (só administradores) ====================== */
 async function fetchAll(q){const out=[];for(let i=0;i<50;i++){const{data,error}=await q().range(i*1000,i*1000+999);if(error)throw error;out.push(...(data||[]));if(!data||data.length<1000)break}return out}
@@ -1886,7 +1988,7 @@ function renderAdmin(act,days,pls,fbs){
   h+=`<div class="card stack"><div class="between"><h2>Jogadores ativos por dia</h2><span class="note">últimos 30 dias</span></div>
     <div class="chartbox" id="dauBox"><svg class="dau chart" id="dauSvg" role="img" aria-label="Gráfico de jogadores ativos por dia"></svg><div class="tip" id="dauTip" hidden></div></div></div>`;
   // uso por função
-  const FEAT=[['water','Registrou água'],['workout','Registrou treino'],['meal_add','Registrou refeição'],['checkin','Fez check-in'],['photo','Postou foto'],['weight','Registrou peso'],['react','Reagiu no feed'],['view_rank','Abriu o ranking']];
+  const FEAT=[['water','Registrou água'],['workout','Registrou treino'],['meal_add','Registrou refeição'],['checkin','Fez check-in'],['photo','Postou foto'],['weight','Registrou peso'],['react','Reagiu no feed'],['view_rank','Abriu o ranking'],['push_open','Abriu por um lembrete']];
   const userDays=act.length;
   h+=`<div class="card stack"><div class="between"><h2>Uso por função</h2><span class="note">% dos dias de uso em que a função foi usada</span></div><div class="tbl-wrap"><table><thead><tr><th>Função</th><th class="r">% dos dias</th><th style="width:40%"></th></tr></thead><tbody>
     ${FEAT.map(([k,l])=>{const n=act.filter(r=>r.counts&&r.counts[k]).length,v=pct(n,userDays);return `<tr><td>${l}</td><td class="r num">${v==null?'—':v+'%'}</td><td><div class="hbar" style="width:${v||0}%"></div></td></tr>`}).join('')}
@@ -1997,7 +2099,8 @@ function enterGame(){
   show('game'); renderAll(); setSync(mode==='cloud'?'Salvo na nuvem':'Salvo neste aparelho');
   if(ev.length){toast(ev);save()}
   startTimers();
-  if(mode==='cloud'){try{evq=JSON.parse(localStorage.getItem('forja_evq_'+uid)||'[]')}catch(e){evq=[]} trackOpen(); flushEvents(); checkAdmin()}
+  if(mode==='cloud'){try{evq=JSON.parse(localStorage.getItem('forja_evq_'+uid)||'[]')}catch(e){evq=[]} trackOpen(); flushEvents(); checkAdmin(); refreshPush();
+    if(new URLSearchParams(location.search).get('src')==='push'){track('push_open');history.replaceState(null,'',location.pathname)}}
   if(!P.tutorialDone)setTimeout(openTutorial,600);
 }
 function startTimers(){
