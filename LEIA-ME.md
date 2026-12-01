@@ -4,7 +4,7 @@ O app é um **PWA**: as pessoas abrem um link e instalam direto do navegador, co
 
 Você vai usar dois serviços gratuitos:
 - **Supabase**: guarda as contas, o progresso e as fotos.
-- **Netlify**: hospeda o app e dá o link para compartilhar.
+- **GitHub Pages**: hospeda o app e dá o link para compartilhar.
 
 Tempo estimado: uns 20 minutos.
 
@@ -36,15 +36,13 @@ window.FORJA_CONFIG = {
 
 A chave "anon public" pode ficar no app. Quem protege os dados são as regras criadas pelo `schema.sql`: cada pessoa só altera o próprio progresso. **Nunca** coloque aqui a chave `service_role`.
 
-## Passo 3: publicar (Netlify)
+## Passo 3: publicar (GitHub Pages)
 
-1. Entre em **app.netlify.com** e crie uma conta.
-2. Vá em **Add new site → Deploy manually** e **arraste a pasta `forja-app` inteira** para a área indicada.
-3. Em segundos o site estará no ar, com um endereço tipo `https://nome-aleatorio.netlify.app`.
-4. Em **Site configuration → Change site name**, troque para algo como `forja-treino`. O link vira `https://forja-treino.netlify.app`.
-5. No Supabase, vá em **Authentication → URL Configuration** e coloque esse link em **Site URL**.
-
-Para atualizar o app no futuro, arraste a pasta de novo em **Deploys**.
+O app fica no repositório **a-forja-app/forja** e é publicado pelo GitHub Pages, gratuito e sem créditos.
+- Endereço: **https://a-forja-app.github.io/forja/**
+- Configuração: no repositório, **Settings → Pages → Deploy from a branch → main / (root)**.
+- Atualizar: qualquer mudança enviada para a branch `main` entra no ar em 1 a 2 minutos.
+- No Supabase, **Authentication → URL Configuration → Site URL** deve ser o endereço acima.
 
 ## Passo 4: instalar e convidar
 

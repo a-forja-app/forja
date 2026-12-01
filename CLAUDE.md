@@ -1,0 +1,18 @@
+# Forja — notas para quem for mexer no projeto
+
+App de treino gamificado (PWA) em português. Site estático publicado pelo GitHub Pages em
+https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: Supabase.
+
+## Arquivos
+- `index.html`: o app inteiro (HTML, CSS e JS num arquivo só). Sem build.
+- `config.js`: URL e chave publishable do Supabase (são públicas por natureza).
+- `supabase.js`: supabase-js 2.45.4 (UMD) incluído localmente.
+- `sw.js`: service worker (rede primeiro, cópia em cache como reserva). Aumente `VERSION` ao trocar ícones ou arquivos do shell.
+- `supabase/schema.sql`: tabelas `states` (progresso privado) e `players` (ficha pública), regras RLS, grants e bucket `checkins` para fotos.
+
+## Regras importantes
+- Use só caminhos relativos: o site vive em `/forja/`, não na raiz do domínio.
+- Sincronização entre aparelhos: cada gravação aumenta `P.rev` e grava um `P.wid` único; antes de salvar e ao voltar para o app,
+  compara com a nuvem e junta (`mergeStates`/`mergeToday`) em vez de sobrescrever. Não remova isso.
+- Ao carregar da nuvem com erro, NUNCA mostre a criação de personagem (isso já fez usuário perder progresso).
+- Teste mudanças no navegador (Playwright) antes de publicar; o usuário não é programador e usa o app no iPhone instalado como PWA.
