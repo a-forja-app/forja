@@ -12,6 +12,13 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `supabase/pilot.sql`: piloto — `events` (registro de uso via `track()`), `feedback` (sugestões, pesquisa semanal, interesse no Pro), `admins`,
   funções `pilot_activity`/`pilot_days` (métricas só para admins) e `delete_my_account`. Rode depois do schema.sql.
 
+## Alimentação
+- Item de refeição: `[id, quantidade, info]`; `info` guarda nome, base (`u:'p'` porções ou `u:'g'` gramas por 100 g) e macros, para o registro
+  não depender da base estar carregada. Itens antigos `[id, qtd]` são convertidos por `mealItems()`.
+- Bases: `FOODS` (porções médias, inclui suplementos genéricos), `data/taco.json` (TACO, 591 alimentos, gerado de raulfdm/taco-api, MIT),
+  Open Food Facts (código de barras via `/api/v2/product`, busca por nome via search.openfoodfacts.org) e `P.myFoods` (criados pelo usuário).
+- Campos decimais usam `type="text" inputmode="decimal"` (vírgula funciona no iPhone).
+
 ## Lembretes (Web Push)
 - `supabase/functions/forja-lembretes/index.ts`: Edge Function chamada pelo pg_cron a cada 15 min; decide (`decide()`) e envia no máximo 3 lembretes/dia
   por aparelho, no fuso de cada um. Web Push + VAPID implementados com WebCrypto (sem bibliotecas). Chaves VAPID ficam em `push_config` (só servidor);

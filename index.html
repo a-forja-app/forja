@@ -155,7 +155,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 button:disabled{opacity:.4;cursor:not-allowed}
 input[type=text],input[type=number],input[type=email],input[type=password],select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:9px 12px;min-width:0}
 input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[type=password]:focus,select:focus{border-color:var(--accent);outline:none}
-input[type=number]{width:80px}
+input[type=number],input[inputmode=decimal]{width:80px}
+.fields input[inputmode=decimal],.fgrid input[inputmode=decimal]{width:100%}
 .field{display:flex;flex-direction:column;gap:7px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .fields input,.fields select{width:100%}
@@ -290,6 +291,7 @@ td.r,th.r{text-align:right}
 .picker{background:var(--surface2);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
 .picker input{width:100%;background:var(--surface)}
 .picker .segc{background:var(--surface)}
+.picker .btn{background:var(--surface);border-color:var(--line)}
 .flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:280px;overflow:auto}
 .fopt{font:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--ink)}
 .fopt:hover{border-color:var(--accent)}
@@ -363,6 +365,11 @@ textarea:focus{border-color:var(--accent);outline:none}
 .health{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--water) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--water) 25%,var(--line))}
 .health p{margin:0;font-size:13.5px;color:var(--ink);line-height:1.5}
 .health .tile{background:color-mix(in srgb,var(--water) 16%,transparent);color:var(--water)}
+.scanbox{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanbox::after{content:"";position:absolute;left:12%;right:12%;top:45%;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fgrid input{width:100%}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(30px)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
@@ -451,9 +458,9 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div><h2 style="font-size:26px">Crie seu personagem</h2><p class="note" style="margin:6px 0 0;font-size:14px">Ele começa do seu jeito de hoje e muda conforme seu treino, sua alimentação e sua água.</p></div>
       <div class="fields">
         <div class="field"><label class="label" for="oNick">Apelido no ranking</label><input type="text" id="oNick" maxlength="18"></div>
-        <div class="field"><label class="label" for="oKg">Peso atual (kg)</label><input type="number" id="oKg" min="30" max="300" step="0.1" inputmode="decimal" placeholder="75"></div>
+        <div class="field"><label class="label" for="oKg">Peso atual (kg)</label><input type="text" id="oKg" min="30" max="300" step="0.1" inputmode="decimal" placeholder="75"></div>
         <div class="field"><label class="label" for="oGoal">Objetivo</label><select id="oGoal"><option value="perder">Perder gordura</option><option value="ganhar" selected>Ganhar massa</option><option value="manter">Manter e ficar forte</option></select></div>
-        <div class="field"><label class="label" for="oTarget">Meta de peso (kg)</label><input type="number" id="oTarget" min="30" max="300" step="0.1" inputmode="decimal" placeholder="80"></div>
+        <div class="field"><label class="label" for="oTarget">Meta de peso (kg)</label><input type="text" id="oTarget" min="30" max="300" step="0.1" inputmode="decimal" placeholder="80"></div>
         <div class="field"><label class="label" for="oHeight">Altura (cm)</label><input type="number" id="oHeight" min="120" max="230" step="1" inputmode="numeric" placeholder="175"></div>
         <div class="field"><label class="label" for="oAge">Idade</label><input type="number" id="oAge" min="13" max="100" step="1" inputmode="numeric" placeholder="30"></div>
       </div>
@@ -588,7 +595,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div id="tab-evo" class="col" hidden>
         <div class="card stack">
           <div class="ch"><div class="tile g"><span data-ic="scale"></span></div><h2>Peso</h2><span class="note" id="wGoalTxt"></span></div>
-          <div class="row"><input type="number" id="wIn" min="30" max="300" step="0.1" inputmode="decimal" placeholder="kg" aria-label="Peso de hoje em kg"><button class="btn primary" id="wSave">Registrar peso de hoje</button></div>
+          <div class="row"><input type="text" id="wIn" min="30" max="300" step="0.1" inputmode="decimal" placeholder="kg" aria-label="Peso de hoje em kg"><button class="btn primary" id="wSave">Registrar peso de hoje</button></div>
           <div class="meter"><div class="between"><span class="note" id="wProgTxt"></span><b class="num" style="font-size:13px" id="wProgPct"></b></div><div class="bar"><i id="wProgFill" style="background:var(--good)"></i></div></div>
           <p class="note" style="margin:0">Registrar o peso vale +15 XP e conta para o ranking de meta. No ranking aparece só o progresso, nunca o seu peso.</p>
         </div>
@@ -619,7 +626,7 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="fields">
             <div class="field"><label class="label" for="pNick">Apelido no ranking</label><input type="text" id="pNick" maxlength="18"></div>
             <div class="field"><label class="label" for="pGoal">Objetivo</label><select id="pGoal"><option value="perder">Perder gordura</option><option value="ganhar">Ganhar massa</option><option value="manter">Manter e ficar forte</option></select></div>
-            <div class="field"><label class="label" for="pTarget">Meta de peso (kg)</label><input type="number" id="pTarget" min="30" max="300" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label class="label" for="pTarget">Meta de peso (kg)</label><input type="text" id="pTarget" min="30" max="300" step="0.1" inputmode="decimal"></div>
             <div class="field"><label class="label" for="pHeight">Altura (cm)</label><input type="number" id="pHeight" min="120" max="230" step="1" inputmode="numeric"></div>
             <div class="field"><label class="label" for="pAge">Idade</label><input type="number" id="pAge" min="13" max="100" step="1" inputmode="numeric"></div>
             <div class="field"><label class="label" for="pSex">Sexo (para os cálculos)</label><select id="pSex"><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
@@ -713,6 +720,13 @@ textarea:focus{border-color:var(--accent);outline:none}
   </div>
 </div>
 
+<div class="modal" id="foodModal" hidden role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="sheet">
+    <div class="between"><h3 id="fmTitle"></h3><button class="x" id="fmClose" aria-label="Fechar">×</button></div>
+    <div id="fmBody" class="stack"></div>
+  </div>
+</div>
+
 <div class="modal" id="privacy" hidden role="dialog" aria-modal="true" aria-labelledby="privTitle">
   <div class="sheet">
     <h3 id="privTitle">Privacidade e dados</h3>
@@ -764,7 +778,7 @@ const FOODS=[
  ['ovo','Ovo','1 unidade',72,6.3,.4,5,1,'','prot'],['omelete','Omelete','2 ovos',190,13,1,15,.9,'','prot'],
  ['frango','Frango grelhado','100 g',165,31,0,3.6,1,'','prot'],['carne','Carne vermelha','100 g',220,26,0,12,.8,'','prot'],
  ['patinho','Patinho moído','100 g',190,27,0,8,.9,'','prot'],['peixe','Peixe grelhado','100 g',130,26,0,2.7,1,'','prot'],
- ['atum','Atum em lata','1 lata',160,30,0,4,.9,'','prot'],['whey','Whey protein','1 dose (30 g)',120,24,3,1.5,.9,'','prot'],
+ ['atum','Atum em lata','1 lata',160,30,0,4,.9,'','prot'],['whey','Whey protein concentrado','1 dose (30 g)',120,24,3,1.5,.9,'','sup'],
  ['linguica','Linguiça','100 g',300,15,2,26,.2,'','prot'],
  ['arroz','Arroz branco','4 colheres',160,3,35,.3,.7,'','carb'],['arrozint','Arroz integral','4 colheres',150,3.5,32,1.2,1,'','carb'],
  ['feijao','Feijão','1 concha',100,6.5,17,.5,1,'','carb'],['batatadoce','Batata-doce','150 g',130,2,30,.2,1,'','carb'],
@@ -785,9 +799,13 @@ const FOODS=[
  ['doce','Doce ou sobremesa','1 porção',250,3,38,10,0,'s','lanche'],
  ['cafe','Café sem açúcar','1 xícara',5,.3,0,0,1,'','beb'],['suco','Suco natural','1 copo',110,1,26,.3,.8,'v','beb'],
  ['refri','Refrigerante','1 lata',140,0,37,0,0,'s','beb'],['cerveja','Cerveja','1 lata',150,1,13,0,0,'','beb'],
- ['achocolatado','Achocolatado','1 copo',180,7,26,5,.4,'s','beb']];
+ ['achocolatado','Achocolatado','1 copo',180,7,26,5,.4,'s','beb'],
+ ['wheyiso','Whey protein isolado','1 dose (30 g)',110,26,1,.5,.9,'','sup'],['albumina','Albumina','30 g',110,25,1.5,0,.9,'','sup'],
+ ['caseina','Caseína','1 dose (30 g)',110,24,3,.5,.9,'','sup'],['creatina','Creatina','1 dose (5 g)',0,0,0,0,1,'','sup'],
+ ['hiper','Hipercalórico','1 dose (100 g)',380,20,70,2,.5,'','sup'],['bcaa','BCAA','1 dose (5 g)',20,5,0,0,.8,'','sup'],
+ ['pretreino','Pré-treino','1 dose',10,0,2,0,.6,'','sup']];
 const FOOD=Object.fromEntries(FOODS.map(f=>[f[0],f]));
-const FOOD_CATS=[['prot','Proteínas'],['carb','Carboidratos'],['fruta','Frutas e verduras'],['lat','Laticínios'],['lanche','Lanches e doces'],['beb','Bebidas']];
+const FOOD_CATS=[['prot','Proteínas'],['sup','Suplementos'],['carb','Carboidratos'],['fruta','Frutas e verduras'],['lat','Laticínios'],['lanche','Lanches e doces'],['beb','Bebidas']];
 const MEALS=[['cafe','Café da manhã'],['almoco','Almoço'],['lanche','Lanche'],['jantar','Jantar'],['ceia','Ceia']];
 const WEEKLY=[{id:'t',name:'4 treinos',need:4,key:'train',xp:150},{id:'w',name:'Água em 6 dias',need:6,key:'water',xp:100},{id:'p',name:'Proteína em 5 dias',need:5,key:'prot',xp:100}];
 
@@ -841,9 +859,15 @@ const BMI_CLASS=[[0,'Abaixo do peso','var(--water)'],[18.5,'Peso normal','var(--
 const bmiClass=v=>{let c=BMI_CLASS[0];for(const x of BMI_CLASS)if(v>=x[0])c=x;return c};
 const fatGoalFor=Q=>Math.round(curKg(Q)*.9);
 const carbGoalFor=Q=>Math.max(50,Math.round((kcalGoalFor(Q)-protGoalFor(Q)*4-fatGoalFor(Q)*9)/4));
-function mealItems(Q,k){const a=Q.today.meals&&Q.today.meals[k];return Array.isArray(a)?a.filter(x=>Array.isArray(x)&&FOOD[x[0]]):[]}
+/* Item de refeição: [id, quantidade, info]. info traz os valores, então o registro não depende da base estar carregada.
+   info.u='p' (porções: quantidade × porção) ou 'g' (gramas: valores por 100 g). */
+const infoFromFOOD=f=>({id:f[0],n:f[1],u:'p',b:1,por:f[2],k:f[3],p:f[4],c:f[5],f:f[6],q:f[7],fl:f[8]});
+const infoFromTACO=r=>({id:'t'+r[0],n:r[1],u:'g',b:100,def:100,por:'100 g',k:r[3],p:r[4],c:r[5],f:r[6],q:r[7],fl:r[8],src:'TACO'});
+function mealItems(Q,k){const a=Q.today.meals&&Q.today.meals[k];if(!Array.isArray(a))return[];
+  return a.map(x=>{if(!Array.isArray(x))return null;const inf=x[2]||(FOOD[x[0]]?infoFromFOOD(FOOD[x[0]]):(Q.myFoods||{})[x[0]]);return inf?[x[0],Number(x[1])||1,inf]:null}).filter(Boolean)}
 function sumItems(items){const t={kcal:0,p:0,c:0,f:0,qk:0,veg:false,sugar:false};
-  for(const[id,q0]of items){const f=FOOD[id],q=clamp(Number(q0)||1,.5,10);t.kcal+=f[3]*q;t.p+=f[4]*q;t.c+=f[5]*q;t.f+=f[6]*q;t.qk+=f[7]*f[3]*q;if(f[8].includes('v'))t.veg=true;if(f[8].includes('s'))t.sugar=true}
+  for(const[,amt,inf]of items){const fac=clamp(Number(amt)||1,.01,5000)/(inf.b||1),k=(Number(inf.k)||0)*fac;t.kcal+=k;t.p+=(Number(inf.p)||0)*fac;t.c+=(Number(inf.c)||0)*fac;t.f+=(Number(inf.f)||0)*fac;t.qk+=(Number(inf.q)||0)*k;
+    if(String(inf.fl||'').includes('v'))t.veg=true;if(String(inf.fl||'').includes('s'))t.sugar=true}
   return t}
 function dayFood(Q){const t={kcal:0,p:0,c:0,f:0,qk:0,veg:false,sugar:false,logged:0};
   for(const[k]of MEALS){const it=mealItems(Q,k);if(!it.length)continue;t.logged++;const m=sumItems(it);for(const x of['kcal','p','c','f','qk'])t[x]+=m[x];t.veg=t.veg||m.veg;t.sugar=t.sugar||m.sugar}
@@ -1262,7 +1286,7 @@ function mergeToday(a,b){
   t.rest=!!(a.rest||b.rest); t.weighed=!!(a.weighed||b.weighed); t.checkin=!!(a.checkin||b.checkin); t.photo=b.photo||a.photo||null;
   const ex=new Map(); for(const e of [...(b.ex||[]),...(a.ex||[])]){const o=ex.get(e.n);if(!o||v(e)>v(o))ex.set(e.n,e)} t.ex=[...ex.values()];
   t.meals={}; for(const k of new Set([...Object.keys(a.meals||{}),...Object.keys(b.meals||{})])){const m=new Map();
-    for(const it of [...(Array.isArray((b.meals||{})[k])?b.meals[k]:[]),...(Array.isArray((a.meals||{})[k])?a.meals[k]:[])]){const o=m.get(it[0]);m.set(it[0],[it[0],Math.max(o?o[1]:0,it[1])])}
+    for(const it of [...(Array.isArray((b.meals||{})[k])?b.meals[k]:[]),...(Array.isArray((a.meals||{})[k])?a.meals[k]:[])]){if(!Array.isArray(it))continue;const o=m.get(it[0]);m.set(it[0],[it[0],Math.max(o?o[1]:0,it[1]),it[2]||(o&&o[2])||undefined].filter(x=>x!==undefined))}
     t.meals[k]=[...m.values()]}
   return t;
 }
@@ -1274,6 +1298,8 @@ function mergeStates(L,Rm){
   const by=(arr,key)=>{const m=new Map();for(const x of arr)m.set(key(x),x);return[...m.values()]};
   base.feed=by([...(Rm.feed||[]),...(L.feed||[])],f=>f.t).sort((a,b)=>b.t-a.t).slice(0,15);
   base.reacts=by([...(Rm.reacts||[]),...(L.reacts||[])],r=>r[0]).slice(-150);
+  base.myFoods={...(Rm.myFoods||{}),...(L.myFoods||{})};
+  base.recentFoods=by([...(Rm.recentFoods||[]),...(L.recentFoods||[])].reverse(),x=>x.id).reverse().slice(0,25);
   base.weights=by([...(Rm.weights||[]),...(L.weights||[])],w=>w.d).sort((a,b)=>a.d<b.d?-1:1).slice(-400);
   base.lifts={}; for(const n of new Set([...Object.keys(Rm.lifts||{}),...Object.keys(L.lifts||{})]))
     base.lifts[n]=by([...((Rm.lifts||{})[n]||[]),...((L.lifts||{})[n]||[])],x=>x.d).sort((a,b)=>a.d<b.d?-1:1).slice(-60);
@@ -1428,7 +1454,7 @@ function renderWorkout(){
   $('exAdd').innerHTML=`<option value="">+ Exercício…</option>`+Object.keys(EX).filter(n=>!t.ex.some(e=>e.n===n)).map(n=>`<option>${esc(n)}</option>`).join('');
   $('exList').innerHTML=t.ex.length?t.ex.map((ex,i)=>{const l=lastLift(P,ex.n);
     return `<div class="exrow" data-i="${i}" id="exr${i}"><span class="nm">${esc(ex.n)}</span>
-      <span class="ins"><input type="number" id="exkg${i}" data-f="kg" min="0" max="600" step="0.5" inputmode="decimal" placeholder="${l?l.kg:'kg'}" value="${ex.kg||''}" aria-label="Carga em kg de ${esc(ex.n)}">kg ×
+      <span class="ins"><input type="text" id="exkg${i}" data-f="kg" min="0" max="600" step="0.5" inputmode="decimal" placeholder="${l?l.kg:'kg'}" value="${ex.kg||''}" aria-label="Carga em kg de ${esc(ex.n)}">kg ×
       <input type="number" id="exrp${i}" data-f="reps" min="0" max="100" step="1" inputmode="numeric" placeholder="${l?l.reps:'reps'}" value="${ex.reps||''}" aria-label="Repetições de ${esc(ex.n)}"></span>
       <button class="x" data-del="${i}" aria-label="Remover ${esc(ex.n)}">×</button><span class="info" id="exi${i}"></span></div>`}).join('')
     :`<div class="empty">Toque em Superiores, Pernas ou Full body para montar o treino, ou adicione exercícios um a um.</div>`;
@@ -1465,23 +1491,168 @@ function updateExInfo(){
 }
 
 /* --- Alimentação --- */
+let TACO=null, tacoLoading=null, pickTab='rec', pickResults=new Map();
+const nrm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function loadTaco(){if(TACO)return Promise.resolve(TACO);if(!tacoLoading)tacoLoading=fetch('data/taco.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{TACO=j;return j}).catch(e=>{tacoLoading=null;throw e});return tacoLoading}
+const qColor=q=>q>=.8?'var(--good)':q>=.5?'var(--gold)':'var(--bad)';
+function itemLine(amt,inf){const fac=amt/(inf.b||1);const base=inf.u==='g'?`${nf(amt,0)} g`:`${esc(inf.por||'porção')}${amt!==1?' × '+nf(amt):''}`;return `${base} · ${nf(inf.k*fac,0)} kcal · P ${nf(inf.p*fac,0)} g`}
 function renderFood(){
   const fq=s=>`${nf(s.kcal,0)} kcal · P ${nf(s.p,0)} g · C ${nf(s.c,0)} g · G ${nf(s.f,0)} g`;
   $('meals').innerHTML=MEALS.map(([k,n])=>{
     const it=mealItems(P,k), sm=sumItems(it);
     let h=`<div class="mblk"><div class="mhead"><div><b>${n}</b><small>${it.length?fq(sm):'Nada registrado'}</small></div><button class="btn sm" data-open="${k}">${pickMeal===k?'Fechar':'+ Adicionar'}</button></div>`;
-    it.forEach(([id,q],i)=>{const f=FOOD[id];h+=`<div class="fitem"><div><span class="qd" style="--c:${f[7]>=.8?'var(--good)':f[7]>=.5?'var(--gold)':'var(--bad)'}"></span>${esc(f[1])}<small>${esc(f[2])}${q!==1?' × '+nf(q):''} · ${nf(f[3]*q,0)} kcal · P ${nf(f[4]*q,0)} g</small></div>
-      <div class="stepper"><button data-step="${k}:${i}:-1" aria-label="Menos">−</button><b class="num">${nf(q)}</b><button data-step="${k}:${i}:1" aria-label="Mais">+</button></div><button class="x" data-rm="${k}:${i}" aria-label="Remover ${esc(f[1])}">×</button></div>`});
-    if(pickMeal===k)h+=`<div class="picker"><input type="text" id="foodQ" placeholder="Buscar alimento" value="${esc(pickQ)}" aria-label="Buscar alimento">
-      <div class="segc">${FOOD_CATS.map(([c,l])=>`<button data-cat="${c}" aria-pressed="${!pickQ&&pickCat===c}">${l}</button>`).join('')}</div><div class="flist" id="foodList"></div></div>`;
+    it.forEach(([id,amt,inf],i)=>{
+      const ctl=inf.u==='g'?`<label class="row" style="gap:4px;font-size:13px;color:var(--muted)"><input type="number" class="gram" data-g="${k}:${i}" value="${Math.round(amt)}" min="1" max="3000" step="5" inputmode="numeric" aria-label="Gramas de ${esc(inf.n)}" style="width:76px;padding:6px 8px;text-align:center">g</label>`
+        :`<div class="stepper"><button data-step="${k}:${i}:-1" aria-label="Menos">−</button><b class="num">${nf(amt)}</b><button data-step="${k}:${i}:1" aria-label="Mais">+</button></div>`;
+      h+=`<div class="fitem"><div><span class="qd" style="--c:${qColor(inf.q)}"></span>${esc(inf.n)}<small>${itemLine(amt,inf)}</small></div>${ctl}<button class="x" data-rm="${k}:${i}" aria-label="Remover ${esc(inf.n)}">×</button></div>`});
+    if(pickMeal===k)h+=`<div class="picker">
+      <input type="text" id="foodQ" placeholder="Buscar: arroz, frango, banana, whey…" value="${esc(pickQ)}" aria-label="Buscar alimento" autocomplete="off">
+      <div class="row" style="gap:6px"><button class="btn sm" data-act="barcode">Código de barras</button><button class="btn sm" data-act="off">Buscar marca</button><button class="btn sm" data-act="custom">Criar alimento</button></div>
+      <div id="pickTabs"></div><div class="flist" id="foodList"></div>
+      <p class="note" style="margin:0;font-size:11.5px">Fontes: Tabela TACO (NEPA/Unicamp), Open Food Facts e porções médias. Valores aproximados.</p></div>`;
     return h+'</div>'}).join('');
-  if(pickMeal)renderFoodList();
+  if(pickMeal){renderFoodList();loadTaco().then(()=>{if(pickMeal)renderFoodList()}).catch(()=>{})}
+}
+function searchFoods(q){
+  const toks=nrm(q).split(/\s+/).filter(Boolean), out=[];
+  const hit=n=>{const s=nrm(n);return toks.every(t=>s.includes(t))};
+  const sc=n=>{const s=nrm(n);let v=0;if(s.startsWith(toks[0]))v+=3;if(/cozid|grelhad|assad/.test(s))v+=1;if(/\bcru\b|\bcrua\b/.test(s))v-=1;return v-s.length/60};
+  for(const inf of Object.values(P.myFoods||{}))if(hit(inf.n))out.push([inf,sc(inf.n)+5]);
+  for(const f of FOODS)if(hit(f[1]))out.push([infoFromFOOD(f),sc(f[1])+4]);
+  if(TACO)for(const r of TACO.foods)if(hit(r[1]))out.push([infoFromTACO(r),sc(r[1])]);
+  return out.sort((a,b)=>b[1]-a[1]).slice(0,60).map(x=>x[0]);
 }
 function renderFoodList(){
-  const el=$('foodList'); if(!el)return;
-  const q=pickQ.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-  const list=FOODS.filter(f=>q?f[1].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(q):f[9]===pickCat);
-  el.innerHTML=list.length?list.map(f=>`<button class="fopt" data-add="${f[0]}"><span>${esc(f[1])}</span><small>${esc(f[2])} · ${f[3]} kcal · P ${nf(f[4])} g</small></button>`).join(''):'<p class="note" style="margin:4px">Nenhum alimento encontrado.</p>';
+  const el=$('foodList'), tabs=$('pickTabs'); if(!el)return;
+  let list=[], empty='Nenhum alimento encontrado. Tente outra palavra, o código de barras ou “Criar alimento”.';
+  if(pickQ.trim()){tabs.innerHTML='';list=searchFoods(pickQ);if(!TACO&&tacoLoading)empty='Carregando a tabela de alimentos…'}
+  else{
+    tabs.innerHTML=`<div class="segc">${[['rec','Recentes'],['rap','Mais comuns'],['meus','Meus alimentos']].map(([v,l])=>`<button data-tab2="${v}" aria-pressed="${pickTab===v}">${l}</button>`).join('')}</div>`+
+      (pickTab==='rap'?`<div class="segc" style="margin-top:6px">${FOOD_CATS.map(([c,l])=>`<button data-cat="${c}" aria-pressed="${pickCat===c}">${l}</button>`).join('')}</div>`:'');
+    if(pickTab==='rec'){list=(P.recentFoods||[]).map(x=>x.inf).filter(Boolean);empty='Os alimentos que você registrar aparecem aqui. Use a busca acima: são mais de 600 opções.'}
+    else if(pickTab==='meus'){list=Object.values(P.myFoods||{});empty='Nenhum alimento seu ainda. Use “Criar alimento” ou “Código de barras” para salvar produtos da sua marca.'}
+    else list=FOODS.filter(f=>f[9]===pickCat).map(infoFromFOOD);
+  }
+  pickResults=new Map(list.map(inf=>[inf.id,inf]));
+  el.innerHTML=list.length?list.map(inf=>`<button class="fopt" data-pick="${esc(inf.id)}"><span>${esc(inf.n)}</span><small>${inf.u==='g'?(inf.def&&inf.def!==100?`${esc(inf.por||inf.def+' g')} · `:'100 g · ')+nf(inf.k*((inf.def&&inf.def!==100?inf.def:100)/100),0):esc(inf.por)+' · '+nf(inf.k,0)} kcal · P ${nf(inf.u==='g'?inf.p*((inf.def&&inf.def!==100?inf.def:100)/100):inf.p,1)} g${inf.src==='TACO'?'':inf.src==='off'?' · rótulo':inf.src==='c'?' · seu':''}</small></button>`).join('')
+    :`<p class="note" style="margin:4px">${empty}</p>`;
+}
+/* ---- Open Food Facts (produtos de marca) ---- */
+const OFF='https://world.openfoodfacts.org', OFF_FIELDS='code,product_name,product_name_pt,brands,nutriments,serving_size,serving_quantity,nutriscore_grade,nova_group';
+function offInfo(pr){
+  const n=pr.nutriments||{}, g=x=>{const v=Number(x);return isFinite(v)?v:null};
+  let k=g(n['energy-kcal_100g']); if(k==null&&g(n['energy_100g'])!=null)k=g(n['energy_100g'])/4.184;
+  const pp=g(n.proteins_100g), cc=g(n.carbohydrates_100g), ff=g(n.fat_100g);
+  if(k==null||pp==null)return null;
+  const name=String(pr.product_name_pt||pr.product_name||'Produto').trim().slice(0,60), brand=String(pr.brands||'').split(',')[0].trim().slice(0,30);
+  const sq=Number(pr.serving_quantity), def=sq>0&&sq<2000?Math.round(sq):100;
+  const q={a:1,b:.8,c:.6,d:.3,e:.1}[String(pr.nutriscore_grade||'').toLowerCase()]??(Number(pr.nova_group)===4?.3:.6);
+  return{id:'o'+String(pr.code||Date.now()).replace(/\D/g,'').slice(0,20),n:brand&&!nrm(name).includes(nrm(brand))?`${name} (${brand})`:name,u:'g',b:100,def,
+    por:def!==100?`${String(pr.serving_size||def+' g').slice(0,30)}`:'100 g',k:Math.round(k),p:Math.round(pp*10)/10,c:Math.round((cc||0)*10)/10,f:Math.round((ff||0)*10)/10,q,fl:(g(n.sugars_100g)||0)>=20?'s':'',src:'off'};
+}
+async function offProduct(code){const r=await fetch(`${OFF}/api/v2/product/${encodeURIComponent(code)}.json?fields=${OFF_FIELDS}`);if(r.status===404)return null;if(!r.ok)throw new Error('off '+r.status);const j=await r.json();return j.status===1&&j.product?j.product:null}
+/* Busca: o serviço novo (search.openfoodfacts.org) acha os produtos; os valores vêm da ficha de cada um. Se falhar, tenta a busca antiga. */
+async function offSearch(q){
+  try{
+    const r=await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=24&langs=pt,en&fields=code,countries_tags`);
+    if(!r.ok)throw new Error('search '+r.status);
+    const j=await r.json(); const br=h=>(h.countries_tags||[]).includes('en:brazil')?1:0;
+    const hits=(j.hits||[]).filter(h=>h.code).sort((a,b)=>br(b)-br(a)).slice(0,10);
+    const prods=await Promise.all(hits.map(h=>offProduct(h.code).catch(()=>null)));
+    return prods.filter(Boolean);
+  }catch(e){
+    const r=await fetch(`${OFF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=24&fields=${OFF_FIELDS}&tagtype_0=countries&tag_contains_0=contains&tag_0=brazil`);
+    if(!r.ok)throw new Error('off '+r.status);const j=await r.json();return j.products||[];
+  }
+}
+let scanStream=null, scanTimer=null;
+function stopScan(){clearInterval(scanTimer);scanTimer=null;if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}}
+function closeFoodTool(){stopScan();$('foodModal').hidden=true}
+function saveMyFood(inf){P.myFoods=P.myFoods||{};P.myFoods[inf.id]=inf}
+function openFoodTool(kind){
+  const m=$('foodModal'), body=$('fmBody'); m.hidden=false;
+  if(kind==='custom'){
+    $('fmTitle').textContent='Criar alimento';
+    body.innerHTML=`<p>Copie os valores da tabela nutricional do rótulo. O alimento fica salvo em “Meus alimentos”.</p>
+      <div class="field"><label class="label" for="cfName">Nome</label><input type="text" id="cfName" maxlength="60" placeholder="Ex.: Whey Dux concentrado baunilha" value="${esc(pickQ)}"></div>
+      <div class="field"><label class="label" for="cfPor">Porção do rótulo</label><input type="text" id="cfPor" maxlength="30" placeholder="Ex.: 1 scoop (30 g)"></div>
+      <div class="fgrid">
+        <div class="field"><label class="label" for="cfK">Calorias (kcal)</label><input type="text" id="cfK" min="0" max="3000" inputmode="decimal"></div>
+        <div class="field"><label class="label" for="cfP">Proteínas (g)</label><input type="text" id="cfP" min="0" max="300" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label class="label" for="cfC">Carboidratos (g)</label><input type="text" id="cfC" min="0" max="500" step="0.1" inputmode="decimal"></div>
+        <div class="field"><label class="label" for="cfF">Gorduras (g)</label><input type="text" id="cfF" min="0" max="300" step="0.1" inputmode="decimal"></div>
+      </div>
+      <p class="note" id="cfErr" hidden style="color:var(--bad);margin:0"></p>
+      <button class="btn primary" id="cfSave">Salvar e adicionar</button>`;
+    $('cfName').focus(); return;
+  }
+  if(kind==='off'){
+    $('fmTitle').textContent='Buscar produto de marca';
+    body.innerHTML=`<p>Busca na Open Food Facts, uma base aberta de produtos. Nem toda marca está cadastrada; se não achar, use o código de barras ou crie o alimento.</p>
+      <div class="row"><input type="text" id="offQ" placeholder="Ex.: whey growth" value="${esc(pickQ)}" style="flex:1" autocomplete="off"><button class="btn primary" id="offGo">Buscar</button></div>
+      <div class="flist" id="offList"></div>`;
+    $('offQ').focus(); if(pickQ.trim().length>=3)doOffSearch(); return;
+  }
+  $('fmTitle').textContent='Código de barras';
+  const cam='BarcodeDetector' in window&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia;
+  body.innerHTML=`<p>${cam?'Aponte a câmera para o código de barras do produto ou digite os números.':'Digite os números que aparecem embaixo do código de barras do produto.'}</p>
+    ${cam?'<div class="scanbox" id="scanBox" hidden><video id="scanVid" playsinline muted></video></div><button class="btn" id="scanStart">Usar a câmera</button>':''}
+    <div class="row"><input type="text" id="bcIn" inputmode="numeric" maxlength="14" placeholder="7891234567890" style="flex:1" autocomplete="off"><button class="btn primary" id="bcGo">Buscar</button></div>
+    <div id="bcOut" class="stack"></div>`;
+}
+async function lookupBarcode(code){
+  const out=$('bcOut'); code=String(code).replace(/\D/g,'');
+  if(code.length<8){out.innerHTML='<p>Digite o código completo (8 a 14 números).</p>';return}
+  out.innerHTML='<p>Procurando…</p>';
+  try{
+    const pr=await offProduct(code); const inf=pr&&offInfo(pr);
+    if(!pr){out.innerHTML=`<p>Produto não encontrado na base. Você pode cadastrá-lo com os dados do rótulo.</p><button class="btn primary" data-fm="custom">Criar alimento</button>`;return}
+    if(!inf){out.innerHTML=`<p>Encontrei “${esc(pr.product_name||'produto')}”, mas sem tabela nutricional completa. Cadastre com os dados do rótulo.</p><button class="btn primary" data-fm="custom">Criar alimento</button>`;return}
+    out.innerHTML=`<div class="fopt" style="cursor:default"><span>${esc(inf.n)}</span><small>${esc(inf.por)} · ${nf(inf.k*inf.def/100,0)} kcal · P ${nf(inf.p*inf.def/100,1)} g · C ${nf(inf.c*inf.def/100,1)} g · G ${nf(inf.f*inf.def/100,1)} g</small></div>
+      <button class="btn primary" data-addoff="${esc(inf.id)}">Adicionar</button>`;
+    out._inf=inf; track('barcode_found');
+  }catch(e){out.innerHTML='<p>Não consegui consultar agora. Verifique a internet ou crie o alimento com os dados do rótulo.</p><button class="btn" data-fm="custom">Criar alimento</button>'}
+}
+async function doOffSearch(){
+  const q=$('offQ').value.trim(), el=$('offList'); if(q.length<3){el.innerHTML='<p class="note" style="margin:4px">Digite pelo menos 3 letras.</p>';return}
+  el.innerHTML='<p class="note" style="margin:4px">Buscando…</p>';
+  try{const list=(await offSearch(q)).map(offInfo).filter(Boolean);el._list=new Map(list.map(i=>[i.id,i]));
+    el.innerHTML=list.length?list.map(i=>`<button class="fopt" data-offpick="${esc(i.id)}"><span>${esc(i.n)}</span><small>${esc(i.por)} · ${nf(i.k*i.def/100,0)} kcal · P ${nf(i.p*i.def/100,1)} g</small></button>`).join(''):'<p class="note" style="margin:4px">Nada encontrado com tabela nutricional. Tente o código de barras ou crie o alimento.</p>';track('off_search',{n:list.length})}
+  catch(e){el.innerHTML='<p class="note" style="margin:4px">A busca de marcas da Open Food Facts está fora do ar agora (isso acontece às vezes). Tente o código de barras ou crie o alimento com os dados do rótulo.</p>'}
+}
+$('fmClose').onclick=closeFoodTool;
+$('foodModal').addEventListener('click',async e=>{
+  if(e.target.id==='foodModal'){closeFoodTool();return}
+  const b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.fm){stopScan();openFoodTool(b.dataset.fm);return}
+  if(b.id==='bcGo'){lookupBarcode($('bcIn').value);return}
+  if(b.id==='offGo'){doOffSearch();return}
+  if(b.dataset.addoff){const inf=$('bcOut')._inf;if(inf){saveMyFood(inf);closeFoodTool();addFood(inf)}return}
+  if(b.dataset.offpick){const inf=$('offList')._list.get(b.dataset.offpick);if(inf){saveMyFood(inf);closeFoodTool();addFood(inf)}return}
+  if(b.id==='scanStart'){
+    try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('scanVid');v.srcObject=scanStream;await v.play();$('scanBox').hidden=false;b.hidden=true;
+      const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e']});
+      scanTimer=setInterval(async()=>{try{const r=await det.detect(v);if(r&&r[0]){const code=r[0].rawValue;stopScan();$('scanBox').hidden=true;$('bcIn').value=code;lookupBarcode(code)}}catch(_){}},350)}
+    catch(err){toast([['bad','Não consegui abrir a câmera. Digite os números do código.']])}
+    return}
+  if(b.id==='cfSave'){
+    const num=id=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:null};
+    const n=$('cfName').value.trim(), k=num('cfK'), pp=num('cfP'), cc=num('cfC'), ff=num('cfF'), err=$('cfErr');
+    if(n.length<2){err.textContent='Dê um nome ao alimento.';err.hidden=false;return}
+    if(k==null||pp==null){err.textContent='Preencha pelo menos calorias e proteínas.';err.hidden=false;return}
+    const inf={id:'c'+Date.now().toString(36),n:n.slice(0,60),u:'p',b:1,por:($('cfPor').value.trim()||'1 porção').slice(0,30),k,p:pp,c:cc||0,f:ff||0,q:.6,fl:'',src:'c'};
+    saveMyFood(inf); closeFoodTool(); addFood(inf); track('food_custom');
+  }
+});
+$('foodModal').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='bcIn')lookupBarcode(e.target.value);if(e.target.id==='offQ')doOffSearch()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('foodModal').hidden)closeFoodTool()});
+function addFood(inf){
+  const k=pickMeal; if(!k||!inf)return; const M=P.today.meals=P.today.meals||{}; const it=M[k]=mealItems(P,k);
+  const ex=it.find(x=>x[0]===inf.id);
+  if(ex)ex[1]=inf.u==='g'?Math.min(3000,ex[1]+(inf.def||100)):Math.min(10,ex[1]+1);else it.push([inf.id,inf.u==='g'?(inf.def||100):1,inf]);
+  P.recentFoods=[{id:inf.id,inf},...(P.recentFoods||[]).filter(x=>x.id!==inf.id)].slice(0,25);
+  track('meal_add',{meal:k,food:inf.id,src:inf.src||'base'});
+  renderFood();changed();toast([['',`${inf.n} adicionado em ${MEALS.find(m=>m[0]===k)[1]}`]]);
 }
 function updateFoodBars(c){
   const fd=dayFood(P), g={kcal:kcalGoalFor(P),p:protGoalFor(P),c:carbGoalFor(P),f:fatGoalFor(P)};
@@ -1732,14 +1903,16 @@ $('checkin').onclick=()=>{
 $('meals').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b)return; const M=P.today.meals=P.today.meals||{};
   if(b.dataset.open){pickMeal=pickMeal===b.dataset.open?null:b.dataset.open;pickQ='';renderFood();return}
-  if(b.dataset.cat){pickCat=b.dataset.cat;pickQ='';renderFood();return}
-  if(b.dataset.add){const k=pickMeal;if(!k||!FOOD[b.dataset.add])return;track('meal_add',{meal:k,food:b.dataset.add});const it=M[k]=mealItems(P,k);const ex=it.find(x=>x[0]===b.dataset.add);if(ex)ex[1]=Math.min(10,ex[1]+1);else it.push([b.dataset.add,1]);
-    renderFood();changed();toast([['',`${FOOD[b.dataset.add][1]} adicionado em ${MEALS.find(m=>m[0]===k)[1]}`]]);return}
+  if(b.dataset.tab2){pickTab=b.dataset.tab2;renderFoodList();return}
+  if(b.dataset.cat){pickCat=b.dataset.cat;renderFoodList();return}
+  if(b.dataset.act){openFoodTool(b.dataset.act);return}
+  if(b.dataset.pick){addFood(pickResults.get(b.dataset.pick));return}
   if(b.dataset.step){const[k,i,d]=b.dataset.step.split(':');const it=M[k]=mealItems(P,k);const x=it[+i];if(!x)return;x[1]=clamp(x[1]+(+d)*.5,.5,10);renderFood();changed();return}
   if(b.dataset.rm){const[k,i]=b.dataset.rm.split(':');const it=M[k]=mealItems(P,k);it.splice(+i,1);renderFood();changed();return}
 });
-$('meals').addEventListener('input',e=>{if(e.target.id!=='foodQ')return;pickQ=e.target.value;renderFoodList();
-  document.querySelectorAll('#meals .picker .segc button').forEach(x=>x.setAttribute('aria-pressed',!pickQ&&x.dataset.cat===pickCat))});
+$('meals').addEventListener('input',e=>{if(e.target.id!=='foodQ')return;pickQ=e.target.value;renderFoodList()});
+$('meals').addEventListener('change',e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g)return;const[k,i]=g.split(':');const M=P.today.meals=P.today.meals||{};const it=M[k]=mealItems(P,k);const x=it[+i];if(!x)return;
+  const v=parseInt(e.target.value);if(!(v>=1)){e.target.value=Math.round(x[1]);return}x[1]=Math.min(3000,v);renderFood();changed()});
 $('photoIn').onchange=async e=>{
   const file=e.target.files&&e.target.files[0]; e.target.value=''; if(!file||mode!=='cloud'||photoBusy)return;
   photoBusy=true; renderPhoto();
