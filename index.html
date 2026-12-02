@@ -355,6 +355,14 @@ textarea:focus{border-color:var(--accent);outline:none}
 .fbl li{padding:10px 0;border-top:1px solid var(--line);font-size:14px}
 .fbl li:first-child{border-top:0}
 .fbl small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
+.bmi-scale{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--water) 0 16.07%,var(--good) 16.07% 39.29%,var(--gold) 39.29% 57.14%,var(--bad) 57.14% 100%)}
+.bmi-scale i{position:absolute;top:-5px;width:4px;height:20px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--surface);transform:translateX(-2px)}
+.bmi-lbl{position:relative;height:14px;font-size:11px;color:var(--muted)}
+.bmi-lbl span{position:absolute;transform:translateX(-50%)}
+.chart .band{fill:color-mix(in srgb,var(--good) 10%,transparent)}
+.health{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--water) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--water) 25%,var(--line))}
+.health p{margin:0;font-size:13.5px;color:var(--ink);line-height:1.5}
+.health .tile{background:color-mix(in srgb,var(--water) 16%,transparent);color:var(--water)}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(30px)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
@@ -446,7 +454,10 @@ textarea:focus{border-color:var(--accent);outline:none}
         <div class="field"><label class="label" for="oKg">Peso atual (kg)</label><input type="number" id="oKg" min="30" max="300" step="0.1" inputmode="decimal" placeholder="75"></div>
         <div class="field"><label class="label" for="oGoal">Objetivo</label><select id="oGoal"><option value="perder">Perder gordura</option><option value="ganhar" selected>Ganhar massa</option><option value="manter">Manter e ficar forte</option></select></div>
         <div class="field"><label class="label" for="oTarget">Meta de peso (kg)</label><input type="number" id="oTarget" min="30" max="300" step="0.1" inputmode="decimal" placeholder="80"></div>
+        <div class="field"><label class="label" for="oHeight">Altura (cm)</label><input type="number" id="oHeight" min="120" max="230" step="1" inputmode="numeric" placeholder="175"></div>
+        <div class="field"><label class="label" for="oAge">Idade</label><input type="number" id="oAge" min="13" max="100" step="1" inputmode="numeric" placeholder="30"></div>
       </div>
+      <p class="note" style="margin:-6px 0 0">Altura e idade calculam seu IMC e deixam a meta de calorias mais precisa. Ninguém mais vê esses dados.</p>
       <div class="field"><span class="label">Corpo base</span><div class="seg" id="oBase"></div></div>
       <div class="field"><span class="label">Tom de pele</span><div class="swatches" id="oSkin"></div></div>
       <div class="field"><span class="label">Cabelo</span><div class="seg" id="oHair"></div></div>
@@ -455,6 +466,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div class="field"><span class="label">Acessórios</span><div class="seg" id="oAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
       <p class="note" id="oErr" style="color:var(--bad);margin:0" hidden></p>
       <button class="btn primary" id="oCreate" style="padding:15px;font-size:16px">Criar personagem</button>
+      <p class="note" style="margin:0;font-size:12.5px">A Forja ajuda e motiva, mas não substitui o acompanhamento de médico, nutricionista ou profissional de educação física.</p>
     </div>
   </section>
 
@@ -546,6 +558,7 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="macros" id="macros"></div>
           <div class="note" id="foodQual"></div>
           <div class="meals" id="meals"></div>
+          <p class="note" style="margin:0;font-size:12px">Calorias e macros são aproximados e as metas são estimativas para o seu peso e objetivo. Para um plano alimentar, procure um nutricionista.</p>
         </div>
 
         <div class="card stack">
@@ -577,8 +590,17 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="ch"><div class="tile g"><span data-ic="scale"></span></div><h2>Peso</h2><span class="note" id="wGoalTxt"></span></div>
           <div class="row"><input type="number" id="wIn" min="30" max="300" step="0.1" inputmode="decimal" placeholder="kg" aria-label="Peso de hoje em kg"><button class="btn primary" id="wSave">Registrar peso de hoje</button></div>
           <div class="meter"><div class="between"><span class="note" id="wProgTxt"></span><b class="num" style="font-size:13px" id="wProgPct"></b></div><div class="bar"><i id="wProgFill" style="background:var(--good)"></i></div></div>
-          <svg class="chart" id="wChart" viewBox="0 0 400 150" aria-label="Gráfico do peso"></svg>
           <p class="note" style="margin:0">Registrar o peso vale +15 XP e conta para o ranking de meta. No ranking aparece só o progresso, nunca o seu peso.</p>
+        </div>
+        <div class="card stack" id="bmiCard">
+          <div class="ch"><div class="tile g"><span data-ic="target"></span></div><h2>IMC</h2><span class="note">Índice de Massa Corporal</span></div>
+          <div id="bmiBody" class="stack"></div>
+        </div>
+        <div class="card stack">
+          <div class="ch"><div class="tile a"><span data-ic="chart"></span></div><h2>Gráficos</h2></div>
+          <div class="segc" id="chartSeg"></div>
+          <div class="chartbox" id="evoBox"><svg class="chart" id="wChart" viewBox="0 0 400 160" role="img" aria-label="Gráfico de evolução"></svg><div class="tip" id="evoTip" hidden></div></div>
+          <p class="note" style="margin:0" id="chartNote"></p>
         </div>
         <div class="card stack">
           <div class="ch"><div class="tile"><span data-ic="dumbbell"></span></div><h2>Cargas</h2><select id="liftSel" aria-label="Escolher exercício" style="max-width:52%"></select></div>
@@ -598,6 +620,9 @@ textarea:focus{border-color:var(--accent);outline:none}
             <div class="field"><label class="label" for="pNick">Apelido no ranking</label><input type="text" id="pNick" maxlength="18"></div>
             <div class="field"><label class="label" for="pGoal">Objetivo</label><select id="pGoal"><option value="perder">Perder gordura</option><option value="ganhar">Ganhar massa</option><option value="manter">Manter e ficar forte</option></select></div>
             <div class="field"><label class="label" for="pTarget">Meta de peso (kg)</label><input type="number" id="pTarget" min="30" max="300" step="0.1" inputmode="decimal"></div>
+            <div class="field"><label class="label" for="pHeight">Altura (cm)</label><input type="number" id="pHeight" min="120" max="230" step="1" inputmode="numeric"></div>
+            <div class="field"><label class="label" for="pAge">Idade</label><input type="number" id="pAge" min="13" max="100" step="1" inputmode="numeric"></div>
+            <div class="field"><label class="label" for="pSex">Sexo (para os cálculos)</label><select id="pSex"><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
           </div>
           <div class="field"><span class="label">Corpo base</span><div class="seg" id="pBase"></div></div>
           <div class="field"><span class="label">Tom de pele</span><div class="swatches" id="pSkin"></div></div>
@@ -623,6 +648,10 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="ch"><div class="tile"><span data-ic="user"></span></div><h2>Conta</h2></div>
           <p class="note" style="margin:0;font-size:14px" id="acctTxt"></p>
           <div class="row" id="acctBtns"></div>
+        </div>
+        <div class="card health" id="healthCard" role="note">
+          <div class="tile"><span data-ic="target"></span></div>
+          <div class="stack" style="gap:4px"><b>Importante sobre sua saúde</b><p>A Forja foi feita para ajudar e motivar. Metas, calorias, macros, IMC e demais cálculos do app são estimativas e <b>não substituem o acompanhamento de médico, nutricionista ou profissional de educação física</b>. Antes de mudar sua alimentação ou intensificar os treinos, especialmente se tiver alguma condição de saúde, procure um profissional.</p></div>
         </div>
         <div class="card stack" id="adminCard" hidden>
           <div class="ch"><div class="tile a"><span data-ic="chart"></span></div><h2>Painel do piloto</h2></div>
@@ -695,6 +724,8 @@ textarea:focus{border-color:var(--accent);outline:none}
     <p>Para o app funcionar e, durante o piloto, para entender o que funciona e melhorar a Forja. Não vendemos nem compartilhamos seus dados com anunciantes.</p>
     <h4>Onde ficam</h4>
     <p>No Supabase, um serviço de banco de dados na nuvem, na região de São Paulo.</p>
+    <h4>Saúde</h4>
+    <p>Os números do app são estimativas para te ajudar e motivar. Eles não substituem a avaliação e o acompanhamento de profissionais de saúde.</p>
     <h4>Seus direitos</h4>
     <p>Você pode excluir sua conta e todos os seus dados a qualquer momento em Perfil → Excluir minha conta. Dúvidas: use “Fale com a gente” no Perfil.</p>
     <button class="btn primary" id="privClose">Entendi</button>
@@ -797,7 +828,17 @@ let nickHint='';
 const curKg=Q=>Q.weights.length?Q.weights[Q.weights.length-1].kg:70;
 const waterGoalFor=(Q,trained)=>Math.round(curKg(Q)*35/250)*250+(trained?500:0);
 const protGoalFor=Q=>Math.round(curKg(Q)*({ganhar:2,perder:1.8,manter:1.6}[Q.profile.goal]||1.8)/5)*5;
-const kcalGoalFor=Q=>Math.round(curKg(Q)*({perder:26,ganhar:35,manter:31}[Q.profile.goal]||31)/50)*50;
+const ageOf=Q=>Q.profile.birthYear?new Date().getFullYear()-Q.profile.birthYear:null;
+const sexOf=Q=>Q.profile.sex||(Q.profile.look&&Q.profile.look.base)||'m';
+/* Meta de calorias: Mifflin-St Jeor × 1,55 (ativo) quando há altura e idade; senão, estimativa pelo peso */
+function kcalGoalFor(Q){
+  const kg=curKg(Q), h=Number(Q.profile.height), age=ageOf(Q), adj={perder:-400,ganhar:300,manter:0}[Q.profile.goal]||0;
+  if(h>=120&&age>=13){const bmr=10*kg+6.25*h-5*age+(sexOf(Q)==='f'?-161:5);return Math.max(1200,Math.round((bmr*1.55+adj)/50)*50)}
+  return Math.round(kg*({perder:26,ganhar:35,manter:31}[Q.profile.goal]||31)/50)*50;
+}
+const bmiOf=(kg,cm)=>cm>=120?kg/((cm/100)**2):null;
+const BMI_CLASS=[[0,'Abaixo do peso','var(--water)'],[18.5,'Peso normal','var(--good)'],[25,'Sobrepeso','var(--gold)'],[30,'Obesidade grau I','var(--bad)'],[35,'Obesidade grau II','var(--bad)'],[40,'Obesidade grau III','var(--bad)']];
+const bmiClass=v=>{let c=BMI_CLASS[0];for(const x of BMI_CLASS)if(v>=x[0])c=x;return c};
 const fatGoalFor=Q=>Math.round(curKg(Q)*.9);
 const carbGoalFor=Q=>Math.max(50,Math.round((kcalGoalFor(Q)-protGoalFor(Q)*4-fatGoalFor(Q)*9)/4));
 function mealItems(Q,k){const a=Q.today.meals&&Q.today.meals[k];return Array.isArray(a)?a.filter(x=>Array.isArray(x)&&FOOD[x[0]]):[]}
@@ -812,8 +853,8 @@ const lastLift=(Q,n)=>{const l=Q.lifts[n];return l&&l.length?l[l.length-1]:null}
 
 function newPriv(p){
   const t=todayStr(), m={arms:18,torso:18,legs:18,core:18};
-  const Q={v:2,profile:{nick:p.nick,goal:p.goal,target:p.target,startKg:p.kg,look:p.look},
-    game:{mass:{...m},peak:{...m},since:{arms:0,torso:0,legs:0,core:0},vit:55,xp:0,streak:0,restRun:0,badFood:0,history:[{d:t,start:true,mass:{...m},vit:55}]},
+  const Q={v:2,profile:{nick:p.nick,goal:p.goal,target:p.target,startKg:p.kg,look:p.look,height:p.height||null,birthYear:p.age?new Date().getFullYear()-p.age:null,sex:p.look&&p.look.base||'m'},
+    game:{mass:{...m},peak:{...m},since:{arms:0,torso:0,legs:0,core:0},vit:55,xp:0,streak:0,restRun:0,badFood:0,history:[{d:t,start:true,mass:{...m},vit:55,xp:0}]},
     weights:[{d:t,kg:p.kg}],lifts:{},log:[],feed:[],week:{key:weekKey(t),xp:0,train:0,water:0,prot:0,done:{}},today:null};
   Q.today=newToday(Q,t);
   Q.today.weighed=true;
@@ -924,7 +965,7 @@ function processDay(Q,c,date,opt={}){
       for(const e of ev)Q.log.unshift({d:date,cls:e[0],text:e[1]});
     }
     Q.log=Q.log.slice(0,80);
-    g.history.push({d:date,mass:{...g.mass},vit:g.vit});
+    g.history.push({d:date,mass:{...g.mass},vit:g.vit,xp:g.xp});
     if(g.history.length>400)g.history.splice(1,g.history.length-400);
   }
   return{xp,ev};
@@ -1198,7 +1239,7 @@ function buildPub(pv){
   for(const k in BIG){const n=BIG[k];let b=bestE1(P,n);for(const ex of P.today.ex)if(ex.n===n&&ex.kg>0&&ex.reps>0)b=Math.max(b,epley(ex.kg,ex.reps));str[k]=b;total+=b}
   return{nick:P.profile.nick||'',look:P.profile.look,xp:g.xp,level:levelInfo(g.xp).lvl,weekKey:C.week.key,weekXp:C.week.xp,streak:g.streak,
     mass:{arms:+g.mass.arms.toFixed(1),torso:+g.mass.torso.toFixed(1),legs:+g.mass.legs.toFixed(1),core:+g.mass.core.toFixed(1)},vit:Math.round(g.vit),
-    tier:tierOf(avg(g.mass)),goal,goalPct:Math.round(clamp(pct,0,100)),deltaKg:+(kg-st).toFixed(1),str:{...str,total,rel:kg?+(total/kg).toFixed(2):0},
+    tier:tierOf(avg(g.mass)),goalPct:Math.round(clamp(pct,0,100)),str:{...str,total},
     feed:P.feed,reacts:(P.reacts||[]).slice(-150),updated:Date.now()};
 }
 const CFG=window.FORJA_CONFIG||{};
@@ -1467,8 +1508,8 @@ async function renderRanking(){
     semana:p=>p.weekKey===wkNow?Number(p.weekXp)||0:0, geral:p=>Number(p.xp)||0, streak:p=>Number(p.streak)||0,
     forca:p=>Number(p.str&&p.str.total)||0, peso:p=>Number(p.goalPct)||0}[board];
   const fmt={semana:v=>[`${v}`,'XP na semana'],geral:(v,p)=>[`Nv ${Number(p.level)||1}`,`${v} XP`],streak:v=>[`${v}`,v===1?'dia':'dias'],
-    forca:(v,p)=>[v?`${nf(v,0)} kg`:'—',v?`${nf(Number(p.str.rel)||0,2)}× o peso`:'sem registro'],
-    peso:(v,p)=>[`${v}%`,`${GOALS[p.goal]||''} · ${(Number(p.deltaKg)||0)>0?'+':''}${nf(Number(p.deltaKg)||0)} kg`]}[board];
+    forca:(v,p)=>[v?`${nf(v,0)} kg`:'—',v?'supino + agach. + terra':'sem registro'],
+    peso:v=>[`${v}%`,'da meta pessoal']}[board];
   const ids=Object.keys(all).sort((a,b)=>val(all[b])-val(all[a]));
   let names={};
   const nm=id=>{const p=all[id];return (p.nick&&String(p.nick).trim())||(names[id]&&names[id].name)||(id===me?(nickHint||'Você'):'Atleta')};
@@ -1506,17 +1547,7 @@ function renderEvo(){
   $('wProgTxt').textContent=`Início ${nf(st)} kg → hoje ${nf(kg)} kg (${kg-st>0?'+':''}${nf(kg-st)} kg)`;
   $('wProgPct').textContent=pub.goalPct+'% da meta'; $('wProgFill').style.width=pub.goalPct+'%';
   $('wIn').placeholder=nf(kg);
-  // gráfico
-  const pts=W.slice(-30), vals=pts.map(w=>w.kg).concat([tg]);
-  let lo=Math.min(...vals), hi=Math.max(...vals); if(hi-lo<2){lo-=1;hi+=1} const padv=(hi-lo)*.15; lo-=padv; hi+=padv;
-  const X=i=>pts.length<2?220:44+i/(pts.length-1)*340, Y=v=>130-(v-lo)/(hi-lo)*112;
-  let s=`<line class="goal" x1="44" x2="384" y1="${Y(tg)}" y2="${Y(tg)}"/><text class="goaltx" x="384" y="${Y(tg)-6}" text-anchor="end">meta ${nf(tg)} kg</text>`;
-  for(const v of [hi-padv,lo+padv])s+=`<text class="tx" x="38" y="${Y(v)+4}" text-anchor="end">${nf(v)}</text><line class="gl" x1="44" x2="384" y1="${Y(v)}" y2="${Y(v)}"/>`;
-  if(pts.length>1)s+=`<polyline class="ln" points="${pts.map((w,i)=>`${X(i)},${Y(w.kg)}`).join(' ')}"/>`;
-  pts.forEach((w,i)=>{s+=`<circle class="pt ${i===pts.length-1?'hi':''}" cx="${X(i)}" cy="${Y(w.kg)}" r="${i===pts.length-1?5:3.5}"/>`});
-  s+=`<text class="tx" x="44" y="147">${fmtD(pts[0].d)}</text>`;
-  if(pts.length>1)s+=`<text class="tx" x="384" y="147" text-anchor="end">${fmtD(pts[pts.length-1].d)}</text>`;
-  $('wChart').innerHTML=s;
+  renderBMI(); renderCharts();
   // cargas
   const names=Object.keys(EX).filter(n=>(P.lifts[n]&&P.lifts[n].length)||P.today.ex.some(e=>e.n===n&&e.kg>0&&e.reps>0));
   const sel=$('liftSel'), cur=sel.value;
@@ -1524,6 +1555,61 @@ function renderEvo(){
   renderLift();
   $('log').innerHTML=P.log.slice(0,50).map(l=>`<li class="${esc(l.cls)}"><b>${fmtD(l.d)}</b><span>${esc(l.text)}</span></li>`).join('');
 }
+let chartKind='peso';
+function renderBMI(){
+  const b=$('bmiBody'), h=Number(P.profile.height), kg=curKg(P);
+  if(!(h>=120)){b.innerHTML=`<p class="note" style="margin:0;font-size:14px">Informe sua altura para calcular o IMC.</p>
+    <div class="row"><input type="number" id="bmiH" min="120" max="230" inputmode="numeric" placeholder="cm" aria-label="Altura em centímetros"><button class="btn primary" id="bmiSave">Salvar altura</button></div>`;return}
+  const v=bmiOf(kg,h), c=bmiClass(v), pos=clamp((v-14)/(42-14),0,1)*100;
+  b.innerHTML=`<div class="between"><div><span class="bignum num">${nf(v,1)}</span><span class="note" style="margin-left:8px">kg/m²</span></div><span class="st" style="color:${c[2]};background:color-mix(in srgb,${c[2]} 12%,transparent)">${c[1]}</span></div>
+    <div class="bmi-scale" aria-hidden="true"><i style="left:${pos}%"></i></div>
+    <div class="bmi-lbl">${[18.5,25,30,40].map(v=>`<span style="left:${(v-14)/28*100}%">${nf(v,1)}</span>`).join('')}</div>
+    <p class="note" style="margin:0">${nf(kg)} kg e ${h} cm. O IMC não diferencia músculo de gordura: quem tem bastante massa muscular pode aparecer como sobrepeso sem estar. Use como referência geral, junto com a orientação de um profissional.</p>`;
+}
+$('bmiBody').addEventListener('click',e=>{if(e.target.id!=='bmiSave')return;const v=parseInt($('bmiH').value);if(!(v>=120&&v<=230)){toast([['bad','Altura entre 120 e 230 cm']]);return}P.profile.height=v;renderEvo();renderProfile();changed()});
+function chartSeries(kind){
+  const h=Number(P.profile.height);
+  if(kind==='peso')return{pts:P.weights.map(w=>({d:w.d,v:w.kg})),unit:'kg',goal:Number(P.profile.target)||null,note:'Seu peso ao longo do tempo. A linha verde é a sua meta.'};
+  if(kind==='imc'){if(!(h>=120))return{pts:[],empty:'Informe sua altura no cartão IMC para ver este gráfico.'};
+    return{pts:P.weights.map(w=>({d:w.d,v:Math.round(bmiOf(w.kg,h)*10)/10})),unit:'',band:[18.5,24.9],note:'A faixa verde é o IMC considerado normal (18,5 a 24,9).'}}
+  if(kind==='forca'){
+    const ev=[];for(const k in BIG)for(const x of (P.lifts[BIG[k]]||[]))ev.push({d:x.d,k,e1:x.e1});
+    for(const ex of P.today.ex)for(const k in BIG)if(ex.n===BIG[k]&&ex.kg>0&&ex.reps>0)ev.push({d:P.today.d,k,e1:epley(ex.kg,ex.reps)});
+    ev.sort((a,b)=>a.d<b.d?-1:1);const best={},out=[];
+    for(const x of ev){best[x.k]=Math.max(best[x.k]||0,x.e1);const tot=Object.values(best).reduce((a,b)=>a+b,0);const last=out[out.length-1];if(last&&last.d===x.d)last.v=tot;else out.push({d:x.d,v:tot})}
+    return{pts:out,unit:'kg',note:'Soma do melhor 1RM estimado de supino reto, agachamento e levantamento terra até cada data.',empty:'Registre supino reto, agachamento ou levantamento terra para ver sua força total.'}}
+  const pts=P.game.history.filter(x=>typeof x.xp==='number').map(x=>{const li=levelInfo(x.xp);return{d:x.d,v:Math.round((li.lvl+li.into/li.need)*10)/10}});
+  const li=levelInfo(P.game.xp); if(!pts.length||pts[pts.length-1].d!==todayStr())pts.push({d:todayStr(),v:Math.round((li.lvl+li.into/li.need)*10)/10});
+  return{pts,unit:'',lvl:true,note:'Seu nível ao longo do tempo (a parte decimal é o caminho até o próximo nível). O histórico começa a ser guardado a partir desta versão do app.'};
+}
+function renderCharts(){
+  $('chartSeg').innerHTML=[['peso','Peso'],['imc','IMC'],['forca','Força'],['nivel','Nível']].map(([k,n])=>`<button data-ck="${k}" aria-pressed="${chartKind===k}">${n}</button>`).join('');
+  const S2=chartSeries(chartKind), pts=S2.pts.slice(-60), svg=$('wChart');
+  $('chartNote').textContent=S2.note||'';
+  if(!pts.length){svg.innerHTML=`<text class="tx" x="200" y="84" text-anchor="middle">${esc(S2.empty||'Ainda não há dados para este gráfico.')}</text>`;svg._pts=null;return}
+  const vals=pts.map(p=>p.v).concat(S2.goal?[S2.goal]:[]).concat(S2.band||[]);
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<(S2.lvl?1:2)){lo-=1;hi+=1}
+  const raw=(hi-lo)/3,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(m=>m*mag).find(x=>x>=raw);
+  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(S2.lvl)lo=Math.max(0,lo);const ticks=[];for(let v=lo;v<=hi+1e-9;v+=step)ticks.push(Math.round(v*100)/100);
+  const L=46,Rr=388,T=12,B=134,X=i=>pts.length<2?(L+Rr)/2:L+i/(pts.length-1)*(Rr-L),Y=v=>B-(v-lo)/(hi-lo)*(B-T);
+  const f=v=>S2.lvl?'Nv '+nf(v,1):nf(v,1)+(S2.unit?' '+S2.unit:'');
+  let o='';
+  if(S2.band)o+=`<rect class="band" x="${L}" y="${Y(S2.band[1])}" width="${Rr-L}" height="${Y(S2.band[0])-Y(S2.band[1])}"/>`;
+  for(const v of ticks)o+=`<line class="gl" x1="${L}" x2="${Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tx" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${nf(v,step<1?1:0)}</text>`;
+  if(S2.goal)o+=`<line class="goal" x1="${L}" x2="${Rr}" y1="${Y(S2.goal)}" y2="${Y(S2.goal)}"/><text class="goaltx" x="${L+4}" y="${Y(S2.goal)-6}">meta ${nf(S2.goal)} kg</text>`;
+  if(pts.length>1)o+=`<polyline class="ln ${chartKind==='forca'||chartKind==='nivel'?'acc':''}" points="${pts.map((p,i)=>`${X(i)},${Y(p.v)}`).join(' ')}"/>`;
+  pts.forEach((p,i)=>{o+=`<circle class="pt ${i===pts.length-1?'hi':''}" cx="${X(i)}" cy="${Y(p.v)}" r="${i===pts.length-1?5:3.5}"/>`});
+  o+=`<line id="evoCur" class="gl" x1="0" x2="0" y1="${T}" y2="${B}" visibility="hidden" style="stroke:var(--muted)"/>`;
+  o+=`<text class="tx" x="${L}" y="154">${fmtD(pts[0].d)}</text>`;if(pts.length>1)o+=`<text class="tx" x="${Rr}" y="154" text-anchor="end">${fmtD(pts[pts.length-1].d)}</text>`;
+  svg.innerHTML=o; svg._pts={pts,X,f};
+}
+$('chartSeg').onclick=e=>{const b=e.target.closest('[data-ck]');if(b){chartKind=b.dataset.ck;renderCharts();track('chart_'+chartKind)}};
+(function(){const box=$('evoBox'),svg=$('wChart'),tip=$('evoTip');
+  box.addEventListener('pointermove',e=>{const c=svg._pts;if(!c)return;const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400;
+    let bi=0,bd=1e9;c.pts.forEach((p,i)=>{const d=Math.abs(c.X(i)-x);if(d<bd){bd=d;bi=i}});const p=c.pts[bi],cur=$('evoCur');
+    cur.setAttribute('x1',c.X(bi));cur.setAttribute('x2',c.X(bi));cur.setAttribute('visibility','visible');
+    tip.textContent=`${fmtD(p.d)}: ${c.f(p.v)}`;tip.style.left=(c.X(bi)/400*r.width)+'px';tip.style.top=(e.clientY-box.getBoundingClientRect().top)+'px';tip.hidden=false});
+  box.addEventListener('pointerleave',()=>{tip.hidden=true;const cur=$('evoCur');if(cur)cur.setAttribute('visibility','hidden')});})();
 function renderLift(){
   const n=$('liftSel').value, box=$('liftBody');
   if(!n){box.innerHTML=`<div class="empty">Registre cargas na aba Hoje. Aqui aparece a evolução de cada exercício, com o 1RM estimado.</div>`;return}
@@ -1596,6 +1682,9 @@ function renderProfile(){
   $('pNick').placeholder=nickHint||'Seu apelido';
   $('pGoal').value=P.profile.goal;
   if(document.activeElement!==$('pTarget'))$('pTarget').value=P.profile.target||'';
+  if(document.activeElement!==$('pHeight'))$('pHeight').value=P.profile.height||'';
+  if(document.activeElement!==$('pAge'))$('pAge').value=ageOf(P)||'';
+  $('pSex').value=sexOf(P);
   lookControls('p',P.profile.look,()=>{renderProfile();live();scheduleSave()},levelInfo(P.game.xp).lvl);
 }
 
@@ -1680,6 +1769,9 @@ $('wSave').onclick=()=>{
 $('liftSel').onchange=renderLift;
 $('pNick').oninput=e=>{P.profile.nick=e.target.value.trim().slice(0,18);live();scheduleSave()};
 $('pGoal').onchange=e=>{P.profile.goal=e.target.value;renderEvo();changed()};
+$('pHeight').onchange=e=>{const v=parseInt(e.target.value);if(!e.target.value){P.profile.height=null}else if(v>=120&&v<=230){P.profile.height=v}else{toast([['bad','Altura entre 120 e 230 cm']]);return}renderEvo();changed()};
+$('pAge').onchange=e=>{const v=parseInt(e.target.value);if(!e.target.value){P.profile.birthYear=null}else if(v>=13&&v<=100){P.profile.birthYear=new Date().getFullYear()-v}else{toast([['bad','Idade entre 13 e 100 anos']]);return}changed(true)};
+$('pSex').onchange=e=>{P.profile.sex=e.target.value==='f'?'f':'m';changed(true)};
 $('pTarget').onchange=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(v>=30&&v<=300){P.profile.target=v;renderEvo();changed()}};
 $('resetBtn').onclick=()=>{$('resetBtn').hidden=true;$('resetYes').hidden=false;$('resetNo').hidden=false};
 $('resetNo').onclick=()=>{$('resetBtn').hidden=false;$('resetYes').hidden=true;$('resetNo').hidden=true};
@@ -1729,7 +1821,10 @@ $('oCreate').onclick=async()=>{
   const kg=parseFloat(String($('oKg').value).replace(',','.')), tg=parseFloat(String($('oTarget').value).replace(',','.')), err=$('oErr');
   if(!(kg>=30&&kg<=300)){err.textContent='Informe seu peso atual (entre 30 e 300 kg). Ele define sua meta de água e de proteína.';err.hidden=false;return}
   err.hidden=true;
-  P=newPriv({nick:$('oNick').value.trim().slice(0,18),kg,goal:$('oGoal').value,target:tg>=30&&tg<=300?tg:kg,look:{...draftLook}});
+  const hh=parseInt($('oHeight').value), ag=parseInt($('oAge').value);
+  if($('oHeight').value&&!(hh>=120&&hh<=230)){err.textContent='A altura deve estar entre 120 e 230 cm (ou deixe em branco).';err.hidden=false;return}
+  if($('oAge').value&&!(ag>=13&&ag<=100)){err.textContent='A idade deve estar entre 13 e 100 anos (ou deixe em branco).';err.hidden=false;return}
+  P=newPriv({nick:$('oNick').value.trim().slice(0,18),kg,goal:$('oGoal').value,target:tg>=30&&tg<=300?tg:kg,look:{...draftLook},height:hh>=120?hh:null,age:ag>=13?ag:null});
   if(pendingGroup&&mode==='cloud')P.group=pendingGroup;
   Object.assign(disp,{...P.game.mass,vit:P.game.vit});
   tab='hoje'; show('game'); renderAll(); save(); startTimers(); loadPlayers();
