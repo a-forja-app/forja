@@ -394,6 +394,12 @@ textarea:focus{border-color:var(--accent);outline:none}
 .scanbox::after{content:"";position:absolute;left:12%;right:12%;top:45%;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .fgrid input{width:100%}
+.grpitem{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.grpitem:first-child{border-top:0}
+.grpitem b{display:block}.grpitem small{color:var(--muted);font-size:12px}
+.postact{display:flex;gap:12px;margin-top:6px}
+.postact button{background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.postact button:hover,.postact button.confirm{color:var(--bad)}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(30px)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
@@ -606,7 +612,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div id="tab-rank" class="col" hidden>
         <div class="card stack">
           <div class="ch"><div class="tile a"><span data-ic="trophy"></span></div><h2 id="rankTitle">Ranking</h2><span class="note" id="rankNote"></span></div>
-          <div class="seg" id="scopeSeg"></div>
+          <div class="seg" id="grpSeg"></div>
           <div class="segc" id="boardSeg"></div>
           <div class="board" id="board"></div>
           <p class="note" id="inviteNote" style="margin:0"></p>
@@ -665,7 +671,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div class="field"><span class="label">Acessórios</span><div class="seg" id="pAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
         </div>
         <div class="card stack" id="groupCard">
-          <div class="ch"><div class="tile a"><span data-ic="trophy"></span></div><h2>Grupo</h2></div>
+          <div class="ch"><div class="tile a"><span data-ic="trophy"></span></div><h2>Grupos</h2></div>
           <div id="groupBody" class="stack"></div>
         </div>
         <div class="card stack" id="pushCard" hidden>
@@ -766,7 +772,7 @@ textarea:focus{border-color:var(--accent);outline:none}
     <h4>O que a Forja guarda</h4>
     <p>Seu e-mail e senha (a senha é guardada criptografada pelo Supabase, nem nós conseguimos ler), o seu personagem, os registros de treino, água, alimentação e peso, as fotos de check-in e os registros de uso do app (quais funções você usa e quando).</p>
     <h4>O que outras pessoas veem</h4>
-    <p>Quem tem conta na Forja pode ver no ranking e no feed: seu apelido, o desenho do personagem, nível, XP, streak, força estimada, progresso percentual da meta de peso, seus check-ins e as fotos que você publicar. Seu peso, refeições e cargas detalhadas não aparecem para ninguém.</p>
+    <p>Só quem está em pelo menos um grupo com você vê, no ranking e no feed: seu apelido, o desenho do personagem, nível, XP, streak, força estimada, progresso percentual da meta de peso, seus check-ins e as fotos que você publicar. Pessoas fora dos seus grupos não veem nada. Se você estiver em vários grupos, seus check-ins aparecem para todos eles. Você pode apagar uma foto ou um check-in no próprio post do feed. Seu peso, refeições e cargas detalhadas não aparecem para ninguém.</p>
     <h4>Para que usamos</h4>
     <p>Para o app funcionar e, durante o piloto, para entender o que funciona e melhorar a Forja. Não vendemos nem compartilhamos seus dados com anunciantes.</p>
     <h4>Onde ficam</h4>
@@ -1533,7 +1539,8 @@ const CFG=window.FORJA_CONFIG||{};
   CFG.supabaseUrl=m?`https://${m[1].toLowerCase()}.supabase.co`:raw.replace(/\/+$/,'');
   CFG.supabaseAnonKey=String(CFG.supabaseAnonKey||'').replace(/\s+/g,'').replace(/^['"]|['"]$/g,'');})();
 let isAdmin=false, evq=[], evFlushing=false, lastOpenEv=0, tutStep=0, recovering=false;
-let lastUser=null, sb=null, userEmail='', pendingGroup='', rankScope='grupo', timersOn=false, deferredInstall=null;
+let myGroups=[], groupNames={}, rankGroup=(()=>{try{return localStorage.getItem('forja_rg')||''}catch(e){return''}})(), photoSrc=new Map(), delArm=null;
+let lastUser=null, sb=null, userEmail='', pendingGroup='', timersOn=false, deferredInstall=null;
 const cacheKey=()=>mode==='cloud'?'forja_u_'+uid:'forja_v2';
 /* ---- Sincronização entre aparelhos ----
    Cada salvamento aumenta P.rev. Antes de salvar e ao voltar para o app, comparamos com a nuvem:
@@ -1556,7 +1563,8 @@ function mergeStates(L,Rm){
   const lastD=Q=>{const h=Q.game.history;return h.length?h[h.length-1].d:''};
   base.game=structuredClone((lastD(L)>lastD(Rm)||(lastD(L)===lastD(Rm)&&L.game.xp>Rm.game.xp))?L.game:Rm.game);
   const by=(arr,key)=>{const m=new Map();for(const x of arr)m.set(key(x),x);return[...m.values()]};
-  base.feed=by([...(Rm.feed||[]),...(L.feed||[])],f=>f.t).sort((a,b)=>b.t-a.t).slice(0,15);
+  base.feedDel=[...new Set([...(Rm.feedDel||[]),...(L.feedDel||[])])].slice(-200); base.photoDel=[...new Set([...(Rm.photoDel||[]),...(L.photoDel||[])])].slice(-100);
+  base.feed=by([...(Rm.feed||[]),...(L.feed||[])],f=>f.t).filter(f=>!base.feedDel.includes(f.t)).map(f=>f.ph&&base.photoDel.includes(f.ph)?{...f,ph:null}:f).sort((a,b)=>b.t-a.t).slice(0,15);
   base.reacts=by([...(Rm.reacts||[]),...(L.reacts||[])],r=>r[0]).slice(-150);
   base.myFoods={...(Rm.myFoods||{}),...(L.myFoods||{})};
   base.recentFoods=by([...(Rm.recentFoods||[]),...(L.recentFoods||[])].reverse(),x=>x.id).reverse().slice(0,25);
@@ -1583,7 +1591,7 @@ function save(){
       P.rev=Math.max(P.rev||0,rr)+1; P.wid=newWid();
       const priv=structuredClone(P), pub=buildPub(), now=new Date().toISOString();
       const a=await sb.from('states').upsert({user_id:uid,data:priv,updated_at:now}); if(a.error)throw a.error;
-      const b=await sb.from('players').upsert({user_id:uid,grp:P.group||'',data:pub,updated_at:now}); if(b.error)throw b.error;
+      const b=await sb.from('players').upsert({user_id:uid,grp:myGroups[0]||'',data:pub,updated_at:now}); if(b.error)throw b.error;
       markDirty(false); cacheNow(); setSync('Salvo na nuvem');
     }catch(e){console.error('Forja: erro ao salvar',e);setSync(navigator.onLine?'Erro ao salvar na nuvem: '+String((e&&(e.message||e.code))||e).slice(0,140):'Sem internet: salvo no aparelho, envio quando voltar')}
   });
@@ -1627,14 +1635,55 @@ async function checkAdmin(){
   try{const{data}=await sb.from('admins').select('user_id').eq('user_id',uid).maybeSingle();isAdmin=!!data}catch(e){}
   $('adminCard').hidden=!isAdmin;
 }
-function photoUrl(p){return `${CFG.supabaseUrl}/storage/v1/object/public/checkins/${p}`}
+function photoUrl(p){return photoSrc.get(p)||''}
+/* Fotos privadas: link temporário (1 h) assinado pelo Supabase; se ainda não der, usa o endereço público antigo */
+async function signPhotos(paths){
+  const need=[...new Set(paths)].filter(x=>okPhoto(x)&&!photoSrc.has(x)); if(!need.length||mode!=='cloud')return;
+  try{const{data,error}=await sb.storage.from('checkins').createSignedUrls(need,3600);if(error)throw error;
+    for(const r of data||[])if(r&&r.signedUrl&&!r.error)photoSrc.set(r.path,r.signedUrl)}catch(e){}
+  for(const x of need)if(!photoSrc.has(x))photoSrc.set(x,`${CFG.supabaseUrl}/storage/v1/object/public/checkins/${x}`);
+  setTimeout(()=>{for(const x of need)photoSrc.delete(x)},50*60000);
+}
+function fillPhotos(root){root.querySelectorAll('img[data-ph]').forEach(im=>{const u=photoSrc.get(im.dataset.ph);if(u&&im.getAttribute('src')!==u){im.hidden=false;im.src=u}})}
+/* ---- Grupos: a lista oficial fica no banco (group_members); P.groups é só a cópia para abrir sem internet ---- */
+async function loadGroups(){try{await loadGroups0()}catch(e){console.warn('Forja: grupos',e)}}
+async function loadGroups0(){
+  if(mode!=='cloud')return;
+  const{data,error}=await sb.from('group_members').select('grp').eq('user_id',uid);
+  if(error)return;
+  myGroups=(data||[]).map(r=>r.grp);
+  if(P&&P.group&&!myGroups.includes(P.group)){await joinGroup(P.group,true);return}   // grupo da versão antiga
+  if(P){if(P.group)delete P.group;P.groups=[...myGroups]}
+  if(myGroups.length){const g=await sb.from('groups').select('code,name').in('code',myGroups);for(const r of(g.data||[]))groupNames[r.code]=r.name||''}
+  if(!myGroups.includes(rankGroup))rankGroup=myGroups[0]||'';
+  renderGroup(); if(tab==='rank')renderRanking();
+}
+const gName=c=>(groupNames[c]&&groupNames[c].trim())||`Grupo ${c}`;
+async function joinGroup(code,silent){
+  const{error}=await sb.from('group_members').upsert({grp:code,user_id:uid},{onConflict:'grp,user_id',ignoreDuplicates:true});
+  if(error){if(!silent)toast([['bad','Não deu para entrar no grupo agora. Tente de novo.']]);return false}
+  if(P&&P.group)delete P.group;
+  rankGroup=code;try{localStorage.setItem('forja_rg',code)}catch(_){}
+  await loadGroups(); rankState='loading'; loadPlayers(); scheduleSave(); return true;
+}
+async function leaveGroup(code){
+  await sb.from('group_members').delete().eq('grp',code).eq('user_id',uid);
+  await loadGroups(); rankState='loading'; loadPlayers(); scheduleSave();
+}
+function newCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(const x of crypto.getRandomValues(new Uint8Array(6)))c+=A[x%A.length];return c}
+
 const okPhoto=x=>typeof x==='string'&&/^[0-9a-f-]{36}\/[0-9]{10,16}\.jpg$/.test(x);
 async function loadPlayers(){
   if(mode!=='cloud'||!sb)return;
-  let q=sb.from('players').select('user_id,data').order('updated_at',{ascending:false}).limit(200);
-  if(rankScope==='grupo'&&P&&P.group)q=q.eq('grp',P.group);
-  const{data,error}=await q;
-  if(error){rankState='error'}else{players={};for(const r of data||[])if(r.user_id!==uid&&r.data&&typeof r.data==='object')players[r.user_id]=r.data;rankState='ok'}
+  if(!rankGroup){players={};rankState='ok';if(P&&tab==='rank'&&!S)renderRanking();return}
+  try{
+    const m=await sb.from('group_members').select('user_id').eq('grp',rankGroup); if(m.error)throw m.error;
+    const ids=(m.data||[]).map(r=>r.user_id).filter(x=>x!==uid);
+    players={};
+    if(ids.length){const{data,error}=await sb.from('players').select('user_id,data').in('user_id',ids.slice(0,300));if(error)throw error;
+      for(const r of data||[])if(r.data&&typeof r.data==='object')players[r.user_id]=r.data}
+    rankState='ok';
+  }catch(e){rankState='error'}
   if(P&&tab==='rank'&&!S)renderRanking();
 }
 /* ====================== Render ====================== */
@@ -1738,7 +1787,7 @@ function renderWorkout(){
 function renderPhoto(){
   const has=!!(P&&P.today.photo);
   $('photoBtn').hidden=mode!=='cloud'; $('photoPrev').hidden=!has;
-  if(has&&okPhoto(P.today.photo))$('photoImg').src=photoUrl(P.today.photo);
+  if(has&&okPhoto(P.today.photo)){const ph=P.today.photo;if(photoUrl(ph))$('photoImg').src=photoUrl(ph);if(!photoSrc.has(ph))signPhotos([ph]).then(()=>{if(P.today.photo===ph)$('photoImg').src=photoUrl(ph)})}
   $('photoLbl').textContent=photoBusy?'Enviando foto…':has?'Trocar foto':'Adicionar foto';
 }
 async function shrinkImage(file){
@@ -1963,13 +2012,13 @@ async function renderRanking(){
       <div class="who"><b>${esc(nm(id))}${id===me?'<span class="you">você</span>':''}</b><small>${esc(TIERS.some(t=>t[1]===p.tier)?p.tier:'')} · nível ${Number(p.level)||1} · streak ${Number(p.streak)||0}</small></div>
       <div class="val num">${esc(big)}<small>${esc(sub)}</small></div></div>`}).join('');
   const others=ids.length-1;
-  const inG=rankScope==='grupo'&&P.group;
-  $('rankTitle').textContent=mode!=='cloud'?'Ranking':inG?`Grupo ${P.group}`:'Ranking geral';
-  $('scopeSeg').hidden=!(mode==='cloud'&&P.group);
-  $('scopeSeg').innerHTML=[['grupo','Meu grupo'],['todos','Todos']].map(([k,n])=>`<button data-scope="${k}" aria-pressed="${rankScope===k}">${n}</button>`).join('');
+  const inG=mode==='cloud'&&!!rankGroup;
+  $('rankTitle').textContent=inG?gName(rankGroup):'Ranking';
+  $('grpSeg').hidden=!(mode==='cloud'&&myGroups.length>1);
+  $('grpSeg').innerHTML=myGroups.map(c=>`<button data-grp="${c}" aria-pressed="${rankGroup===c}">${esc(gName(c))}</button>`).join('');
   $('rankNote').textContent=mode!=='cloud'?'Só neste aparelho':rankState==='loading'?'Carregando…':rankState==='error'?'Sem conexão com o ranking':`${ids.length} jogador${ids.length>1?'es':''}`;
   $('inviteNote').textContent=mode!=='cloud'?'Crie uma conta na aba Perfil para salvar na nuvem e competir com amigos.'
-    :!P.group?'Você está vendo todos os jogadores. Crie um grupo na aba Perfil e mande o convite para os amigos treinarem com você.'
+    :!myGroups.length?'Você ainda não está em nenhum grupo. Na aba Perfil, crie um grupo ou entre com um código para ver o ranking e o feed dos amigos. Só quem está no mesmo grupo vê seus check-ins e fotos.'
     :others===0&&inG?'Só você no grupo por enquanto. Mande o convite da aba Perfil para os amigos.'
     :'A semana zera toda segunda. Força soma o 1RM estimado de supino, agachamento e terra.';
   const rc={}; const okId=okPhoto;
@@ -1978,10 +2027,12 @@ async function renderRanking(){
   feed.sort((a,b)=>b.t-a.t);
   $('feed').innerHTML=feed.length?feed.slice(0,30).map(f=>{const key=`${f.id}|${f.t}`,r=rc[key]||{n:[0,0,0],mine:-1};
     return `<li><div class="av sm">${miniSVG(all[f.id].mass,all[f.id].vit,all[f.id].look)}</div><div><b>${esc(nm(f.id))}</b> ${esc(f.text)}<small>${ago(f.t)}</small>
-     ${f.ph?`<img class="fphoto" src="${photoUrl(f.ph)}" alt="Foto do check-in de ${esc(nm(f.id))}" loading="lazy">`:''}
+     ${f.ph?`<img class="fphoto" data-ph="${esc(f.ph)}" ${photoUrl(f.ph)?`src="${photoUrl(f.ph)}"`:''} alt="Foto do check-in de ${esc(nm(f.id))}" loading="lazy">`:''}
+     ${f.id===me?`<div class="postact">${f.ph?`<button data-delph="${f.t}" class="${delArm==='ph'+f.t?'confirm':''}">${delArm==='ph'+f.t?'Confirmar: apagar foto':'Apagar foto'}</button>`:''}<button data-delpost="${f.t}" class="${delArm==='po'+f.t?'confirm':''}">${delArm==='po'+f.t?'Confirmar: apagar check-in':'Apagar check-in'}</button></div>`:''}
     <div class="reacts">${REACTS.map((e,i)=>`<button class="react ${r.mine===i?'on':''}" data-rk="${esc(key)}" data-e="${i}" aria-label="Reagir com ${e}" aria-pressed="${r.mine===i}">${e}${r.n[i]?`<span class="num">${r.n[i]}</span>`:''}</button>`).join('')}</div></div></li>`}).join('')
     :`<li class="note" style="display:block">Nenhum check-in ainda. Registre o treino de hoje e toque em “Fazer check-in no feed”.</li>`;
   $('feed').querySelectorAll('img.fphoto').forEach(im=>im.addEventListener('error',()=>{im.hidden=true},{once:true}));
+  signPhotos(feed.slice(0,30).map(f=>f.ph).filter(Boolean)).then(()=>fillPhotos($('feed')));
 }
 
 /* --- Evolução --- */
@@ -2100,16 +2151,13 @@ function renderAccount(){
   $('acctBtns').innerHTML=mode==='cloud'?'<button class="btn" id="logoutBtn">Sair da conta</button>':sb?'<button class="btn primary" id="toAuthBtn">Criar conta ou entrar</button>':'';
 }
 function renderGroup(){
-  const b=$('groupBody');
+  const b=$('groupBody'); if(!P)return;
   if(mode!=='cloud'){b.innerHTML='<p class="note" style="margin:0;font-size:14px">Grupos precisam de conta. Entre ou crie uma conta abaixo.</p>';return}
-  const link=`${location.origin}${location.pathname}?g=${P.group||''}`;
-  b.innerHTML=P.group?`<div class="between"><div><span class="label">Código do grupo</span><div class="code">${esc(P.group)}</div></div><button class="btn primary" id="gShare"><span data-ic="feed"></span>Convidar amigos</button></div>
-      <p class="note" style="margin:0">Quem abrir o convite entra direto no grupo. Link: <span style="user-select:all;word-break:break-all">${esc(link)}</span></p>
-      <div class="row"><button class="btn sm ghost" id="gLeave">Sair do grupo</button></div>`
-    :`<p class="note" style="margin:0;font-size:14px">Monte um grupo para ter ranking e feed só com seus amigos, como uma turma de academia.</p>
-      <div class="row"><button class="btn primary" id="gNew">Criar grupo</button></div>
-      <div class="row"><input type="text" id="gCode" maxlength="8" placeholder="Código" aria-label="Código do grupo" style="text-transform:uppercase;width:130px"><button class="btn" id="gJoin">Entrar no grupo</button></div>`;
-  paintIcons(b);
+  b.innerHTML=`<p class="note" style="margin:0;font-size:14px">Você pode estar em vários grupos (academia, trabalho, família). Só quem está num grupo com você vê seu nome, ranking, check-ins e fotos.</p>
+    ${myGroups.length?`<div>${myGroups.map(c=>`<div class="grpitem"><div><b>${esc(gName(c))}</b><small>Código <b class="num" style="display:inline;letter-spacing:.06em">${c}</b></small></div>
+      <div class="row" style="gap:6px"><button class="btn sm primary" data-gshare="${c}">Convidar</button><button class="btn sm ghost" data-gleave="${c}">${delArm==='gl'+c?'Confirmar saída':'Sair'}</button></div></div>`).join('')}</div>`:''}
+    ${myGroups.length<5?`<div class="row"><input type="text" id="gName" maxlength="30" placeholder="Nome do novo grupo" aria-label="Nome do novo grupo" style="flex:1;min-width:150px"><button class="btn primary" id="gNew">Criar grupo</button></div>
+    <div class="row"><input type="text" id="gCode" maxlength="8" placeholder="Código" aria-label="Código do grupo" style="text-transform:uppercase;width:130px"><button class="btn" id="gJoin">Entrar num grupo</button></div>`:'<p class="note" style="margin:0">Você chegou ao limite de 5 grupos.</p>'}`;
 }
 function renderInstall(){
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -2120,7 +2168,6 @@ function renderInstall(){
     :ios?'No iPhone: abra no Safari, toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”.'
     :'No Android, abra no Chrome e toque no menu ⋮ e depois em “Instalar app”. No computador, use o ícone de instalar na barra de endereço.';
 }
-function setGroup(code){P.group=code;rankScope='grupo';rankState='loading';renderGroup();save();loadPlayers()}
 function renderProfile(){
   renderAccount(); if(P){renderGroup()} renderInstall();
   if(document.activeElement!==$('pNick'))$('pNick').value=P.profile.nick||'';
@@ -2198,11 +2245,23 @@ $('photoIn').onchange=async e=>{
   finally{photoBusy=false;renderPhoto()}
 };
 $('photoDel').onclick=()=>{const old=P.today.photo;if(!old)return;P.today.photo=null;if(mode==='cloud'&&!P.feed.some(f=>f.ph===old))sb.storage.from('checkins').remove([old]).catch(()=>{});renderPhoto();changed()};
+$('feed').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-delph],[data-delpost]'); if(!d||!P)return;
+  const isPh=!!d.dataset.delph, t=Number(isPh?d.dataset.delph:d.dataset.delpost), key=(isPh?'ph':'po')+t;
+  if(delArm!==key){delArm=key;renderRanking();setTimeout(()=>{if(delArm===key){delArm=null;renderRanking()}},5000);return}
+  delArm=null; const post=(P.feed||[]).find(f=>Number(f.t)===t); if(!post){renderRanking();return}
+  const ph=post.ph;
+  if(ph&&mode==='cloud'){try{await sb.storage.from('checkins').remove([ph])}catch(_){}photoSrc.delete(ph);P.photoDel=[...(P.photoDel||[]),ph].slice(-100)}
+  if(ph&&P.today.photo===ph)P.today.photo=null;
+  if(isPh){post.ph=null;track('photo_delete');toast([['','Foto apagada.']])}
+  else{P.feed=P.feed.filter(f=>Number(f.t)!==t);P.feedDel=[...(P.feedDel||[]),t].slice(-200);if(post.k==='checkin'&&post.d===P.today.d)P.today.checkin=false;track('post_delete');toast([['','Check-in apagado.']])}
+  renderPhoto();renderRanking();changed();
+});
 $('feed').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b||!P)return;
   const k=b.dataset.rk,i=+b.dataset.e; P.reacts=(P.reacts||[]).filter(r=>r[0]!==k);
   if(b.getAttribute('aria-pressed')!=='true'){P.reacts.push([k,i]);track('react')} if(P.reacts.length>150)P.reacts=P.reacts.slice(-150);
   renderRanking(); scheduleSave()});
-$('scopeSeg').onclick=e=>{const b=e.target.closest('[data-scope]');if(b){rankScope=b.dataset.scope;rankState='loading';renderRanking();loadPlayers()}};
+$('grpSeg').onclick=e=>{const b=e.target.closest('[data-grp]');if(b){rankGroup=b.dataset.grp;try{localStorage.setItem('forja_rg',rankGroup)}catch(_){}rankState='loading';renderRanking();loadPlayers()}};
 $('boardSeg').onclick=e=>{const b=e.target.closest('[data-board]');if(b){board=b.dataset.board;renderRanking()}};
 $('wSave').onclick=()=>{
   const kg=parseFloat(String($('wIn').value).replace(',','.'));
@@ -2232,13 +2291,22 @@ $('tl').oninput=e=>{const v=+e.target.value;viewIdx=v>=stateNow().game.history.l
 $('backToday').onclick=()=>{viewIdx=null;live()};
 // simulador
 $('groupBody').addEventListener('click',async e=>{
-  const b=e.target.closest('button'); if(!b||!P)return;
-  if(b.id==='gNew'){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(6));for(const x of r)c+=A[x%A.length];setGroup(c);track('group_create');toast([['gold',`Grupo ${c} criado! Agora mande o convite.`]])}
-  if(b.id==='gJoin'){const c=($('gCode').value||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(c)){toast([['bad','Digite um código de 4 a 8 letras ou números']]);return}setGroup(c);track('group_join');toast([['good',`Você entrou no grupo ${c}`]])}
-  if(b.id==='gLeave'){setGroup('');toast([['','Você saiu do grupo']])}
-  if(b.id==='gShare'){const url=`${location.origin}${location.pathname}?g=${P.group}`, text=`Bora treinar comigo na Forja! Meu grupo: ${P.group}`; track('invite');
+  const b=e.target.closest('button'); if(!b||!P||mode!=='cloud')return;
+  if(b.id==='gNew'){const name=($('gName').value||'').trim().slice(0,30);if(name.length<2){toast([['bad','Dê um nome ao grupo (ex.: Academia, Família)']]);$('gName').focus();return}
+    b.disabled=true;const c=newCode();const r=await sb.from('groups').insert({code:c,name,created_by:uid});
+    if(r.error){b.disabled=false;toast([['bad','Não deu para criar o grupo agora. Tente de novo.']]);return}
+    groupNames[c]=name;await joinGroup(c);track('group_create');toast([['gold',`Grupo “${name}” criado! Toque em Convidar para chamar os amigos.`]]);return}
+  if(b.id==='gJoin'){const c=($('gCode').value||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(c)){toast([['bad','Digite um código de 4 a 8 letras ou números']]);return}
+    if(myGroups.includes(c)){toast([['','Você já está nesse grupo']]);return}
+    b.disabled=true;if(!await joinGroup(c)){b.disabled=false;return}
+    const m=await sb.from('group_members').select('user_id').eq('grp',c);const known=groupNames[c]!==undefined;
+    if(!known&&(m.data||[]).length<=1){await leaveGroup(c);toast([['bad','Não encontrei esse código. Confira com quem te convidou.']]);return}
+    track('group_join');toast([['good',`Você entrou em ${gName(c)}`]]);return}
+  if(b.dataset.gleave){const c=b.dataset.gleave;if(delArm!=='gl'+c){delArm='gl'+c;renderGroup();setTimeout(()=>{if(delArm==='gl'+c){delArm=null;renderGroup()}},5000);return}
+    delArm=null;await leaveGroup(c);toast([['','Você saiu do grupo']]);return}
+  if(b.dataset.gshare){const c=b.dataset.gshare,url=`${location.origin}${location.pathname}?g=${c}`,text=`Bora treinar comigo na Forja! Entra no grupo “${gName(c)}”:`;track('invite');
     if(navigator.share){try{await navigator.share({title:'Forja',text,url})}catch(_){}}
-    else{try{await navigator.clipboard.writeText(`${text} ${url}`);toast([['good','Convite copiado. Cole no WhatsApp ou onde quiser.']])}catch(_){toast([['','Copie o link mostrado abaixo do código']])}}}
+    else{try{await navigator.clipboard.writeText(`${text} ${url}`);toast([['good','Convite copiado. Cole no WhatsApp ou onde quiser.']])}catch(_){toast([['',`Código do grupo: ${c}`]])}}}
 });
 $('acctBtns').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='logoutBtn'){try{await sb.auth.signOut()}catch(_){}location.reload()}
@@ -2272,9 +2340,10 @@ $('oCreate').onclick=async()=>{
   if($('oHeight').value&&!(hh>=120&&hh<=230)){err.textContent='A altura deve estar entre 120 e 230 cm (ou deixe em branco).';err.hidden=false;return}
   if($('oAge').value&&!(ag>=13&&ag<=100)){err.textContent='A idade deve estar entre 13 e 100 anos (ou deixe em branco).';err.hidden=false;return}
   P=newPriv({nick:$('oNick').value.trim().slice(0,18),kg,goal:$('oGoal').value,target:tg>=30&&tg<=300?tg:kg,look:{...draftLook},height:hh>=120?hh:null,age:ag>=13?ag:null});
-  if(pendingGroup&&mode==='cloud')P.group=pendingGroup;
+
   Object.assign(disp,{...P.game.mass,vit:P.game.vit});
-  tab='hoje'; show('game'); renderAll(); save(); startTimers(); loadPlayers();
+  tab='hoje'; show('game'); renderAll(); save(); startTimers();
+  if(mode==='cloud'){loadGroups().then(()=>{if(pendingGroup&&!myGroups.includes(pendingGroup))joinGroup(pendingGroup).then(()=>toast([['good',`Você entrou em ${gName(pendingGroup)}`]]))})}
   track('character_created',{goal:P.profile.goal,base:P.profile.look.base}); trackOpen(); openTutorial();
   if(mode==='cloud'){checkAdmin();refreshPush()}
 };
@@ -2671,12 +2740,12 @@ async function startCloud(user){
     if(C&&(isDirty()||legacy)){P=mergeStates(C,Rm);moved=true}else P=Rm;
   }
   else{try{const raw=localStorage.getItem(cacheKey())||localStorage.getItem('forja_v2');if(raw){P=migrate(JSON.parse(raw));moved=true}}catch(e){}}
-  if(P&&pendingGroup&&P.group!==pendingGroup){P.group=pendingGroup;toast([['good',`Você entrou no grupo ${pendingGroup}`]])}
   if(!P&&loadErr){   // não dá para saber se existe personagem: não abrir a criação
     $('loadingView').innerHTML='<div class="stack" style="align-items:center;gap:12px"><b style="color:var(--ink);font-size:17px">Não consegui carregar seu personagem</b><span>Verifique a internet e tente de novo. Seu progresso continua salvo na nuvem.</span><span class="note">'+esc(String(loadErr.message||loadErr.code||''))+'</span><button class="btn primary" id="retryLoad">Tentar de novo</button></div>';
     $('retryLoad').onclick=()=>startCloud(lastUser); setSync('Sem conexão com a nuvem'); return}
   if(!P){startOnboarding();return}
-  enterGame(); if(loadErr)setSync('Erro ao carregar da nuvem: '+String(loadErr.message||loadErr.code||'').slice(0,140)); if(moved||pendingGroup)save();
+  enterGame(); if(loadErr)setSync('Erro ao carregar da nuvem: '+String(loadErr.message||loadErr.code||'').slice(0,140)); if(moved)save();
+  loadGroups().then(()=>{if(pendingGroup&&!myGroups.includes(pendingGroup))joinGroup(pendingGroup).then(ok=>ok&&toast([['good',`Você entrou em ${gName(pendingGroup)}`]]))});
 
   loadPlayers();
 }

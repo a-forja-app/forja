@@ -11,6 +11,14 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `supabase/schema.sql`: tabelas `states` (progresso privado) e `players` (ficha pública), regras RLS, grants e bucket `checkins` para fotos.
 - `supabase/pilot.sql`: piloto — `events` (registro de uso via `track()`), `feedback` (sugestões, pesquisa semanal, interesse no Pro), `admins`,
   funções `pilot_activity`/`pilot_days` (métricas só para admins) e `delete_my_account`. Rode depois do schema.sql.
+- `supabase/groups.sql`: `group_members` (vários grupos por pessoa), `groups` (nome), `my_groups()`; `players` só legível por colegas de grupo
+  (e admins); bucket `checkins` privado (fotos via `createSignedUrls`). Rode depois do pilot.sql.
+
+## Grupos e feed
+- Sem placar geral. A lista oficial de grupos é `group_members` (`myGroups` no cliente; `P.groups` é só cópia). `rankGroup` = grupo aberto no ranking.
+  `players.grp` guarda o primeiro grupo só para o painel do piloto. `P.group` (versão antiga, um grupo) é migrado em `loadGroups()`.
+- Fotos: use `photoUrl(path)` depois de `signPhotos(paths)` (cache `photoSrc`). Nunca volte a usar a URL pública.
+- Apagar: o dono apaga foto/check-in no feed; `P.feedDel`/`P.photoDel` são marcas de exclusão respeitadas em `mergeStates` (não remova).
 
 ## Músculos
 - 14 grupos (`MUSC`, chaves em `MK`); `game.mass/peak/since` por músculo e `game.mxp` (XP por músculo, nível via `mlevel`).

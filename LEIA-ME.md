@@ -25,7 +25,7 @@ Tempo estimado: uns 20 minutos.
 
 ## Passo 1b: recursos do piloto
 
-Depois do `schema.sql`, rode também o `supabase/pilot.sql` (mesmo jeito: SQL Editor → + → Create a new snippet → Run). Ele cria o registro de uso, o feedback, o painel de métricas e a exclusão de conta. Para ver o painel, adicione seu usuário como administrador:
+Depois do `schema.sql`, rode também o `supabase/pilot.sql` (mesmo jeito: SQL Editor → + → Create a new snippet → Run). Ele cria o registro de uso, o feedback, o painel de métricas e a exclusão de conta. Depois rode o `supabase/groups.sql` (grupos múltiplos e privacidade por grupo). Para ver o painel, adicione seu usuário como administrador:
 
 ```sql
 insert into public.admins (user_id) select id from auth.users where email = 'SEU-EMAIL-AQUI' on conflict do nothing;
@@ -62,7 +62,7 @@ O app fica no repositório **a-forja-app/forja** e é publicado pelo GitHub Page
 
 - **Android (Chrome):** abra o link. Aparece o aviso "Instalar"; se não aparecer, use o menu ⋮ e depois **Instalar app**.
 - **iPhone (Safari):** abra o link, toque em **Compartilhar** e depois em **Adicionar à Tela de Início**.
-- **Convidar amigos:** no app, vá em **Perfil → Grupo → Criar grupo → Convidar amigos**. Quem abre o convite cria a conta e já cai no seu grupo, com ranking e feed só da turma.
+- **Convidar amigos:** no app, vá em **Perfil → Grupos → dê um nome → Criar grupo → Convidar**. Quem abre o convite cria a conta e já cai no seu grupo, com ranking e feed só da turma.
 
 ---
 
@@ -72,9 +72,10 @@ O app fica no repositório **a-forja-app/forja** e é publicado pelo GitHub Page
 - **Projeto gratuito do Supabase pausa** depois de 7 dias sem nenhum acesso. Basta reativar no painel. Com gente usando, isso não acontece.
 - **Privacidade:**
   - O progresso detalhado (pesos, refeições, cargas) é privado.
-  - O que aparece no ranking (apelido, personagem, nível, XP, feed e fotos dos check-ins) pode ser lido por qualquer pessoa com conta no app.
-  - Os grupos filtram o que cada um vê na tela, mas não são uma trava de segurança.
-  - As fotos ficam acessíveis a quem tiver o link delas.
+  - Não existe placar geral. Apelido, personagem, nível, XP, feed e fotos dos check-ins só podem ser lidos por quem está em algum grupo com a pessoa (a regra fica no banco, via `supabase/groups.sql`).
+  - Cada pessoa pode estar em até 5 grupos.
+  - As fotos ficam num depósito privado e abrem por links temporários (1 hora).
+  - Cada um pode apagar a foto ou o check-in no próprio post do feed.
 - **Esqueci a senha:** o app envia o link por e-mail. O envio de e-mails padrão do Supabase só entrega para membros do projeto; para chegar aos jogadores, configure um SMTP próprio em **Authentication → Emails → SMTP Settings** (por exemplo, Brevo, gratuito).
 - **Lojas de apps (Google Play / App Store):** é possível empacotar este mesmo app depois, com Capacitor ou PWABuilder. Custa US$ 25 (Google, uma vez) e US$ 99 por ano (Apple).
 
