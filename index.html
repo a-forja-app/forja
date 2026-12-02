@@ -124,9 +124,20 @@ h2{font-size:19px}
 .mhit:hover{fill:color-mix(in srgb,var(--accent) 22%,transparent)}
 .mhit.msel{fill:color-mix(in srgb,var(--accent) 38%,transparent);stroke:var(--accent);stroke-width:3}
 .mhit.mpulse{fill:color-mix(in srgb,#FFD34D 55%,transparent);stroke:#F5A524;stroke-width:3}
-.flip{position:absolute;right:14px;top:14px;z-index:2;background:var(--surface);box-shadow:var(--shadow)}
-.taphint{position:absolute;right:16px;top:54px;z-index:2;font-size:11.5px;font-weight:600;color:var(--muted)}
-.stage .viewing{top:80px}
+.stagebtns{position:absolute;right:14px;top:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.stagebtns .btn{background:var(--surface);box-shadow:var(--shadow)}
+.stagebtns #mapBtn[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.stage .viewing{top:96px}
+.mzones path{fill:var(--accent);stroke:#fff;stroke-width:1.5;stroke-dasharray:4 3;stroke-opacity:.7}
+.mbadge{cursor:pointer}
+.mbadge circle:nth-of-type(2){fill:#1c1530;stroke:#fff;stroke-width:2.5}
+.mbadge text{fill:#fff;font:800 italic 13px Archivo,sans-serif;pointer-events:none}
+.mbadge:hover circle:nth-of-type(2),.mbadge.msel circle:nth-of-type(2){fill:#FF5A1F}
+.mbadge.mpulse circle:nth-of-type(2){fill:#F5A524}
+.mchips{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:99px;padding:5px 12px 5px 5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.mchip:hover{border-color:var(--accent)}
+.mchip b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:800;font-size:12px}
 .regions .bar .peak{background:var(--gold)}
 .regions .bar .floor{background:var(--bad)}
 .delta{font-size:11.5px;font-weight:600;color:var(--good);margin-left:6px}
@@ -496,8 +507,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div class="stage" id="stage">
         <div class="warm" id="warm"></div>
         <div class="tag"><span class="pill tier" id="tierPill"></span><span class="pill" id="moodPill"></span></div>
-        <button class="btn sm flip" id="flipBtn">Ver de costas</button>
-        <span class="taphint">Toque num músculo</span>
+        <div class="stagebtns"><button class="btn sm" id="flipBtn">Ver de costas</button><button class="btn sm" id="mapBtn" aria-pressed="true">Músculos</button></div>
         <div class="viewing" id="viewing" hidden><button class="btn sm primary" id="backToday">Voltar para hoje</button></div>
         <svg class="char" id="char" viewBox="0 0 300 450" role="img" aria-label="Seu personagem"></svg>
         <div class="toasts" id="toasts" aria-live="polite"></div>
@@ -562,6 +572,7 @@ textarea:focus{border-color:var(--accent);outline:none}
             <button class="btn sm" data-tpl="upper">+ Superiores</button><button class="btn sm" data-tpl="lower">+ Pernas</button><button class="btn sm" data-tpl="full">+ Full body</button>
             <select id="exAdd" aria-label="Adicionar exercício" style="padding:7px 12px;font-size:13px;border-radius:99px"></select>
           </div>
+          <div class="field"><span class="label">Treinar por músculo</span><div class="mchips" id="mChips"></div></div>
           <div class="exlist" id="exList"></div>
           <div class="divider"></div>
           <div class="row">
@@ -1241,8 +1252,9 @@ function charSVG(m0,v,lk,opt){
   const slump=(1-V)*10, shY=f1(170+slump*.4), hy=f1(98+slump*.9);
   const sw=(F?34:38)+(F?30:46)*(T*.4+(back?Co:Pe)*.6)+A*6, ww=(F?23:25)+T*7+Ob*3, hw=(F?36:30)+L*12+G*4;
   const def=back?'rgba(40,20,10,.42)':'rgba(40,20,10,.38)';
-  let s='', hits='', armHits=[];
-  const hit=(k,d)=>{hits+=`<path class="mhit${sel===k?' msel':''}${pulse[k]?' mpulse':''}" data-m="${k}" d="${d}"><title>${MUSC_NAME[k]}</title></path>`};
+  let s='', hits='', armHits=[]; const badge={}, lv=opt.levels||null, zones=[];
+  const armPt=(sx,sy,ang,sd,x,y)=>{const a=ang*Math.PI/180;return[f1(sx+sd*x*Math.cos(a)-y*Math.sin(a)),f1(sy+sd*x*Math.sin(a)+y*Math.cos(a))]};
+  const hit=(k,d)=>{zones.push([k,d]);hits+=`<path class="mhit${sel===k?' msel':''}${pulse[k]?' mpulse':''}" data-m="${k}" d="${d}"><title>${MUSC_NAME[k]}</title></path>`};
   if(!mini){
     const ao=clamp((V-.65)/.35,0,1);
     s+=`<defs><radialGradient id="${u}aura" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB45C" stop-opacity=".8"/><stop offset=".55" stop-color="#FF6A2A" stop-opacity=".28"/><stop offset="1" stop-color="#FF6A2A" stop-opacity="0"/></radialGradient></defs>`;
@@ -1271,8 +1283,8 @@ function charSVG(m0,v,lk,opt){
       `<path d="M-15,399 C-21,404 -23,416 -21,424 L27,424 C31,419 29,411 19,409 C11,407 7,400 0,398 Z" fill="#FBFBFD" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`+
       `<path d="M-22,423 L28,423 C30,429 26,434 20,434 L-16,434 C-21,434 -23,429 -22,423 Z" fill="${tank}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`+
       (back?'':ln('M2,404 l6,3 M7,400 l6,3',2.4))+`</g>`;
-    if(back){hit('posteriores',eP(x,322,wT+2,26));hit('panturrilhas',eP(x,370,wC*1.25,24))}
-    else{hit('quadriceps',eP(x,316,wT+2,30));hit('panturrilhas',eP(x+sd,372,wC*1.15,22))}
+    if(back){hit('posteriores',eP(x,322,wT+2,26));hit('panturrilhas',eP(x,370,wC*1.25,24));if(sd>0)badge.posteriores=[x,320];else badge.panturrilhas=[x,372]}
+    else{hit('quadriceps',eP(x,316,wT+2,30));hit('panturrilhas',eP(x+sd,372,wC*1.15,22));if(sd<0)badge.quadriceps=[x,318];else badge.panturrilhas=[x+sd,374]}
   }
   // SHORTS
   const hm=bt==='bermuda'?334:304, hx=bt==='bermuda'?15:11;
@@ -1283,6 +1295,7 @@ function charSVG(m0,v,lk,opt){
     s+=ln(`M${cx},258 L${cx},${Math.min(292,hm-12)}`,2.6,.6);
     for(const sd of[-1,1])s+=ln(`M${cx+sd*3},${hm-16} q${f1(sd*hw*.45)},${f1(8+G*6)} ${f1(sd*(hw*.92))},-4`,2.8,.25+G*.65);
     for(const sd of[-1,1])hit('gluteos',eP(cx+sd*(hw*.48),hm-24,hw*.5,20));
+    badge.gluteos=[f1(cx-hw*.48),hm-24];
   }else s+=ln(`M${cx},272 L${cx},${Math.min(289,hm-17)}`,2.6,.6);
   // PESCOÇO
   const nw=f1((F?10:12)+Tp*10);
@@ -1306,6 +1319,7 @@ function charSVG(m0,v,lk,opt){
     hit('trapezio',`M${cx},${hy+38} L${f1(cx+sw*.52)},${shY+2} L${cx},${shY+48} L${f1(cx-sw*.52)},${shY+2} Z`);
     for(const sd of[-1,1])hit('costas',eP(cx+sd*sw*.5,shY+58,sw*.38,34));
     hit('lombar',rrP(cx-19,212,cx+19,250,8));
+    badge.trapezio=[cx,f1(shY+4)];badge.costas=[f1(cx+sw*.5),f1(shY+56)];badge.lombar=[cx,232];
   }else{
     if(bare){
       if(!F)for(const sd of[-1,1])s+=ln(`M${cx+sd*3},${shY+36} Q${f1(cx+sd*sw*.5)},${f1(shY+48+Pe*12)} ${f1(cx+sd*(sw-12))},${shY+26}`,3,.3+Pe*.65);
@@ -1332,6 +1346,7 @@ function charSVG(m0,v,lk,opt){
     for(const sd of[-1,1])hit('peito',eP(cx+sd*sw*.42,shY+22,sw*.4,18));
     hit('abdomen',rrP(cx-17,shY+52,cx+17,246,8));
     for(const sd of[-1,1])hit('obliquos',eP(cx+sd*(ww+2),228,8,17));
+    badge.trapezio=[f1(cx+nw+12),f1(shY-12)];badge.peito=[f1(cx-sw*.42),f1(shY+22)];badge.abdomen=[cx,f1(shY+70)];badge.obliquos=[f1(cx+ww+2),230];
   }
   s+=`<rect x="${f1(cx-ww-4)}" y="250" width="${f1(2*ww+8)}" height="10" rx="4" fill="${shade(BOT,.15)}" stroke="${INK}" stroke-width="4"/>`;
   // BRAÇOS
@@ -1355,10 +1370,12 @@ function charSVG(m0,v,lk,opt){
     if(tp==='camiseta')s+=part(u+'sl'+sd,`M${f1(-wU*.95-2)},-6 C${f1(-wU*1.15-2)},12 ${f1(-wU*1.12-2)},24 ${f1(-wU*1.08-2)},32 L${f1(wU*1.42+2)},32 C${f1(wU*1.5+2)},22 ${f1(wU*1.45+2)},6 ${f1(wU*.95+2)},-6 Z`,tank,`M${f1(wU*.3)},-10 L60,-10 L60,40 L${f1(wU*.3)},40Z`,tankS);
     s+=`</g>`;
     armHits.push([tf,back?'triceps':'biceps',eP(0,36,wU*1.15,28)],[tf,'antebraco',eP(0,92,wF*1.2,30)]);
+    if(sd<0)badge[back?'triceps':'biceps']=armPt(sx,sy,+ang,sd,0,38);else badge.antebraco=armPt(sx,sy,+ang,sd,0,92);
     const dr=f1(12+D*14+T*4), tee=tp==='camiseta';
     s+=part(u+'dl'+sd,`M${f1(sx-dr)},${sy} a${dr},${dr} 0 1,0 ${f1(dr*2)},0 a${dr},${dr} 0 1,0 ${f1(-dr*2)},0 Z`,tee?tank:skin,`M${f1(sx+sd*dr*.15)},${sy-dr-2} L${f1(sx+sd*(dr+4))},${sy-dr-2} L${f1(sx+sd*(dr+4))},${sy+dr+2} L${f1(sx+sd*dr*.15)},${sy+dr+2}Z`,tee?tankS:skinS);
     s+=`<ellipse cx="${f1(sx-sd*dr*.35)}" cy="${f1(sy-dr*.4)}" rx="${f1(dr*.28)}" ry="${f1(dr*.18)}" fill="${tee?shade(tank,.35):skinH}" opacity=".7"/>`;
     armHits.push(['','ombros',eP(sx,sy,dr+1,dr+1)]);
+    if(sd>0)badge.ombros=[sx,sy];
   }
   // CABEÇA
   for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*41}" cy="${hy+6}" rx="8.5" ry="11" fill="${skin}" stroke="${INK}" stroke-width="4"/>`+(back?'':ln(`M${cx+sd*42},${hy+1} q${-sd*3},5 0,10`,2.4,.6));
@@ -1436,9 +1453,15 @@ function charSVG(m0,v,lk,opt){
   }
   s+=`</g>`;
   if(mini)return s;
+  // MAPA DOS MÚSCULOS: zonas coloridas pelo nível e números tocáveis
+  if(lv){
+    const op=k=>f1(.12+Math.min((lv[k]||1)-1,6)*.05);
+    s+=`<g class="mzones" aria-hidden="true">${zones.map(([k,d])=>`<path d="${d}" style="fill-opacity:${op(k)}"/>`).join('')}${armHits.map(([tf,k,d])=>tf?`<g transform="${tf}"><path d="${d}" style="fill-opacity:${op(k)}"/></g>`:`<path d="${d}" style="fill-opacity:${op(k)}"/>`).join('')}</g>`;
+  }
   // ÁREAS TOCÁVEIS (por cima de tudo)
   s+=`<g class="mhits">${hits}`;
   for(const[tf,k,d]of armHits){const c=`<path class="mhit${sel===k?' msel':''}${pulse[k]?' mpulse':''}" data-m="${k}" d="${d}"><title>${MUSC_NAME[k]}</title></path>`;s+=tf?`<g transform="${tf}">${c}</g>`:c}
+  if(lv)for(const k in badge){const[bx,by]=badge[k];s+=`<g class="mbadge${sel===k?' msel':''}${pulse[k]?' mpulse':''}" data-m="${k}" transform="translate(${bx},${by})"><circle r="15" fill="transparent" stroke="none"/><circle r="11.5"/><text y="4.5" text-anchor="middle">${lv[k]||1}</text><title>${MUSC_NAME[k]} · nível ${lv[k]||1}</title></g>`}
   s+=`</g>`;
   // EFEITOS
   if(V<.22){
@@ -1457,10 +1480,11 @@ let miniN=0;
 const miniSVG=(m,v,lk)=>`<svg viewBox="62 22 176 176" aria-hidden="true">${charSVG(sanitizeMass(m),clamp(Number(v)||50,0,100),sanitizeLook(lk),{mini:true,uid:'m'+(miniN++)})}</svg>`;
 
 /* ====================== Animação do palco ====================== */
-const disp={...Object.fromEntries(MK.map(k=>[k,18])),vit:55}; let target={...disp}, raf=null, dispLook=null, charView='f', selMuscle=null, pulseUntil={};
+const disp={...Object.fromEntries(MK.map(k=>[k,18])),vit:55}; let target={...disp}, raf=null, dispLook=null, charView='f', selMuscle=null, pulseUntil={}, charLevels={}, charMap=(()=>{try{return localStorage.getItem('forja_map')!=='0'}catch(e){return true}})();
 function setTarget(m,v,lk){target={...sanitizeMass(m),vit:v};dispLook=lk;if(!raf)raf=requestAnimationFrame(tick)}
 function drawChar(){if(!dispLook)return;const now=Date.now(),pulse={};for(const k in pulseUntil)if(pulseUntil[k]>now)pulse[k]=1;
-  $('char').innerHTML=charSVG(disp,disp.vit,dispLook,{uid:'c',view:charView,sel:selMuscle,pulse});$('flipBtn').textContent=charView==='b'?'Ver de frente':'Ver de costas'}
+  $('char').innerHTML=charSVG(disp,disp.vit,dispLook,{uid:'c',view:charView,sel:selMuscle,pulse,levels:charMap&&viewIdx===null?charLevels:null});
+  $('mapBtn').setAttribute('aria-pressed',charMap);$('flipBtn').textContent=charView==='b'?'Ver de frente':'Ver de costas'}
 function tick(){
   let moving=false;
   for(const k in target){const d=target[k]-disp[k];if(Math.abs(d)>.05){disp[k]+=d*.12;moving=true}else disp[k]=target[k]}
@@ -1666,10 +1690,13 @@ function renderMuscles(sn,Q,c){
     const v=sanitizeMass(sn.mass)[k], dl=viewIdx===null&&!S?v-(base[k]??v):0;
     return `<button class="mrow" data-mus="${k}" aria-label="${name}, nível ${lv.lvl}"><span class="mlv num">${lv.lvl}</span><span class="mname">${name}${dl>.05?`<span class="delta">+${nf(dl)}</span>`:''}${today[k]&&viewIdx===null?`<span class="delta" style="color:var(--accent)">+${today[k]} XP</span>`:''}</span>
       <span class="bar"><i style="width:${Math.round(lv.into/lv.need*100)}%"></i></span></button>`}).join('');
+  charLevels=cur; renderMChips(cur);
   if(lastMLv&&!S&&viewIdx===null){const up=MK.filter(k=>cur[k]>(lastMLv[k]||1));
     if(up.length){for(const k of up)pulseUntil[k]=Date.now()+1800;toast(up.slice(0,2).map(k=>['gold',`${MUSC_NAME[k]} subiu para o nível ${cur[k]}!`]));drawChar();setTimeout(drawChar,1900)}}
   if(!S&&viewIdx===null)lastMLv=cur;
 }
+function renderMChips(cur){const el=$('mChips');if(!el)return;
+  el.innerHTML=MUSC.map(([k,n])=>`<button class="mchip" data-mus="${k}"><b class="num">${cur[k]||1}</b>${n}</button>`).join('')}
 function renderTabs(){
   const sim=!!S;
   $('simBar').hidden=!sim; $('simPanel').hidden=!sim; $('tabs').hidden=sim; $('gameView').dataset.tab=sim?'hoje':tab;
@@ -2481,6 +2508,8 @@ function renderMuscleSheet(){
 }
 $('char').addEventListener('click',e=>{const h=e.target.closest('[data-m]');if(h)openMuscle(h.dataset.m)});
 $('regions').addEventListener('click',e=>{const b=e.target.closest('[data-mus]');if(b)openMuscle(b.dataset.mus)});
+$('mChips').addEventListener('click',e=>{const b=e.target.closest('[data-mus]');if(b)openMuscle(b.dataset.mus)});
+$('mapBtn').onclick=()=>{charMap=!charMap;try{localStorage.setItem('forja_map',charMap?'1':'0')}catch(_){}drawChar();track('char_map',{on:charMap})};
 $('flipBtn').onclick=()=>{charView=charView==='b'?'f':'b';drawChar();track('char_flip',{v:charView})};
 $('musClose').onclick=closeMuscle;
 $('muscleModal').addEventListener('click',e=>{if(e.target.id==='muscleModal'){closeMuscle();return}const b=e.target.closest('[data-addex]');if(b)addExercise(b.dataset.addex,true)});
