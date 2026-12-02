@@ -136,6 +136,8 @@ h2{font-size:19px}
 .mbadge.mpulse circle:nth-of-type(2){fill:#F5A524}
 .mchips{display:flex;flex-wrap:wrap;gap:6px}
 .mchip{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:99px;padding:5px 12px 5px 5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.mchip .mchiplv{color:var(--muted);font-size:11px;font-weight:600;margin-left:2px}
+.mname .mnum{color:var(--muted);font-weight:700}
 .mchip:hover{border-color:var(--accent)}
 .mchip b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:800;font-size:12px}
 .regions .bar .peak{background:var(--gold)}
@@ -791,6 +793,7 @@ const MUSC=[['peito','Peito','f'],['ombros','Ombros','fb'],['biceps','Bíceps','
   ['abdomen','Abdômen','f'],['obliquos','Oblíquos','f'],['trapezio','Trapézio','fb'],['costas','Costas','b'],['lombar','Lombar','b'],
   ['gluteos','Glúteos','b'],['quadriceps','Quadríceps','f'],['posteriores','Posteriores','b'],['panturrilhas','Panturrilhas','fb']];
 const MK=MUSC.map(x=>x[0]);
+const MNUM=Object.fromEntries(MK.map((k,i)=>[k,i+1]));   // número fixo de localização no desenho (1–14)
 const MUSC_NAME=Object.fromEntries(MUSC.map(x=>[x[0],x[1]]));
 const REG_NAME=MUSC_NAME;
 /* Biblioteca: "Nome|principais|secundários|bw" (bw = peso do corpo). Os 16 nomes antigos continuam iguais. */
@@ -1467,7 +1470,7 @@ function charSVG(m0,v,lk,opt){
   // ÁREAS TOCÁVEIS (por cima de tudo)
   s+=`<g class="mhits">${hits}`;
   for(const[tf,k,d]of armHits){const c=`<path class="mhit${sel===k?' msel':''}${pulse[k]?' mpulse':''}" data-m="${k}" d="${d}"><title>${MUSC_NAME[k]}</title></path>`;s+=tf?`<g transform="${tf}">${c}</g>`:c}
-  if(lv)for(const k in badge){const[bx,by]=badge[k];s+=`<g class="mbadge${sel===k?' msel':''}${pulse[k]?' mpulse':''}" data-m="${k}" transform="translate(${bx},${by})"><circle r="15" fill="transparent" stroke="none"/><circle r="11.5"/><text y="4.5" text-anchor="middle">${lv[k]||1}</text><title>${MUSC_NAME[k]} · nível ${lv[k]||1}</title></g>`}
+  if(lv)for(const k in badge){const[bx,by]=badge[k];s+=`<g class="mbadge${sel===k?' msel':''}${pulse[k]?' mpulse':''}" data-m="${k}" transform="translate(${bx},${by})"><circle r="15" fill="transparent" stroke="none"/><circle r="11.5"/><text y="4.5" text-anchor="middle">${MNUM[k]}</text><title>${MNUM[k]}. ${MUSC_NAME[k]} · nível ${lv[k]||1}</title></g>`}
   s+=`</g>`;
   // EFEITOS
   if(V<.22){
@@ -1737,7 +1740,7 @@ function renderMuscles(sn,Q,c){
   $('regions').innerHTML=MUSC.map(([k,name])=>{
     const xp=(g.mxp&&g.mxp[k]||0)+(viewIdx===null?(today[k]||0):0), lv=mlevel(xp); cur[k]=lv.lvl;
     const v=sanitizeMass(sn.mass)[k], dl=viewIdx===null&&!S?v-(base[k]??v):0;
-    return `<button class="mrow" data-mus="${k}" aria-label="${name}, nível ${lv.lvl}"><span class="mlv num">${lv.lvl}</span><span class="mname">${name}${dl>.05?`<span class="delta">+${nf(dl)}</span>`:''}${today[k]&&viewIdx===null?`<span class="delta" style="color:var(--accent)">+${today[k]} XP</span>`:''}</span>
+    return `<button class="mrow" data-mus="${k}" aria-label="${name}, nível ${lv.lvl}"><span class="mlv num">${lv.lvl}</span><span class="mname"><span class="mnum">${MNUM[k]}.</span> ${name}${dl>.05?`<span class="delta">+${nf(dl)}</span>`:''}${today[k]&&viewIdx===null?`<span class="delta" style="color:var(--accent)">+${today[k]} XP</span>`:''}</span>
       <span class="bar"><i style="width:${Math.round(lv.into/lv.need*100)}%"></i></span></button>`}).join('');
   charLevels=cur; renderMChips(cur);
   if(lastMLv&&!S&&viewIdx===null){const up=MK.filter(k=>cur[k]>(lastMLv[k]||1));
@@ -1745,7 +1748,7 @@ function renderMuscles(sn,Q,c){
   if(!S&&viewIdx===null)lastMLv=cur;
 }
 function renderMChips(cur){const el=$('mChips');if(!el)return;
-  el.innerHTML=MUSC.map(([k,n])=>`<button class="mchip" data-mus="${k}"><b class="num">${cur[k]||1}</b>${n}</button>`).join('')}
+  el.innerHTML=MUSC.map(([k,n])=>`<button class="mchip" data-mus="${k}" aria-label="${n}, nível ${cur[k]||1}"><b class="num">${MNUM[k]}</b>${n}<small class="mchiplv">nv ${cur[k]||1}</small></button>`).join('')}
 function renderTabs(){
   const sim=!!S;
   $('simBar').hidden=!sim; $('simPanel').hidden=!sim; $('tabs').hidden=sim; $('gameView').dataset.tab=sim?'hoje':tab;

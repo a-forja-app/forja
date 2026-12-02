@@ -26,6 +26,7 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   (fichas públicas antigas de outros jogadores).
 - Biblioteca `EXLIB` (~135 exercícios, "Nome|principais|secundários|bw"); `exValid()` aceita peso do corpo só com repetições.
 - `charSVG(m,v,lk,{view:'f'|'b',sel,pulse})` desenha frente/costas; áreas tocáveis `.mhit[data-m]` abrem a janela do músculo.
+- Números no desenho (`.mbadge`) e nos botões são a localização fixa de cada músculo (`MNUM`, 1–14, ordem de `MUSC`), não o nível; o nível aparece como "nv N".
 - XP do músculo aparece na hora (prévia do dia); o tamanho muda ao fechar o dia (`processDay`).
 
 ## Alimentação
