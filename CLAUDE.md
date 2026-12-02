@@ -12,6 +12,14 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `supabase/pilot.sql`: piloto — `events` (registro de uso via `track()`), `feedback` (sugestões, pesquisa semanal, interesse no Pro), `admins`,
   funções `pilot_activity`/`pilot_days` (métricas só para admins) e `delete_my_account`. Rode depois do schema.sql.
 
+## Músculos
+- 14 grupos (`MUSC`, chaves em `MK`); `game.mass/peak/since` por músculo e `game.mxp` (XP por músculo, nível via `mlevel`).
+  Saves antigos com 4 regiões (`arms/torso/legs/core`) são convertidos por `migrateMuscles()`; `sanitizeMass()` aceita os dois formatos
+  (fichas públicas antigas de outros jogadores).
+- Biblioteca `EXLIB` (~135 exercícios, "Nome|principais|secundários|bw"); `exValid()` aceita peso do corpo só com repetições.
+- `charSVG(m,v,lk,{view:'f'|'b',sel,pulse})` desenha frente/costas; áreas tocáveis `.mhit[data-m]` abrem a janela do músculo.
+- XP do músculo aparece na hora (prévia do dia); o tamanho muda ao fechar o dia (`processDay`).
+
 ## Alimentação
 - Item de refeição: `[id, quantidade, info]`; `info` guarda nome, base (`u:'p'` porções ou `u:'g'` gramas por 100 g) e macros, para o registro
   não depender da base estar carregada. Itens antigos `[id, qtd]` são convertidos por `mealItems()`.

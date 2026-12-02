@@ -107,7 +107,7 @@ export function decide(sub, data, now = new Date()) {
   const kg = data.weights && data.weights.length ? Number(data.weights[data.weights.length - 1].kg) || 70 : 70;
   const goal = Math.round((kg * 35) / 250) * 250;
   const water = opened ? Number(t.waterMl) || 0 : 0;
-  const trained = opened && ((t.ex || []).some((e) => e.kg > 0 && e.reps > 0) || (Number(t.cardio) || 0) >= 20);
+  const trained = opened && ((t.ex || []).some((e) => e.reps > 0 && (e.kg > 0 || e.bw)) || (Number(t.cardio) || 0) >= 20);
   const rest = opened && !!t.rest;
   const meals = opened ? Object.values(t.meals || {}).filter((a) => Array.isArray(a) && a.length).length : 0;
   const streak = (data.game && data.game.streak) || 0;
