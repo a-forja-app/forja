@@ -27,9 +27,12 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - Biblioteca `EXLIB` (~135 exercícios, "Nome|principais|secundários|bw"); `exValid()` aceita peso do corpo só com repetições.
 - `charSVG(m,v,lk,{view:'f'|'b',sel,pulse})` desenha frente/costas; áreas tocáveis `.mhit[data-m]` abrem a janela do músculo.
 - Números no desenho (`.mbadge`) e nos botões são a localização fixa de cada músculo (`MNUM`, 1–14, ordem de `MUSC`), não o nível; o nível aparece como "nv N".
-- Personagens: `look.sp` = 'humano' | chave de `SPECIES` (tigre, gato; desenho próprio, sem copiar séries). `look.skin` vira índice da pelagem
+- Personagens: `look.sp` = 'humano' | chave de `SPECIES` (tigre, touro, tubarao, jacare = masculinos; gato, coelho, gaviao = femininos,
+  campo `g` força `look.base`; desenho próprio, sem copiar séries). Cabeça `spHead`, rosto `faceBase`/`faceTop`, costas `backExtras`. `look.skin` vira índice da pelagem
   (`furs`: c/l/m/p1/p2/pat). Partes de pele passam `pz(...)` como `inner` de `part()` (marcas recortadas). Cauda `tailSVG`, orelhas `earSVG`,
   calçados `shoeSVG` (`look.shoe`/`look.shc`). Novo animal = nova entrada em `SPECIES` (+ `SPS`).
+- Feminino (`F`): ombros/cintura menores, quadril maior, braços mais finos, busto, cílios e boca rosada.
+- Prévia fixa (`.lookprev`, `drawPrev`) no Perfil e na criação (celular) enquanto monta o visual.
 - `P.lookV<2` mostra o convite "Novos personagens" (Hoje e Perfil) até a pessoa tocar em "Pronto, é esse".
 - XP do músculo aparece na hora (prévia do dia); o tamanho muda ao fechar o dia (`processDay`).
 

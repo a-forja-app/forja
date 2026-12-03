@@ -402,6 +402,10 @@ textarea:focus{border-color:var(--accent);outline:none}
 .postact{display:flex;gap:12px;margin-top:6px}
 .postact button{background:none;border:0;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .postact button:hover,.postact button.confirm{color:var(--bad)}
+.lookprev{position:sticky;top:8px;z-index:6;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:18px;padding:6px 12px;background:linear-gradient(180deg,var(--stage-warm-a),var(--stage-warm-b));box-shadow:0 6px 18px #0e101522}
+.lookprev svg{height:170px;width:auto;flex:0 0 auto}
+#oPrevBox{display:none}
+@media (max-width:880px){#oPrevBox{display:flex}}
 .newlook{display:flex;flex-direction:column;gap:6px;background:linear-gradient(135deg,#FFF1E6,#FFE3D2);border:1.5px solid #FFB98F;border-radius:16px;padding:14px 16px;color:#3a2316}
 .newlook b{font-size:15.5px}.newlook span{font-size:13.5px;line-height:1.45}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
@@ -499,8 +503,9 @@ textarea:focus{border-color:var(--accent);outline:none}
         <div class="field"><label class="label" for="oAge">Idade</label><input type="number" id="oAge" min="13" max="100" step="1" inputmode="numeric" placeholder="30"></div>
       </div>
       <p class="note" style="margin:-6px 0 0">Altura e idade calculam seu IMC e deixam a meta de calorias mais precisa. Ninguém mais vê esses dados.</p>
-      <div class="field"><span class="label">Personagem</span><div class="seg" id="oSp"></div></div>
-      <div class="field"><span class="label">Corpo base</span><div class="seg" id="oBase"></div></div>
+      <div class="lookprev" id="oPrevBox"><svg id="oPrev" viewBox="20 6 260 444" role="img" aria-label="Prévia do personagem"></svg><button class="btn sm" id="oPrevFlip" type="button">Ver de costas</button></div>
+      <div class="field"><span class="label">Personagem</span><div class="seg" id="oSp"></div><span class="note" style="margin-top:4px">Humano tem versão masculina e feminina. Tigre, touro, tubarão-martelo e jacaré são masculinos; gata, coelha e gavião são femininos.</span></div>
+      <div class="field" id="oBaseF"><span class="label">Corpo base</span><div class="seg" id="oBase"></div></div>
       <div class="field"><span class="label" id="oSkinL">Tom de pele</span><div class="swatches" id="oSkin"></div></div>
       <div class="field" id="oHairF"><span class="label">Cabelo</span><div class="seg" id="oHair"></div></div>
       <div class="field"><span class="label">Parte de cima</span><div class="seg" id="oTop"></div><div class="swatches" id="oTank"></div></div>
@@ -565,7 +570,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <!-- HOJE -->
       <div id="tab-hoje" class="col">
         <div class="card stack" id="surveyCard" hidden></div>
-        <div class="card newlook" id="lookNewH" hidden><b>Novos personagens chegaram!</b><span>Agora dá para ser tigre ou gato e usar roupas, calçados e acessórios novos. Recrie seu personagem no Perfil. Nível, XP e treinos continuam iguais.</span><div class="row"><button class="btn sm primary" id="lookGo">Recriar meu personagem</button></div></div>
+        <div class="card newlook" id="lookNewH" hidden><b>Novos personagens chegaram!</b><span>Agora dá para ser tigre, touro, tubarão-martelo, jacaré, gata, coelha ou gavião e usar roupas, calçados e acessórios novos. Recrie seu personagem no Perfil. Nível, XP e treinos continuam iguais.</span><div class="row"><button class="btn sm primary" id="lookGo">Recriar meu personagem</button></div></div>
         <div class="card stack" id="pushNudge" hidden></div>
         <div class="card stack">
           <div class="ch"><div class="tile w"><span data-ic="drop"></span></div><h2>Água</h2><span class="note" id="waterCalc"></span></div>
@@ -662,7 +667,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div id="tab-perfil" class="col" hidden>
         <div class="card stack" style="gap:18px">
           <div class="ch"><div class="tile"><span data-ic="user"></span></div><h2>Perfil e metas</h2></div>
-          <div class="newlook" id="lookNewP" hidden><b>Novos personagens chegaram!</b><span>Escolha entre humano, tigre ou gato e monte o visual com as roupas, calçados e acessórios novos logo abaixo. Seu progresso continua o mesmo.</span><div class="row"><button class="btn sm primary" id="lookDone">Pronto, é esse</button></div></div>
+          <div class="newlook" id="lookNewP" hidden><b>Novos personagens chegaram!</b><span>Escolha seu personagem (humano ou um dos 7 animais) e monte o visual com as roupas, calçados e acessórios novos logo abaixo. Seu progresso continua o mesmo.</span><div class="row"><button class="btn sm primary" id="lookDone">Pronto, é esse</button></div></div>
           <div class="fields">
             <div class="field"><label class="label" for="pNick">Apelido no ranking</label><input type="text" id="pNick" maxlength="18"></div>
             <div class="field"><label class="label" for="pGoal">Objetivo</label><select id="pGoal"><option value="perder">Perder gordura</option><option value="ganhar">Ganhar massa</option><option value="manter">Manter e ficar forte</option></select></div>
@@ -671,8 +676,9 @@ textarea:focus{border-color:var(--accent);outline:none}
             <div class="field"><label class="label" for="pAge">Idade</label><input type="number" id="pAge" min="13" max="100" step="1" inputmode="numeric"></div>
             <div class="field"><label class="label" for="pSex">Sexo (para os cálculos)</label><select id="pSex"><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
           </div>
-          <div class="field"><span class="label">Personagem</span><div class="seg" id="pSp"></div></div>
-      <div class="field"><span class="label">Corpo base</span><div class="seg" id="pBase"></div></div>
+          <div class="lookprev" id="pPrevBox"><svg id="pPrev" viewBox="20 6 260 444" role="img" aria-label="Prévia do personagem"></svg><button class="btn sm" id="pPrevFlip" type="button">Ver de costas</button></div>
+      <div class="field"><span class="label">Personagem</span><div class="seg" id="pSp"></div><span class="note" style="margin-top:4px">Humano tem versão masculina e feminina. Tigre, touro, tubarão-martelo e jacaré são masculinos; gata, coelha e gavião são femininos.</span></div>
+      <div class="field" id="pBaseF"><span class="label">Corpo base</span><div class="seg" id="pBase"></div></div>
           <div class="field"><span class="label" id="pSkinL">Tom de pele</span><div class="swatches" id="pSkin"></div></div>
           <div class="field" id="pHairF"><span class="label">Cabelo</span><div class="seg" id="pHair"></div></div>
           <div class="field"><span class="label">Parte de cima</span><div class="seg" id="pTop"></div><div class="swatches" id="pTank"></div></div>
@@ -963,13 +969,26 @@ const HAIRS=[['curto','Curto'],['raspado','Raspado'],['coque','Coque'],['longo',
 const BASES=[['m','Masculino'],['f','Feminino']];
 /* Personagens: humano ou animais (desenho próprio da Forja). furs = 4 pelagens: c cor, l claro (focinho/peito), m marcas, p1/p2 manchas */
 const SPECIES={
-  tigre:{n:['Tigre','Tigresa'],ear:'round',tail:'long',furs:[
+  tigre:{n:'Tigre',g:'m',head:'cat',ear:'round',tail:'long',nose:'#B85A4E',furs:[
     {c:'#F28C28',l:'#FFF3E2',m:'#2a1a12',pat:'listras'},{c:'#ECE6DC',l:'#FFFFFF',m:'#2a2230',pat:'listras'},
     {c:'#C8702E',l:'#F8E6D0',m:'#22130b',pat:'listras'},{c:'#E3A73C',l:'#FFF5DE',m:'#3a2412',pat:'listras'}]},
-  gato:{n:['Gato','Gata'],ear:'point',tail:'up',furs:[
+  touro:{n:'Touro',g:'m',head:'bull',ear:'bull',tail:'tuft',my:40,furs:[
+    {c:'#8A5232',l:'#D9B08C',m:'#3E2416',pat:''},{c:'#3F3539',l:'#A8949A',m:'#1E1719',pat:''},
+    {c:'#B8763E',l:'#EBCBA6',m:'#5A3418',pat:''},{c:'#8E8682',l:'#D8D0CC',m:'#3E3836',pat:''}]},
+  tubarao:{n:'Tubarão-martelo',g:'m',head:'shark',ear:'none',tail:'fin',mouth:false,eye:{dx:52,dy:-22},my:30,furs:[
+    {c:'#7D8FA3',l:'#DDE6EE',pat:''},{c:'#5C7FA6',l:'#D6E4F2',pat:''},{c:'#5E6876',l:'#CFD5DC',pat:''},{c:'#9BA6A2',l:'#E6ECE8',pat:''}]},
+  jacare:{n:'Jacaré',g:'m',head:'croc',ear:'bump',tail:'croc',mouth:false,eye:{dx:18,dy:-16},furs:[
+    {c:'#5E9E3E',l:'#DCE6A6',m:'#3E7028',pat:'escamas'},{c:'#4A7A3A',l:'#CFDB9C',m:'#2F5424',pat:'escamas'},
+    {c:'#7C8B3E',l:'#E3E2A8',m:'#525C26',pat:'escamas'},{c:'#3F8A72',l:'#D2E6C8',m:'#286050',pat:'escamas'}]},
+  gato:{n:'Gata',g:'f',head:'cat',ear:'point',tail:'up',nose:'#EE7F96',furs:[
     {c:'#FBF6EE',l:'#FFFFFF',p1:'#F08A2E',p2:'#2b2328',pat:'malhado'},{c:'#F0A14A',l:'#FFF0DC',m:'#C2671C',pat:'tigrado'},
-    {c:'#9AA0AE',l:'#E9EBF0',m:'#6B7180',pat:'tigrado'},{c:'#4A4452',l:'#7D7589',pat:''}]}};
-const SPS=[['humano',['Humano','Humana']],['tigre',SPECIES.tigre.n],['gato',SPECIES.gato.n]];
+    {c:'#9AA0AE',l:'#E9EBF0',m:'#6B7180',pat:'tigrado'},{c:'#4A4452',l:'#7D7589',pat:''}]},
+  coelho:{n:'Coelha',g:'f',head:'round',ear:'long',tail:'pom',nose:'#EE7F96',furs:[
+    {c:'#F4F1EC',l:'#FFFFFF',pat:''},{c:'#C9A27E',l:'#F3E4D3',pat:''},{c:'#A9A7B3',l:'#ECEBF0',pat:''},{c:'#D9925A',l:'#FBE6D2',pat:''}]},
+  gaviao:{n:'Gavião',g:'f',head:'bird',ear:'crest',tail:'fan',mouth:false,wings:true,furs:[
+    {c:'#44506E',l:'#D3D8E2',m:'#2A3248',pat:'penas'},{c:'#7A5636',l:'#EBDCC6',m:'#4A321E',pat:'penas'},
+    {c:'#A0522D',l:'#F1DCC8',m:'#5E2E16',pat:'penas'},{c:'#6F7680',l:'#E4E6EA',m:'#41464E',pat:'penas'}]}};
+const SPS=[['humano',['Humano','Humana']],...Object.entries(SPECIES).map(([k,v])=>[k,[v.n,v.n]])];
 const SHOES=[['tenis','Tênis'],['cano','Tênis de cano alto'],['chinelo','Chinelo'],['descalco','Descalço']];
 const SHOEC=['#FBFBFD','#1E2026','#FF6A33','#2F8CFF','#22B573','#E2489C'];
 const TIERS=[[0,'Frágil'],[15,'Iniciante'],[35,'Definido'],[55,'Atlético'],[75,'Musculoso'],[90,'Elite']];
@@ -1034,10 +1053,11 @@ const epley=(kg,r)=>Math.round(kg*(1+r/30)*2)/2;
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);if(m<1)return'agora';if(m<60)return`há ${m} min`;const h=Math.round(m/60);if(h<24)return`há ${h} h`;return`há ${Math.round(h/24)} d`};
 function levelInfo(xp){let lvl=1,need=100,acc=0;while(xp>=acc+need){acc+=need;lvl++;need=Math.round(100*Math.pow(lvl,1.5))}return{lvl,into:xp-acc,need}}
 function sanitizeLook(l){l=l||{};const tk=TANK_OLD[l.tank]||l.tank;
-  return{skin:clamp(parseInt(l.skin)||0,0,SKINS.length-1),hair:HAIRS.some(h=>h[0]===l.hair)?l.hair:'curto',tank:TANKS.includes(tk)?tk:TANKS[0],base:l.base==='f'?'f':'m',
+  const o={skin:clamp(parseInt(l.skin)||0,0,SKINS.length-1),hair:HAIRS.some(h=>h[0]===l.hair)?l.hair:'curto',tank:TANKS.includes(tk)?tk:TANKS[0],base:l.base==='f'?'f':'m',
     top:TOPS.some(t=>t[0]===l.top)?l.top:'regata',bottom:BOTTOMS.some(t=>t[0]===l.bottom)?l.bottom:'short',botc:clamp(parseInt(l.botc)||0,0,BOTCS.length-1),
     acc:Array.isArray(l.acc)?[...new Set(l.acc.filter(a=>ACCS.some(x=>x[0]===a)))]:['munhequeira'],
-    sp:SPECIES[l.sp]?l.sp:'humano',shoe:SHOES.some(x=>x[0]===l.shoe)?l.shoe:'tenis',shc:clamp(parseInt(l.shc)||0,0,SHOEC.length-1)}}
+    sp:SPECIES[l.sp]?l.sp:'humano',shoe:SHOES.some(x=>x[0]===l.shoe)?l.shoe:'tenis',shc:clamp(parseInt(l.shc)||0,0,SHOEC.length-1)};
+  if(SPECIES[o.sp])o.base=SPECIES[o.sp].g; return o}
 
 /* ====================== Estado ====================== */
 let P=null, S=null;           // P = estado real salvo; S = cópia do simulador
@@ -1275,6 +1295,8 @@ function furPat(fu,x1,y1,x2,y2,seed){
     for(const c of(/^up/.test(seed)?[seed.endsWith('1')?fu.p1:fu.p2]:[fu.p1,fu.p2])){const ex=x1+w*(.15+rnd()*.7),ey=y1+h*(.15+rnd()*.7),rr=Math.min(w,h)*(.38+rnd()*.18);
       o+=`<path d="M${f1(ex-rr)},${f1(ey)} C${f1(ex-rr)},${f1(ey-rr*.9)} ${f1(ex+rr*.6)},${f1(ey-rr*1.1)} ${f1(ex+rr)},${f1(ey-rr*.2)} C${f1(ex+rr*1.1)},${f1(ey+rr*.7)} ${f1(ex-rr*.3)},${f1(ey+rr)} ${f1(ex-rr)},${f1(ey)} Z" fill="${c}"/>`}
     return o}
+  if(fu.pat==='escamas'){for(let y=y1+4,r=0;y<y2;y+=9,r++)for(let x=x1+(r%2?5:0);x<x2;x+=11)o+=`<rect x="${f1(x)}" y="${f1(y)}" width="7" height="4.5" rx="2.2" fill="${fu.m}" opacity=".55"/>`;return o}
+  if(fu.pat==='penas'){if(/^(lg|tr)/.test(seed)){for(let y=y1+10,r=0;y<y2;y+=13,r++)for(let x=x1+(r%2?7:0);x<x2;x+=14)o+=`<path d="M${f1(x-4)},${f1(y)} l4,4 l4,-4" fill="none" stroke="${fu.m}" stroke-width="2" stroke-linecap="round" opacity=".6"/>`}return o}
   const big=fu.pat==='listras', st=big?17:15, th=big?4.2:2.8, dep=big?.4:.3;
   for(let y=y1+st*.6,i=0;y<y2;y+=st,i++){
     const yy=y+(i%2?3:0);
@@ -1282,26 +1304,96 @@ function furPat(fu,x1,y1,x2,y2,seed){
     const y3=yy+st*.45;
     if(y3<y2)o+=`<path d="M${f1(x2+3)},${f1(y3-th)} Q${f1(x2-w*dep*.55)},${f1(y3-1)} ${f1(x2-w*dep)},${f1(y3+2)} Q${f1(x2-w*dep*.5)},${f1(y3+1)} ${f1(x2+3)},${f1(y3+th)} Z" fill="${fu.m}"/>`}
   return o}
-/* Cauda: longa (tigre) ou erguida (gato); atrás do corpo de frente, por cima de costas */
+const bzP=(a,b,c,d,t)=>{const u=1-t;return[u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]};
+/* Cauda de cada espécie: atrás do corpo de frente, por cima de costas */
 function tailSVG(sp,fu,cx,y0,hw,back){
-  const sd=back?-1:1, X=dx=>f1(cx+sd*dx);
-  const d=sp.tail==='long'?`M${X(14)},${y0} C${X(hw+40)},${y0+18} ${X(hw+66)},${y0+70} ${X(hw+58)},${y0+112} C${X(hw+54)},${y0+136} ${X(hw+72)},${y0+146} ${X(hw+86)},${y0+128}`
-    :`M${X(14)},${y0} C${X(hw+56)},${y0+6} ${X(hw+78)},${y0-40} ${X(hw+66)},${y0-88} C${X(hw+60)},${y0-112} ${X(hw+76)},${y0-124} ${X(hw+86)},${y0-108}`;
-  const w=sp.tail==='long'?13:10, mk=fu.pat==='malhado'?fu.p1:fu.m;
-  let o=`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+8}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fu.c}" stroke-width="${w}" stroke-linecap="round"/>`;
-  if(mk)o+=`<path d="${d}" fill="none" stroke="${mk}" stroke-width="${w}" stroke-dasharray="${fu.pat==='malhado'?'26 40':'7 13'}" stroke-dashoffset="-10"/>`;
-  return o}
+  const sd=back?-1:1, X=dx=>f1(cx+sd*dx), t=sp.tail, mk=fu.pat==='malhado'?fu.p1:fu.m;
+  const stroke=(d,w,col)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w+8}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  if(t==='long'||t==='up'){
+    const d=t==='long'?`M${X(14)},${y0} C${X(hw+40)},${y0+18} ${X(hw+66)},${y0+70} ${X(hw+58)},${y0+112} C${X(hw+54)},${y0+136} ${X(hw+72)},${y0+146} ${X(hw+86)},${y0+128}`
+      :`M${X(14)},${y0} C${X(hw+56)},${y0+6} ${X(hw+78)},${y0-40} ${X(hw+66)},${y0-88} C${X(hw+60)},${y0-112} ${X(hw+76)},${y0-124} ${X(hw+86)},${y0-108}`;
+    const w=t==='long'?13:10;let o=stroke(d,w,fu.c);
+    if(mk)o+=`<path d="${d}" fill="none" stroke="${mk}" stroke-width="${w}" stroke-dasharray="${fu.pat==='malhado'?'26 40':'7 13'}" stroke-dashoffset="-10"/>`;
+    return o}
+  if(t==='tuft'){const d=`M${X(14)},${y0} C${X(hw+30)},${y0+20} ${X(hw+46)},${y0+60} ${X(hw+40)},${y0+96}`;
+    return stroke(d,6,fu.c)+`<path d="M${X(hw+40)},${y0+88} C${X(hw+28)},${y0+104} ${X(hw+32)},${y0+122} ${X(hw+41)},${y0+130} C${X(hw+52)},${y0+120} ${X(hw+54)},${y0+104} ${X(hw+40)},${y0+88} Z" fill="${fu.m}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+  if(t==='fin'){const tx=cx+sd*(hw+44), ty=y0+96, T=dx=>f1(tx+sd*dx);
+    return stroke(`M${X(14)},${y0} C${X(hw+28)},${y0+12} ${X(hw+44)},${y0+50} ${f1(tx)},${ty}`,14,fu.c)+
+      `<path d="M${T(-7)},${ty-6} C${T(10)},${ty} ${T(24)},${ty-6} ${T(36)},${ty-24} C${T(31)},${ty+4} ${T(22)},${ty+18} ${T(30)},${ty+40} C${T(12)},${ty+30} ${T(0)},${ty+20} ${T(-7)},${ty+8} Z" fill="${fu.c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`}
+  if(t==='croc'){const A=[cx+sd*10,y0],B=[cx+sd*(hw+46),y0+4],C=[cx+sd*(hw+68),y0+60],D=[cx+sd*(hw+82),y0+134];const L=[],Rr=[],N=[];
+    for(let i=0;i<=14;i++){const tt=i/14,[x,y]=bzP(A,B,C,D,tt),[x2,y2]=bzP(A,B,C,D,Math.min(1,tt+.02)),[x0,y0b]=bzP(A,B,C,D,Math.max(0,tt-.02));let nx=-(y2-y0b),ny=x2-x0;const ll=Math.hypot(nx,ny)||1;nx/=ll;ny/=ll;if(ny>0){nx=-nx;ny=-ny}const w=14*(1-tt)+2;L.push([x+nx*w,y+ny*w]);Rr.push([x-nx*w,y-ny*w]);N.push([nx,ny])}
+    const pts=a=>a.map(q=>f1(q[0])+','+f1(q[1])).join(' L');
+    let o=`<path d="M${pts(L)} L${pts(Rr.slice().reverse())} Z" fill="${fu.c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+    for(let i=1;i<13;i+=2){const[x,y]=L[i],[nx,ny]=N[i],tx=-ny,ty=nx,sz=6*(1-i/16);o+=`<path d="M${f1(x-tx*sz)},${f1(y-ty*sz)} L${f1(x+nx*sz*1.4)},${f1(y+ny*sz*1.4)} L${f1(x+tx*sz)},${f1(y+ty*sz)} Z" fill="${fu.m}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`}
+    return o}
+  if(t==='pom')return back?`<circle cx="${cx}" cy="${y0+4}" r="15" fill="${fu.l}" stroke="${INK}" stroke-width="4"/>`+ln(`M${cx-7},${y0-2} q6,-5 12,0`,2.4,.35):'';
+  if(t==='fan'){if(!back)return'';let o='';for(const a of[-34,-12,12,34])o+=`<g transform="translate(${cx},${y0-6}) rotate(${a})"><path d="M-7,0 C-10,20 -8,40 0,50 C8,40 10,20 7,0 Z" fill="${Math.abs(a)>20?fu.c:fu.m}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>${ln('M0,8 L0,42',2,.35)}</g>`;return o}
+  return''}
 function earSVG(sp,fu,cx,hy,back){
-  let o='';
+  const e=sp.ear;let o='';
+  if(e==='none')return'';
+  if(e==='crest'){for(let i=0;i<3;i++)o+=`<path d="M${cx-10+i*9},${hy-48} Q${cx-6+i*12},${hy-72} ${cx+6+i*13},${hy-78} Q${cx+4+i*10},${hy-60} ${cx+6+i*9},${hy-46} Z" fill="${fu.m}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;return o}
   for(const sd of[-1,1]){
-    if(sp.ear==='round'){const ex=cx+sd*31,ey=hy-44;
+    if(e==='round'){const ex=cx+sd*31,ey=hy-44;
       o+=`<circle cx="${ex}" cy="${ey}" r="15" fill="${back?fu.m:fu.c}" stroke="${INK}" stroke-width="4"/>`+(back?`<circle cx="${ex}" cy="${ey+1}" r="5.5" fill="${fu.l}"/>`:`<circle cx="${ex}" cy="${ey+2}" r="8" fill="${fu.l}"/>`)}
-    else{const tip=[cx+sd*40,hy-82],a=[cx+sd*14,hy-50],b=[cx+sd*46,hy-34];
+    else if(e==='point'){const tip=[cx+sd*40,hy-82],a=[cx+sd*14,hy-50],b=[cx+sd*46,hy-34];
       const col=fu.pat==='malhado'?(sd<0?fu.p2:fu.p1):fu.c;
       o+=`<path d="M${a[0]},${a[1]} Q${f1(cx+sd*26)},${hy-74} ${tip[0]},${tip[1]} Q${f1(cx+sd*48)},${hy-60} ${b[0]},${b[1]} Z" fill="${col}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
       if(!back)o+=`<path d="M${cx+sd*21},${hy-52} Q${cx+sd*29},${hy-68} ${cx+sd*38},${hy-73} Q${cx+sd*42},${hy-56} ${cx+sd*40},${hy-44} Z" fill="#F4A7B5"/>`}
+    else if(e==='long')o+=`<g transform="translate(${cx+sd*17},${hy-40}) rotate(${sd*13})"><path d="M-10,6 C-15,-24 -10,-50 0,-53 C10,-50 15,-24 10,6 Z" fill="${fu.c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${back?'':'<path d="M-4.5,0 C-7,-22 -4.5,-42 0,-45 C4.5,-42 7,-22 4.5,0 Z" fill="#F4A7B5"/>'}</g>`;
+    else if(e==='bull'){o+=`<g transform="translate(${cx+sd*29},${hy-42}) scale(${sd},1)"><path d="M0,10 C-6,-4 8,-18 26,-20 C34,-21 38,-28 36,-38 C46,-26 44,-8 30,-4 C20,-1 12,6 8,16 Z" fill="#EFE5CF" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${ln('M14,-8 q4,-6 12,-8',2.2,.35)}</g>`;
+      o+=`<g transform="translate(${cx+sd*42},${hy-14}) rotate(${sd*14}) scale(${sd},1)"><path d="M0,-7 C10,-14 22,-10 28,0 C22,9 10,11 0,7 Z" fill="${fu.c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${back?'':`<path d="M5,-2 C11,-6 18,-4 22,0 C18,4 11,5 5,2 Z" fill="${fu.l}"/>`}</g>`}
+    else if(e==='bump')o+=`<circle cx="${cx+sd*18}" cy="${hy-30}" r="17" fill="${fu.c}" stroke="${INK}" stroke-width="4"/>`;
   }
   return o}
+/* Formato e marcas da cabeça de cada espécie */
+function spHead(sp,fu,cx,hy,back){
+  const h=sp.head;let d,pat='';
+  if(h==='bull')d=`M${cx-42},${hy-34} C${cx-50},${hy-6} ${cx-48},${hy+22} ${cx-40},${hy+38} C${cx-30},${hy+54} ${cx+30},${hy+54} ${cx+40},${hy+38} C${cx+48},${hy+22} ${cx+50},${hy-6} ${cx+42},${hy-34} C${cx+34},${hy-60} ${cx-34},${hy-60} ${cx-42},${hy-34} Z`;
+  else if(h==='shark')d=`M${cx-64},${hy-36} C${cx-69},${hy-22} ${cx-67},${hy-6} ${cx-56},${hy-4} L${cx-30},${hy-2} C${cx-34},${hy+22} ${cx-26},${hy+48} ${cx},${hy+50} C${cx+26},${hy+48} ${cx+34},${hy+22} ${cx+30},${hy-2} L${cx+56},${hy-4} C${cx+67},${hy-6} ${cx+69},${hy-22} ${cx+64},${hy-36} C${cx+40},${hy-52} ${cx-40},${hy-52} ${cx-64},${hy-36} Z`;
+  else if(h==='croc')d=`M${cx-40},${hy-24} C${cx-46},${hy+8} ${cx-42},${hy+34} ${cx-32},${hy+44} L${cx+32},${hy+44} C${cx+42},${hy+34} ${cx+46},${hy+8} ${cx+40},${hy-24} C${cx+30},${hy-48} ${cx-30},${hy-48} ${cx-40},${hy-24} Z`;
+  else if(h==='round'||h==='bird')d=`M${cx-40},${hy-24} C${cx-46},${hy+14} ${cx-30},${hy+46} ${cx},${hy+48} C${cx+30},${hy+46} ${cx+46},${hy+14} ${cx+40},${hy-24} C${cx+32},${hy-58} ${cx-32},${hy-58} ${cx-40},${hy-24} Z`;
+  else d=`M${cx-40},${hy-30} C${cx-46},${hy-8} ${cx-50},${hy+10} ${cx-52},${hy+20} L${cx-43},${hy+24} L${cx-49},${hy+33} C${cx-32},${hy+50} ${cx+32},${hy+50} ${cx+49},${hy+33} L${cx+43},${hy+24} L${cx+52},${hy+20} C${cx+50},${hy+10} ${cx+46},${hy-8} ${cx+40},${hy-30} C${cx+32},${hy-62} ${cx-32},${hy-62} ${cx-40},${hy-30} Z`;
+  if(h==='cat'){const big=fu.pat==='listras';
+    if(fu.pat==='malhado')pat=`<path d="M${cx-60},${hy-70} L${cx-8},${hy-70} C${cx-4},${hy-40} ${cx-18},${hy-18} ${cx-34},${hy-8} C${cx-48},${hy} ${cx-60},${hy-10} ${cx-60},${hy-30}Z" fill="${fu.p2}"/><path d="M${cx+60},${hy-70} L${cx+14},${hy-70} C${cx+14},${hy-46} ${cx+26},${hy-30} ${cx+44},${hy-26} C${cx+54},${hy-24} ${cx+60},${hy-30} ${cx+60},${hy-40}Z" fill="${fu.p1}"/>`;
+    else if(fu.m){const bw=big?6.5:4;for(const dx of[-14,0,14])pat+=`<path d="M${cx+dx-bw},${hy-62} L${cx+dx+bw},${hy-62} L${cx+dx},${hy-(dx?36:28)} Z" fill="${fu.m}"/>`;
+      for(const sd of[-1,1])for(const yy of(back?[hy-22,hy-4,hy+14]:big?[hy+2,hy+18]:[hy+10]))pat+=`<path d="M${cx+sd*58},${yy-6} Q${cx+sd*44},${yy-1} ${cx+sd*30},${yy+2} Q${cx+sd*44},${yy+3} ${cx+sd*58},${yy+6}Z" fill="${fu.m}"/>`}}
+  else if(h==='bull')pat=`<path d="M${cx-24},${hy-66} L${cx+24},${hy-66} L${cx+17},${hy-44} L${cx+9},${hy-53} L${cx},${hy-40} L${cx-9},${hy-53} L${cx-17},${hy-44} Z" fill="${fu.m}"/>`;
+  else if(h==='croc')pat=furPat(fu,cx-46,back?hy-50:hy-52,cx+46,back?hy+44:hy-30,'hd');
+  else if(h==='bird')pat=back?`<path d="M${cx-60},${hy-70} L${cx+60},${hy-70} L${cx+60},${hy+60} L${cx-60},${hy+60} Z" fill="${fu.m}" opacity=".55"/>`:`<path d="M${cx-60},${hy-70} L${cx+60},${hy-70} L${cx+60},${hy-34} C${cx+30},${hy-42} ${cx-30},${hy-42} ${cx-60},${hy-34} Z" fill="${fu.m}"/>`;
+  return{d,pat}}
+/* Focinho/bico (antes dos olhos) e detalhes do rosto (depois da boca) */
+function faceBase(sp,fu,cx,hy){
+  const h=sp.head;let o='';
+  if(h==='cat'||sp.ear==='long'){const k=h==='cat'?1:.78;
+    for(const sd of[-1,1])o+=`<ellipse cx="${f1(cx+sd*10*k)}" cy="${hy+26}" rx="${f1(14*k)}" ry="${f1(10.5*k)}" fill="${fu.l}" stroke="${INK}" stroke-width="3"/>`;
+    o+=`<ellipse cx="${cx}" cy="${hy+22}" rx="${f1(16*k)}" ry="6" fill="${fu.l}"/>`+`<path d="M${f1(cx-8*k)},${hy+14} L${f1(cx+8*k)},${hy+14} Q${f1(cx+8*k)},${hy+19} ${cx},${hy+23} Q${f1(cx-8*k)},${hy+19} ${f1(cx-8*k)},${hy+14} Z" fill="${sp.nose||'#EE7F96'}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`}
+  else if(h==='bull'){o+=`<path d="${rrP(cx-29,hy+12,cx+29,hy+52,18)}" fill="${fu.l}" stroke="${INK}" stroke-width="3.5"/>`;for(const sd of[-1,1])o+=`<ellipse cx="${cx+sd*11}" cy="${hy+24}" rx="4.6" ry="3.6" fill="${INK}" opacity=".8"/>`}
+  else if(h==='shark')o+=`<ellipse cx="${cx}" cy="${hy+33}" rx="27" ry="16" fill="${fu.l}"/>`+ln(`M${cx-25},${hy+10} q-4,8 0,16 M${cx+25},${hy+10} q4,8 0,16 M${cx-20},${hy+12} q-4,8 0,16 M${cx+20},${hy+12} q4,8 0,16`,2.4,.45);
+  else if(h==='croc'){o+=`<path d="M${cx-28},${hy+2} C${cx-36},${hy+28} ${cx-36},${hy+50} ${cx-22},${hy+58} L${cx+22},${hy+58} C${cx+36},${hy+50} ${cx+36},${hy+28} ${cx+28},${hy+2} Z" fill="${fu.c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+    o+=`<path d="M${cx-33},${hy+40} Q${cx},${hy+50} ${cx+33},${hy+40} C${cx+34},${hy+50} ${cx+30},${hy+56} ${cx+22},${hy+58} L${cx-22},${hy+58} C${cx-30},${hy+56} ${cx-34},${hy+50} ${cx-33},${hy+40} Z" fill="${fu.l}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
+    for(const sd of[-1,1])o+=`<ellipse cx="${cx+sd*8}" cy="${hy+12}" rx="3.2" ry="2.4" fill="${INK}"/>`;
+    for(const[dx,dy]of[[-14,24],[0,28],[14,24],[-7,34],[7,34]])o+=`<rect x="${cx+dx-3.5}" y="${hy+dy}" width="7" height="4" rx="2" fill="${fu.m}" opacity=".6"/>`}
+  else if(h==='bird')o+=`<ellipse cx="${cx}" cy="${hy+33}" rx="24" ry="14" fill="${fu.l}"/>`;
+  return o}
+function faceTop(sp,fu,cx,hy,V,my,u){
+  const h=sp.head;let o='';
+  const wh=k=>{let w='';for(const sd of[-1,1])w+=ln(`M${cx+sd*20*k},${hy+24} l${sd*22*k},-4 M${cx+sd*20*k},${hy+29} l${sd*23*k},2`,2.2,.75);return w};
+  if(h==='cat')o+=wh(1);
+  else if(sp.ear==='long'){if(V<.7)o+=`<rect x="${cx-5.5}" y="${my+1.5}" width="11" height="9" rx="2" fill="#fff" stroke="${INK}" stroke-width="2.4"/>`+ln(`M${cx},${my+2} L${cx},${my+10}`,1.8,.7);o+=wh(.82)}
+  else if(h==='shark'){const hp=V>=.45,w=hp?25:20,d=hp?`M${cx-w},${my-6} Q${cx},${my+18} ${cx+w},${my-6} Q${cx},${my+3} ${cx-w},${my-6} Z`:`M${cx-w},${my+2} Q${cx},${my+(V<.25?-4:8)} ${cx+w},${my+2} Q${cx},${my+(V<.25?-10:-1)} ${cx-w},${my+2} Z`;
+    let zz=`M${cx-w-2},${my-12}`;for(let x=cx-w;x<=cx+w;x+=6)zz+=` L${x},${my+(hp?6:4)} L${x+3},${my-9}`;zz+=` L${cx+w+2},${my-12} Z`;
+    o+=`<clipPath id="${u}sm"><path d="${d}"/></clipPath><path d="${d}" fill="#3a1622"/><path d="${zz}" fill="#fff" clip-path="url(#${u}sm)"/><path d="${d}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`}
+  else if(h==='croc'){for(let x=cx-26;x<=cx+26;x+=8.6){const y=hy+40+5*(1-((x-cx)/33)**2);o+=`<path d="M${f1(x-3.2)},${f1(y-1)} L${f1(x+3.2)},${f1(y-1)} L${f1(x)},${f1(y+6)} Z" fill="#fff" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`}
+    if(V<.45)o+=ln(`M${cx-12},${hy+31} Q${cx},${hy+27} ${cx+12},${hy+31}`,3,.7)}
+  else if(h==='bird'){o+=`<path d="M${cx-11},${hy+12} C${cx-4},${hy+8} ${cx+4},${hy+8} ${cx+11},${hy+12} C${cx+12},${hy+26} ${cx+6},${hy+38} ${cx},${hy+44} C${cx-2},${hy+36} ${cx-10},${hy+26} ${cx-11},${hy+12} Z" fill="#F2B33D" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
+    o+=`<path d="M${cx+1},${hy+35} C${cx+4},${hy+39} ${cx+2},${hy+43} ${cx},${hy+44} C${cx-1.5},${hy+41} ${cx-2},${hy+38} ${cx+1},${hy+35} Z" fill="#5a4632"/>`+ln(`M${cx-10},${hy+22} Q${cx},${hy+(V>=.45?28:20)} ${cx+10},${hy+22}`,2.6,.8)+`<circle cx="${cx-4}" cy="${hy+15}" r="1.6" fill="${INK}"/>`}
+  return o}
+/* Extras de costas: nadadeira (tubarão), crista de escamas (jacaré) */
+function backExtras(sp,fu,cx,shY){
+  if(sp.head==='shark')return `<path d="M${cx-17},${shY+46} C${cx-8},${shY+12} ${cx+2},${shY-14} ${cx+14},${shY-28} C${cx+11},${shY} ${cx+13},${shY+24} ${cx+19},${shY+46} Z" fill="${fu.c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+  if(sp.head==='croc'){let o='';for(let y=shY+8;y<246;y+=14)for(const sd of[-1,1])o+=`<path d="M${cx+sd*7-5},${y+6} L${cx+sd*7},${y-4} L${cx+sd*7+5},${y+6} Z" fill="${fu.m}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;return o}
+  return''}
 /* Calçados (meia + pé). x = centro da perna, sd = lado */
 function shoeSVG(lk,x,sd,back,skin,tank,showSock){
   const kind=lk.shoe||'tenis', C=SHOEC[lk.shc]||SHOEC[0], CS=shade(C,-.22);
@@ -1331,7 +1423,7 @@ function charSVG(m0,v,lk,opt){
   const tp=lk.top||'regata', bt=lk.bottom||'short', acc=new Set(lk.acc||[]), bare=tp==='top';
   const pants=bt==='legging'||bt==='calca', legF=pants?BOT:skin, legS=pants?shortsS:skinS, hood=tp==='moletom';
   const slump=(1-V)*10, shY=f1(170+slump*.4), hy=f1(98+slump*.9);
-  const sw=(F?34:38)+(F?30:46)*(T*.4+(back?Co:Pe)*.6)+A*6, ww=(F?23:25)+T*7+Ob*3, hw=(F?36:30)+L*12+G*4;
+  const sw=(F?30:38)+(F?24:46)*(T*.4+(back?Co:Pe)*.6)+A*(F?4:6), ww=(F?19:25)+T*(F?5:7)+Ob*(F?2:3), hw=(F?41:30)+L*12+G*(F?8:4);
   const def=back?'rgba(40,20,10,.42)':'rgba(40,20,10,.38)';
   let s='', hits='', armHits=[]; const badge={}, lv=opt.levels||null, zones=[];
   const armPt=(sx,sy,ang,sd,x,y)=>{const a=ang*Math.PI/180;return[f1(sx+sd*x*Math.cos(a)-y*Math.sin(a)),f1(sy+sd*x*Math.sin(a)+y*Math.cos(a))]};
@@ -1348,7 +1440,7 @@ function charSVG(m0,v,lk,opt){
   if(!FU&&lk.hair==='longo'&&!back)s+=part(u+'hb',`M${cx-44},${hy-20} C${cx-60},${hy+30} ${cx-54},${hy+72} ${cx-30},${hy+88} L${cx+30},${hy+88} C${cx+54},${hy+72} ${cx+60},${hy+30} ${cx+44},${hy-20} Z`,HAIRC,`M${cx+10},${hy-30} L${cx+70},${hy-30} L${cx+70},${hy+100} L${cx+10},${hy+100}Z`,shade(HAIRC,-.3));
   // PERNAS
   for(const sd of[-1,1]){
-    const x=f1(cx+sd*(hw*.5+7)), wT=10+(back?Po:Qu)*13+L*2, wC=8+Cf*11;
+    const x=f1(cx+sd*(hw*.5+7)), wT=(F?12:10)+(back?Po:Qu)*13+L*2, wC=(F?7.5:8)+Cf*(F?9:11);
     const d=`M${f1(x-wT)},292 C${f1(x-wT-1)},322 ${f1(x-wT*.8)},336 ${f1(x-wT*.72)},346 C${f1(x-wC*1.35)},362 ${f1(x-wC*1.15)},388 ${x-7},404 L${x+7},404 C${f1(x+wC*1.15)},388 ${f1(x+wC*1.35)},362 ${f1(x+wT*.72)},346 C${f1(x+wT*.8)},336 ${f1(x+wT+1)},322 ${f1(x+wT)},292 Z`;
     s+=part(u+'lg'+sd,d,legF,`M${x+sd*3},280 L${x+sd*50},280 L${x+sd*50},410 L${x+sd*3},410Z`,legS,undefined,pants?'':pz('lg'+sd,x-wT-4,288,x+wT+4,406));
     if(bt==='calca')s+=ln(`M${f1(x+sd*(wT-1))},296 C${f1(x+sd*(wT-1))},330 ${f1(x+sd*wC*1.2)},360 ${f1(x+sd*7)},402`,4,1,tank)+ln(`M${x-8},396 L${x+8},396`,2.6,.5);
@@ -1395,6 +1487,7 @@ function charSVG(m0,v,lk,opt){
     }
     if(bare&&F){s+=`<rect x="${f1(cx-sw*.66)}" y="${shY+26}" width="${f1(sw*1.32)}" height="14" rx="5" fill="${tank}" stroke="${INK}" stroke-width="3.5"/>`;
       for(const sd of[-1,1])s+=ln(`M${f1(cx+sd*sw*.42)},${shY-12} L${f1(cx+sd*sw*.36)},${shY+27}`,5,1,tank)+ln(`M${f1(cx+sd*sw*.42)},${shY-12} L${f1(cx+sd*sw*.36)},${shY+27}`,1.5,.6)}
+    if(FU)s+=backExtras(SPc,FU,cx,shY);
     if(hood)s+=`<path d="M${f1(cx-sw*.5)},${shY-12} C${f1(cx-sw*.46)},${shY+30} ${cx-10},${shY+52} ${cx},${shY+54} C${cx+10},${shY+52} ${f1(cx+sw*.46)},${shY+30} ${f1(cx+sw*.5)},${shY-12} Z" fill="${tankS}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`+ln(`M${cx},${shY+8} L${cx},${shY+46}`,2.4,.45);
     else if(!bare)s+=`<path d="M${cx-13},${shY-14} Q${cx},${shY-3} ${cx+13},${shY-14} Z" fill="${skin}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
     hit('trapezio',`M${cx},${hy+38} L${f1(cx+sw*.52)},${shY+2} L${cx},${shY+48} L${f1(cx-sw*.52)},${shY+2} Z`);
@@ -1413,7 +1506,7 @@ function charSVG(m0,v,lk,opt){
         s+=ln(`M${f1(cx-sw*.56)},${shY+47} L${f1(cx+sw*.56)},${shY+47}`,3,.55,shade(tank,-.45));
       }
     }else{
-      if(F)for(const sd of[-1,1])s+=ln(`M${cx+sd*4},${shY+40} Q${f1(cx+sd*sw*.42)},${shY+52} ${f1(cx+sd*sw*.66)},${shY+30}`,2.8,.55);
+      if(F)for(const sd of[-1,1]){const bx=f1(cx+sd*sw*.36);s+=`<ellipse cx="${bx}" cy="${shY+27}" rx="${f1(sw*.31)}" ry="16" fill="${shade(tank,.16)}"/>`+`<ellipse cx="${f1(cx+sd*sw*.3)}" cy="${shY+20}" rx="5" ry="3" fill="#fff" opacity=".35"/>`+ln(`M${cx+sd*3},${shY+38} Q${f1(cx+sd*sw*.38)},${shY+50} ${f1(cx+sd*sw*.66)},${shY+28}`,3.2,.85,lc)}
       else for(const sd of[-1,1])s+=ln(`M${cx+sd*3},${shY+34} Q${f1(cx+sd*sw*.5)},${f1(shY+46+Pe*12)} ${f1(cx+sd*(sw-12))},${shY+26}`,3,.15+Pe*.75,lc);
       s+=ln(`M${cx},${shY+(F?52:44)} L${cx},250`,2.6,Ab*.8,lc);
       if(Ab>.3)for(const y of[208,228])for(const sd of[-1,1])s+=ln(`M${cx+sd*4},${y} l${sd*12},0`,2.6,(Ab-.3)*1.3,lc);
@@ -1439,7 +1532,7 @@ function charSVG(m0,v,lk,opt){
   if(acc.has('corrente')&&!back){const cd=f1(shY+(hood?30:22));s+=`<path d="M${f1(cx-nw-3)},${shY-12} Q${cx},${cd} ${f1(cx+nw+3)},${shY-12}" fill="none" stroke="${INK}" stroke-width="7.5" stroke-linecap="round"/><path d="M${f1(cx-nw-3)},${shY-12} Q${cx},${cd} ${f1(cx+nw+3)},${shY-12}" fill="none" stroke="#F2C230" stroke-width="3.5" stroke-dasharray="4 2" stroke-linecap="round"/>`;
     s+=`<circle cx="${cx}" cy="${f1(shY+(hood?16:9))}" r="6.5" fill="#F2C230" stroke="${INK}" stroke-width="3"/>`}
   // BRAÇOS
-  const wU=8+A*12+(back?Tr:Bi)*3, wF=7+FA*10, hr=11+FA*4;
+  const wU=(8+A*12+(back?Tr:Bi)*3)*(F?.8:1), wF=(7+FA*10)*(F?.86:1), hr=F?10+FA*3:11+FA*4;
   for(const sd of[-1,1]){
     const ang=f1((6+A*12+T*8)*(sd<0?1:-1)), sx=f1(cx+sd*(sw-10)), sy=shY+2, tf=`translate(${sx},${sy}) rotate(${ang}) scale(${sd},1)`;
     const up=`M${f1(-wU*.75)},0 C${f1(-wU*1.05)},22 ${f1(-wU)},46 ${f1(-wU*.65)},64 L${f1(wU*.65)},64 C${f1(wU*1.35)},44 ${f1(wU*1.45)},18 ${f1(wU*.8)},0 Z`;
@@ -1455,6 +1548,7 @@ function charSVG(m0,v,lk,opt){
     s+=part(u+'up'+sd,up,hood?tank:skin,`M${f1(wU*.3)},-10 L60,-10 L60,70 L${f1(wU*.3)},70Z`,hood?tankS:skinS,undefined,hood?'':pz('up'+sd,-wU*1.1,-4,wU*1.5,66));
     if(hood){const fs=`M${f1(-wF-2)},56 C${f1(-wF*1.2-2)},80 ${f1(-wF*1.05-2)},100 ${f1(-wF*.9-2)},112 L${f1(wF*.9+2)},112 C${f1(wF*1.1+2)},98 ${f1(wF*1.4+2)},78 ${f1(wF+2)},56 Z`;
       s+=part(u+'fs'+sd,fs,tank,`M${f1(wF*.15)},50 L60,50 L60,120 L${f1(wF*.15)},120Z`,tankS)+`<rect x="${f1(-wF*.95-2)}" y="106" width="${f1(wF*1.9+4)}" height="10" rx="4" fill="${tankS}" stroke="${INK}" stroke-width="3.5"/>`}
+    if(FU&&SPc.wings&&!hood)for(const[y,w]of[[18,wU],[38,wU],[62,wF],[84,wF],[104,wF*.85]])s+=`<path d="M${f1(-w*.9)},${y-6} L${f1(-w*.9-13)},${y+12} L${f1(-w*.7)},${y+10} Z" fill="${FU.m}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
     if(acc.has('relogio')&&sd<0&&!hood)s+=`<rect x="${f1(-wF*.8)}" y="104" width="${f1(wF*1.6)}" height="9" rx="3" fill="${INK}"/><rect x="${f1(-6)}" y="101" width="12" height="15" rx="3.5" fill="#3A3F5C" stroke="${INK}" stroke-width="3"/><rect x="-3" y="104" width="6" height="8" rx="1.5" fill="#7FE0C2"/>`;
     if(back)s+=ln(`M${f1(-wU*.55)},22 q${f1(wU*.55)},12 ${f1(wU*1.05)},-2 M${f1(wU*.25)},22 L${f1(wU*.2)},50`,2.6,.15+Tr*.8);   // ferradura do tríceps
     else s+=ln(`M${f1(wU*.95)},14 Q${f1(wU*.15)},34 ${f1(wU*.7)},52`,2.8,.1+Bi*.85);
@@ -1463,7 +1557,7 @@ function charSVG(m0,v,lk,opt){
     s+=`</g>`;
     armHits.push([tf,back?'triceps':'biceps',eP(0,36,wU*1.15,28)],[tf,'antebraco',eP(0,92,wF*1.2,30)]);
     if(sd<0)badge[back?'triceps':'biceps']=armPt(sx,sy,+ang,sd,0,38);else badge.antebraco=armPt(sx,sy,+ang,sd,0,92);
-    const dr=f1(12+D*14+T*4), tee=tp==='camiseta'||hood;
+    const dr=f1((12+D*14+T*4)*(F?.8:1)), tee=tp==='camiseta'||hood;
     s+=part(u+'dl'+sd,`M${f1(sx-dr)},${sy} a${dr},${dr} 0 1,0 ${f1(dr*2)},0 a${dr},${dr} 0 1,0 ${f1(-dr*2)},0 Z`,tee?tank:skin,`M${f1(sx+sd*dr*.15)},${sy-dr-2} L${f1(sx+sd*(dr+4))},${sy-dr-2} L${f1(sx+sd*(dr+4))},${sy+dr+2} L${f1(sx+sd*dr*.15)},${sy+dr+2}Z`,tee?tankS:skinS,undefined,tee?'':pz('dl'+sd,sx-dr,sy-dr,sx+dr,sy+dr));
     s+=`<ellipse cx="${f1(sx-sd*dr*.35)}" cy="${f1(sy-dr*.4)}" rx="${f1(dr*.28)}" ry="${f1(dr*.18)}" fill="${tee?shade(tank,.35):skinH}" opacity=".7"/>`;
     armHits.push(['','ombros',eP(sx,sy,dr+1,dr+1)]);
@@ -1475,13 +1569,9 @@ function charSVG(m0,v,lk,opt){
   const jaw=F?0:T*6;
   const hd=F?`M${cx-40},${hy-22} C${cx-44},${hy+14} ${cx-28},${hy+48} ${cx},${hy+50} C${cx+28},${hy+48} ${cx+44},${hy+14} ${cx+40},${hy-22} C${cx+32},${hy-60} ${cx-32},${hy-60} ${cx-40},${hy-22} Z`
     :`M${cx-40},${hy-26} C${cx-46},${hy+12} ${f1(cx-36-jaw)},${hy+44} ${cx},${hy+50} C${f1(cx+36+jaw)},${hy+44} ${cx+46},${hy+12} ${cx+40},${hy-26} C${cx+32},${hy-60} ${cx-32},${hy-60} ${cx-40},${hy-26} Z`;
-  const ahd=`M${cx-40},${hy-30} C${cx-46},${hy-8} ${cx-50},${hy+10} ${cx-52},${hy+20} L${cx-43},${hy+24} L${cx-49},${hy+33} C${cx-32},${hy+50} ${cx+32},${hy+50} ${cx+49},${hy+33} L${cx+43},${hy+24} L${cx+52},${hy+20} C${cx+50},${hy+10} ${cx+46},${hy-8} ${cx+40},${hy-30} C${cx+32},${hy-62} ${cx-32},${hy-62} ${cx-40},${hy-30} Z`;
-  let hpat='';
-  if(FU){const big=FU.pat==='listras';
-    if(FU.pat==='malhado')hpat=`<path d="M${cx-60},${hy-70} L${cx-8},${hy-70} C${cx-4},${hy-40} ${cx-18},${hy-18} ${cx-34},${hy-8} C${cx-48},${hy} ${cx-60},${hy-10} ${cx-60},${hy-30}Z" fill="${FU.p2}"/><path d="M${cx+60},${hy-70} L${cx+14},${hy-70} C${cx+14},${hy-46} ${cx+26},${hy-30} ${cx+44},${hy-26} C${cx+54},${hy-24} ${cx+60},${hy-30} ${cx+60},${hy-40}Z" fill="${FU.p1}"/>`;
-    else if(FU.m){const bw=big?6.5:4;for(const dx of[-14,0,14])hpat+=`<path d="M${cx+dx-bw},${hy-62} L${cx+dx+bw},${hy-62} L${cx+dx},${hy-(dx?36:28)} Z" fill="${FU.m}"/>`;
-      for(const sd of[-1,1])for(const yy of(back?[hy-22,hy-4,hy+14]:big?[hy+2,hy+18]:[hy+10]))hpat+=`<path d="M${cx+sd*58},${yy-6} Q${cx+sd*44},${yy-1} ${cx+sd*30},${yy+2} Q${cx+sd*44},${yy+3} ${cx+sd*58},${yy+6}Z" fill="${FU.m}"/>`}}
-  s+=part(u+'hd',FU?ahd:hd,skin,`M${cx+20},${hy-60} Q${cx+32},${hy+12} ${cx-4},${hy+60} L${cx+60},${hy+60} L${cx+60},${hy-60}Z`,skinS,undefined,hpat);
+  const SH=FU?spHead(SPc,FU,cx,hy,back):null;
+  const ahd0=`M${cx-40},${hy-30} C${cx-46},${hy-8} ${cx-50},${hy+10} ${cx-52},${hy+20} L${cx-43},${hy+24} L${cx-49},${hy+33} C${cx-32},${hy+50} ${cx+32},${hy+50} ${cx+49},${hy+33} L${cx+43},${hy+24} L${cx+52},${hy+20} C${cx+50},${hy+10} ${cx+46},${hy-8} ${cx+40},${hy-30} C${cx+32},${hy-62} ${cx-32},${hy-62} ${cx-40},${hy-30} Z`;
+  s+=part(u+'hd',FU?SH.d:hd,skin,`M${cx+20},${hy-60} Q${cx+32},${hy+12} ${cx-4},${hy+60} L${cx+60},${hy+60} L${cx+60},${hy-60}Z`,skinS,undefined,FU?SH.pat:'');
   const cap2=acc.has('bone');
   if(back){
     // cabelo visto de trás
@@ -1523,36 +1613,38 @@ function charSVG(m0,v,lk,opt){
   }
   if(!back){
     // ROSTO
-    const ey=hy+2, open=V<.22?.3:V<.45?.6:1;
+    const FX=SPc&&SPc.eye||{dx:16,dy:0}, ey=hy+2+FX.dy, edx=FX.dx, open=V<.22?.3:V<.45?.6:1;
+    if(FU)s+=faceBase(SPc,FU,cx,hy);
     for(const sd of[-1,1]){
-      const ex=cx+sd*16, id=u+'e'+sd;
+      const ex=cx+sd*edx, id=u+'e'+sd;
       s+=`<clipPath id="${id}"><ellipse cx="${ex}" cy="${ey}" rx="11.5" ry="13.5"/></clipPath>`;
       s+=`<ellipse cx="${ex}" cy="${ey}" rx="11.5" ry="13.5" fill="#fff"/>`;
       const py=V>.7?ey-1:ey+2;
       s+=`<g clip-path="url(#${id})"><circle cx="${ex+sd*-1}" cy="${py}" r="5.6" fill="${INK}"/><circle cx="${ex+sd*-1+2}" cy="${py-2.2}" r="1.9" fill="#fff"/>`;
       if(open<1){const ly=f1(ey-13.5+27*(1-open));s+=`<rect x="${ex-13}" y="${ey-16}" width="26" height="${f1(ly-(ey-16))}" fill="${skin}"/>`+ln(`M${ex-12},${ly} L${ex+12},${ly}`,3.2);}
       s+=`</g><ellipse cx="${ex}" cy="${ey}" rx="11.5" ry="13.5" fill="none" stroke="${INK}" stroke-width="3.5"/>`;
+      if(F)for(let i=0;i<3;i++)s+=ln(`M${f1(ex+sd*(3.5+i*3.4))},${f1(ey-12.6+i*2.4)} l${f1(sd*(3.5+i*.9))},${f1(-5.8+i*1.7)}`,2.6);
       if(V<.45)s+=ln(`M${ex-8},${ey+17} q8,4 16,0`,2.6,(.45-V)*2.4,'#7a5a8a');
       const bin=V>.7?ey-17:V<.35?ey-25:ey-21, bout=V>.7?ey-24:V<.35?ey-18:ey-22;
-      s+=ln(`M${cx+sd*6},${bin} L${cx+sd*26},${bout}`,5.5);
+      s+=ln(`M${ex-sd*10},${bin+(F?-2:0)} L${ex+sd*10},${bout+(F?-2:0)}`,F?4:5.5);
     }
     if(acc.has('oculos')){
-      for(const sd of[-1,1]){const ex=cx+sd*16;s+=`<rect x="${ex-15}" y="${ey-11}" width="30" height="21" rx="9" fill="${INK}"/>`+ln(`M${ex-9},${ey-4} l7,-4`,2.4,.7,'#fff')+ln(`M${cx+sd*31},${ey-4} L${cx+sd*41},${ey-6}`,3.5)}
-      s+=ln(`M${cx-2},${ey-4} L${cx+2},${ey-4}`,4);
+      for(const sd of[-1,1]){const ex=cx+sd*edx;s+=`<rect x="${ex-15}" y="${ey-11}" width="30" height="21" rx="9" fill="${INK}"/>`+ln(`M${ex-9},${ey-4} l7,-4`,2.4,.7,'#fff')+ln(`M${ex+sd*15},${ey-4} L${ex+sd*25},${ey-6}`,3.5)}
+      s+=ln(`M${cx-edx+15},${ey-4} L${cx+edx-15},${ey-4}`,4);
     }
-    if(FU){for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*10}" cy="${hy+26}" rx="14" ry="10.5" fill="${FU.l}" stroke="${INK}" stroke-width="3"/>`;
-      s+=`<ellipse cx="${cx}" cy="${hy+22}" rx="16" ry="6" fill="${FU.l}"/>`+`<path d="M${cx-8},${hy+14} L${cx+8},${hy+14} Q${cx+8},${hy+19} ${cx},${hy+23} Q${cx-8},${hy+19} ${cx-8},${hy+14} Z" fill="${SPc.ear==='round'?'#B85A4E':'#EE7F96'}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;}
-    else s+=ln(`M${cx-1},${hy+12} q7,6 0,11`,3.2);
-    const my=hy+32;
-    if(V>=.7){
-      s+=`<clipPath id="${u}mo"><path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z"/></clipPath>`;
-      s+=`<path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z" fill="#5a1f2b"/><g clip-path="url(#${u}mo)"><rect x="${cx-16}" y="${my-5}" width="32" height="6" fill="#fff"/><ellipse cx="${cx}" cy="${my+10}" rx="7" ry="4" fill="#ff7a8a"/></g>`;
-      s+=`<path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
-    }else if(V>=.45)s+=ln(`M${cx-12},${my} Q${cx},${my+9} ${cx+12},${my}`,4);
-    else if(V>=.25)s+=ln(`M${cx-9},${my+3} Q${cx},${my+1} ${cx+9},${my+4}`,4);
-    else s+=ln(`M${cx-11},${my+6} Q${cx},${my-4} ${cx+11},${my+6}`,4);
-    if(V>.62)for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*(FU?33:27)}" cy="${hy+(FU?16:21)}" rx="7" ry="4" fill="#ff6f86" opacity=".4"/>`;
-    if(FU)for(const sd of[-1,1])s+=ln(`M${cx+sd*22},${hy+24} l${sd*22},-4 M${cx+sd*22},${hy+29} l${sd*23},2`,2.2,.75);
+    if(!FU)s+=ln(`M${cx-1},${hy+12} q7,6 0,11`,3.2);
+    const my=hy+(SPc&&SPc.my||32), mc=F?'#A8325A':INK;
+    if(!SPc||SPc.mouth!==false){
+      if(V>=.7){
+        s+=`<clipPath id="${u}mo"><path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z"/></clipPath>`;
+        s+=`<path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z" fill="#5a1f2b"/><g clip-path="url(#${u}mo)"><rect x="${cx-16}" y="${my-5}" width="32" height="6" fill="#fff"/><ellipse cx="${cx}" cy="${my+10}" rx="7" ry="4" fill="#ff7a8a"/></g>`;
+        s+=`<path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z" fill="none" stroke="${mc}" stroke-width="3.5" stroke-linejoin="round"/>`;
+      }else if(V>=.45)s+=ln(`M${cx-12},${my} Q${cx},${my+9} ${cx+12},${my}`,4,null,mc);
+      else if(V>=.25)s+=ln(`M${cx-9},${my+3} Q${cx},${my+1} ${cx+9},${my+4}`,4,null,mc);
+      else s+=ln(`M${cx-11},${my+6} Q${cx},${my-4} ${cx+11},${my+6}`,4,null,mc);
+    }
+    if(V>.62||F&&V>.3)for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*(FU?(edx>30?22:Math.max(33,edx+4)):27)}" cy="${hy+(FU?16:21)}" rx="7" ry="4" fill="#ff6f86" opacity="${F?.5:.4}"/>`;
+    if(FU)s+=faceTop(SPc,FU,cx,hy,V,my,u);
   }
   s+=`</g>`;
   if(mini)return s;
@@ -2229,7 +2321,7 @@ function lookControls(pre,lk,onChange,lvl){
   lvl=lvl||1;
   const sp=SPECIES[lk.sp], fi=lk.base==='f'?1:0;
   if($(pre+'Sp'))$(pre+'Sp').innerHTML=SPS.map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.sp===v}">${nm[fi]}</button>`).join('');
-  if($(pre+'HairF'))$(pre+'HairF').hidden=!!sp; if($(pre+'SkinL'))$(pre+'SkinL').textContent=sp?'Pelagem':'Tom de pele';
+  if($(pre+'HairF'))$(pre+'HairF').hidden=!!sp; if($(pre+'BaseF'))$(pre+'BaseF').hidden=!!sp; if($(pre+'SkinL'))$(pre+'SkinL').textContent=sp?'Pelagem':'Tom de pele';
   if($(pre+'Shoe'))$(pre+'Shoe').innerHTML=SHOES.map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.shoe===v}">${nm}</button>`).join('');
   if($(pre+'Shc'))$(pre+'Shc').innerHTML=SHOEC.map((c,i)=>`<button class="sw" style="--c:${c}" data-i="${i}" aria-pressed="${lk.shc===i}" aria-label="Cor do calçado"></button>`).join('');
   $(pre+'Base').innerHTML=BASES.map(([v,n])=>`<button data-v="${v}" aria-pressed="${lk.base===v}">${n}</button>`).join('');
@@ -2241,7 +2333,7 @@ function lookControls(pre,lk,onChange,lvl){
   $(pre+'Botc').innerHTML=BOTCS.map((c,i)=>`<button class="sw" style="--c:${c}" data-i="${i}" aria-pressed="${lk.botc===i}" aria-label="Cor da parte de baixo"></button>`).join('');
   $(pre+'Acc').innerHTML=ACCS.map(([v,n,lv])=>`<button data-v="${v}" aria-pressed="${lk.acc.includes(v)}" ${lvl<lv?'disabled':''}>${n}${lvl<lv?`<small>nível ${lv}</small>`:''}</button>`).join('');
   const on=(id,sel,fn)=>{$(pre+id).onclick=e=>{const b=e.target.closest(sel);if(b&&!b.disabled){fn(b);onChange()}}};
-  if($(pre+'Sp'))on('Sp','button',b=>{lk.sp=b.dataset.v;lk.skin=0}); if($(pre+'Shoe'))on('Shoe','button',b=>lk.shoe=b.dataset.v); if($(pre+'Shc'))on('Shc','.sw',b=>lk.shc=+b.dataset.i);
+  if($(pre+'Sp'))on('Sp','button',b=>{lk.sp=b.dataset.v;lk.skin=0;if(SPECIES[lk.sp])lk.base=SPECIES[lk.sp].g}); if($(pre+'Shoe'))on('Shoe','button',b=>lk.shoe=b.dataset.v); if($(pre+'Shc'))on('Shc','.sw',b=>lk.shc=+b.dataset.i);
   on('Base','button',b=>lk.base=b.dataset.v); on('Hair','button',b=>lk.hair=b.dataset.v); on('Skin','.sw',b=>lk.skin=+b.dataset.i);
   on('Top','button',b=>lk.top=b.dataset.v); on('Tank','.sw',b=>lk.tank=b.dataset.c);
   on('Bottom','button',b=>lk.bottom=b.dataset.v); on('Botc','.sw',b=>lk.botc=+b.dataset.i);
@@ -2272,8 +2364,10 @@ function renderInstall(){
     :'No Android, abra no Chrome e toque no menu ⋮ e depois em “Instalar app”. No computador, use o ícone de instalar na barra de endereço.';
 }
 function renderLookNew(){const need=!!(P&&!(P.lookV>=2));$('lookNewP').hidden=!need;$('lookNewH').hidden=!need}
+let prevView={o:'f',p:'f'};
+function drawPrev(pre,mass,lk){const el=$(pre+'Prev');if(!el)return;el.innerHTML=charSVG(mass,82,lk,{uid:'pv'+pre,view:prevView[pre]});$(pre+'PrevFlip').textContent=prevView[pre]==='b'?'Ver de frente':'Ver de costas'}
 function renderProfile(){
-  renderLookNew(); renderAccount(); if(P){renderGroup()} renderInstall();
+  renderLookNew(); renderAccount(); drawPrev('p',P.game.mass,P.profile.look); if(P){renderGroup()} renderInstall();
   if(document.activeElement!==$('pNick'))$('pNick').value=P.profile.nick||'';
   $('pNick').placeholder=nickHint||'Seu apelido';
   $('pGoal').value=P.profile.goal;
@@ -2377,6 +2471,7 @@ $('wSave').onclick=()=>{
   toast([['good',`Peso registrado: ${nf(kg)} kg${first?' · +15 XP':''}`]]); renderEvo(); changed();
 };
 $('liftSel').onchange=renderLift;
+$('pPrevFlip').onclick=()=>{prevView.p=prevView.p==='b'?'f':'b';drawPrev('p',P.game.mass,P.profile.look)};
 $('lookDone').onclick=()=>{P.lookV=2;track('look_new',{sp:P.profile.look.sp,top:P.profile.look.top,shoe:P.profile.look.shoe});renderLookNew();toast([['good','Personagem salvo!']]);scheduleSave()};
 $('lookGo').onclick=()=>{tab='perfil';try{localStorage.setItem('forja_tab',tab)}catch(_){}renderTabs();renderProfile();setTimeout(()=>$('lookNewP').scrollIntoView({behavior:'smooth',block:'start'}),60)};
 $('pNick').oninput=e=>{P.profile.nick=e.target.value.trim().slice(0,18);live();scheduleSave()};
@@ -2434,7 +2529,8 @@ $('sQuick').onclick=e=>{const b=e.target.closest('[data-sim]');if(!b)return;cons
 function startOnboarding(){
   show('onb'); setSync(mode==='cloud'?'Conectado':'Só neste aparelho');
   $('oNick').placeholder=nickHint||'Ex.: Rafa';
-  const draw=()=>{$('onbChar').innerHTML=charSVG({arms:18,torso:18,legs:18,core:18},66,draftLook,{uid:'o'});lookControls('o',draftLook,draw,1)};
+  const draw=()=>{$('onbChar').innerHTML=charSVG({arms:18,torso:18,legs:18,core:18},66,draftLook,{uid:'o'});drawPrev('o',{arms:30,torso:30,legs:30,core:30},draftLook);lookControls('o',draftLook,draw,1)};
+  $('oPrevFlip').onclick=()=>{prevView.o=prevView.o==='b'?'f':'b';draw()};
   draw();
 }
 $('oCreate').onclick=async()=>{
