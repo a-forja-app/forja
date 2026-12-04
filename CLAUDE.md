@@ -14,6 +14,14 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `supabase/groups.sql`: `group_members` (vários grupos por pessoa), `groups` (nome), `my_groups()`; `players` só legível por colegas de grupo
   (e admins); bucket `checkins` privado (fotos via `createSignedUrls`). Rode depois do pilot.sql.
 
+## Navegação e visual
+- 5 abas embaixo: `hoje` (resumo: personagem, nível, água com +ml, `#sumTreino`, `#sumFood`, missões), `treino` (registro + Músculos),
+  `comida` (alimentação), `rank`, `evo`. O Perfil (`tab='perfil'`) abre pelo avatar `#meBtn` no canto superior direito (`drawMe(G)`).
+- Troque de aba com `goTab(t)`; qualquer elemento com `data-go="treino"` etc. leva à aba. `renderSummary(c)` monta os resumos da aba Hoje.
+- Tema: `data-theme` no `<html>` ('light' | 'dark'; sem atributo = automático), salvo em `localStorage` `forja_theme`; `applyTheme(v)`,
+  seletor `#themeSeg` em Perfil → Aparência. Script no `<head>` aplica antes de desenhar. Cores sempre por variáveis (`--bg`, `--surface`,
+  `--surface2`, `--line`, `--ink`, `--muted`, `--accent`...), definidas para os dois temas. Fonte Inter; Archivo (`--brand`) só no logo.
+
 ## Grupos e feed
 - Sem placar geral. A lista oficial de grupos é `group_members` (`myGroups` no cliente; `P.groups` é só cópia). `rankGroup` = grupo aberto no ranking.
   `players.grp` guarda o primeiro grupo só para o painel do piloto. `P.group` (versão antiga, um grupo) é migrado em `loadGroups()`.

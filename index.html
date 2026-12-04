@@ -8,8 +8,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#F2F3F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C0E12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F4F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("forja_theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Forja">
@@ -19,24 +20,24 @@
 <style>
 /* Layout: app fitness clean. Topo com nível e streak; palco do personagem + condição à esquerda; abas à direita. No celular as abas viram barra inferior e o palco aparece só em Hoje. */
 :root{
-  --bg:#F2F3F6; --surface:#FFFFFF; --surface2:#F1F2F5; --line:#E3E5EB;
-  --ink:#0E1015; --on-ink:#FFFFFF; --muted:#6A7080;
+  --bg:#F4F4F6; --surface:#FFFFFF; --surface2:#F1F1F4; --line:#E7E7EC;
+  --ink:#111114; --on-ink:#FFFFFF; --muted:#7A7A85;
   --accent:#FF5A1F; --accent-soft:#FFE6DB; --on-accent:#FFFFFF;
   --water:#1E86FF; --protein:#8B5CF6; --good:#16A34A; --bad:#E5484D; --gold:#F5A524;
-  --stage-cool-a:#E8ECF2; --stage-cool-b:#D9DFE8; --stage-warm-a:#FFF1E9; --stage-warm-b:#FFD6BF; --stage-plat:#0E101512;
-  --shadow:0 1px 2px #0e10150d,0 4px 16px #0e101508;
-  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --stage-cool-a:#F1F1F4; --stage-cool-b:#E6E6EB; --stage-warm-a:#FFF5EF; --stage-warm-b:#FFE3D3; --stage-plat:#0E101510;
+  --shadow:0 1px 2px #0000000a,0 10px 30px #0000000a;
+  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --brand:"Archivo","Arial Narrow",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0C0E12; --surface:#15181E; --surface2:#1D2129; --line:#272C36; --ink:#F3F4F7; --on-ink:#0C0E12; --muted:#949AA8;
-  --accent:#FF6A33; --accent-soft:#3A1F14; --water:#4A9DFF; --protein:#A37BFF; --good:#34C66B; --bad:#FF6369; --gold:#FFB534;
-  --stage-cool-a:#1A1E26; --stage-cool-b:#12151B; --stage-warm-a:#2E1A12; --stage-warm-b:#4A2416; --stage-plat:#FFFFFF10;
+  --bg:#09090B; --surface:#141417; --surface2:#1D1D21; --line:#26262B; --ink:#F4F4F6; --on-ink:#09090B; --muted:#8D8D97;
+  --accent:#FF6A33; --accent-soft:#33190F; --water:#4A9DFF; --protein:#A37BFF; --good:#34C66B; --bad:#FF6369; --gold:#FFB534;
+  --stage-cool-a:#18181C; --stage-cool-b:#111114; --stage-warm-a:#21150F; --stage-warm-b:#3A1C10; --stage-plat:#FFFFFF0E;
   --shadow:none; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0C0E12; --surface:#15181E; --surface2:#1D2129; --line:#272C36; --ink:#F3F4F7; --on-ink:#0C0E12; --muted:#949AA8;
-  --accent:#FF6A33; --accent-soft:#3A1F14; --water:#4A9DFF; --protein:#A37BFF; --good:#34C66B; --bad:#FF6369; --gold:#FFB534;
-  --stage-cool-a:#1A1E26; --stage-cool-b:#12151B; --stage-warm-a:#2E1A12; --stage-warm-b:#4A2416; --stage-plat:#FFFFFF10;
+  --bg:#09090B; --surface:#141417; --surface2:#1D1D21; --line:#26262B; --ink:#F4F4F6; --on-ink:#09090B; --muted:#8D8D97;
+  --accent:#FF6A33; --accent-soft:#33190F; --water:#4A9DFF; --protein:#A37BFF; --good:#34C66B; --bad:#FF6369; --gold:#FFB534;
+  --stage-cool-a:#18181C; --stage-cool-b:#111114; --stage-warm-a:#21150F; --stage-warm-b:#3A1C10; --stage-plat:#FFFFFF0E;
   --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -45,9 +46,9 @@ img{max-width:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
   margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1,h2,h3,.d{font-family:var(--display);font-stretch:112%;font-weight:800;margin:0;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:19px}
-.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+h1,h2,h3,.d{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:17px}
+.label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .num{font-variant-numeric:tabular-nums}
 .note{font-size:12.5px;color:var(--muted)}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,7 +59,7 @@ h2{font-size:19px}
 /* Topo */
 .top{display:flex;align-items:center;gap:16px 28px;flex-wrap:wrap}
 .logo{display:flex;flex-direction:column;gap:2px;min-width:110px}
-.logo h1{font-size:26px;font-style:italic;font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:1}
+.logo h1{font-family:var(--brand);font-size:22px;font-style:italic;font-weight:900;font-stretch:125%;letter-spacing:-.02em;line-height:1}
 .logo h1 span{color:var(--accent)}
 .logo h1{display:flex;align-items:center;gap:8px}
 .logo .mark{width:30px;height:31px;flex:none;color:var(--ink);margin-top:-4px}
@@ -66,7 +67,7 @@ h2{font-size:19px}
 .lvlbox{display:flex;align-items:center;gap:14px;flex:1;min-width:250px}
 .ring{position:relative;width:56px;height:56px;flex:none}
 .ring svg{width:56px;height:56px;transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-style:italic;font-size:21px}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px}
 .xpbox{flex:1;min-width:0}
 .xpbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:7px;position:relative}
 .xpbar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:99px;transition:width .5s}
@@ -74,17 +75,18 @@ h2{font-size:19px}
 .pills{display:flex;gap:8px}
 .spill{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px;box-shadow:var(--shadow)}
 .spill .ic{color:var(--accent)}
-.spill b{font-family:var(--display);font-weight:800;font-style:italic;font-size:20px;line-height:1}
+.spill b{font-family:var(--display);font-weight:700;font-size:20px;line-height:1}
 .spill small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
 
 .simbar{background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:10px 12px 10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px}
 
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0;box-shadow:var(--shadow)}
+.card{background:var(--surface);border:0;border-radius:22px;padding:20px;min-width:0;box-shadow:var(--shadow)}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .ch{display:flex;align-items:center;gap:12px}
 .ch h2{flex:1;min-width:0}
-.tile{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--surface2);color:var(--ink)}
+.tile{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--surface2);color:var(--ink)}
+.tile .ic{width:17px;height:17px}
 .tile.w{background:color-mix(in srgb,var(--water) 14%,transparent);color:var(--water)}
 .tile.a{background:var(--accent-soft);color:var(--accent)}
 .tile.p{background:color-mix(in srgb,var(--protein) 14%,transparent);color:var(--protein)}
@@ -112,12 +114,12 @@ h2{font-size:19px}
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .5s;background:var(--ink)}
 .bar .mk{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:2px}
 .vit i{background:linear-gradient(90deg,var(--muted),var(--accent))}
-.bignum{font-family:var(--display);font-weight:800;font-style:italic;font-size:30px;line-height:1}
+.bignum{font-family:var(--display);font-weight:700;font-size:30px;line-height:1}
 .bignum small{font-family:var(--body);font-style:normal;font-weight:500;font-size:14px;color:var(--muted);margin-left:4px}
 .regions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
 .mrow{font:inherit;display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;row-gap:4px;align-items:center;text-align:left;background:none;border:0;padding:6px 4px;border-radius:10px;cursor:pointer;color:var(--ink)}
 .mrow:hover{background:var(--surface2)}
-.mrow .mlv{grid-row:1/3;width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-style:italic;font-size:14px}
+.mrow .mlv{grid-row:1/3;width:28px;height:28px;border-radius:9px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:14px}
 .mrow .mname{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mrow .bar{height:5px}.mrow .bar i{background:var(--accent)}
 .mhit{fill:transparent;cursor:pointer;transition:fill .15s}
@@ -139,7 +141,7 @@ h2{font-size:19px}
 .mchip .mchiplv{color:var(--muted);font-size:11px;font-weight:600;margin-left:2px}
 .mname .mnum{color:var(--muted);font-weight:700}
 .mchip:hover{border-color:var(--accent)}
-.mchip b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-style:italic;font-weight:800;font-size:12px}
+.mchip b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:12px}
 .regions .bar .peak{background:var(--gold)}
 .regions .bar .floor{background:var(--bad)}
 .delta{font-size:11.5px;font-weight:600;color:var(--good);margin-left:6px}
@@ -150,10 +152,10 @@ h2{font-size:19px}
 .divider{height:1px;background:var(--line);margin:2px 0}
 
 /* Abas */
-.tabs{display:flex;gap:4px;background:var(--surface2);border-radius:14px;padding:4px}
+.tabs{display:flex;gap:4px;background:var(--surface);border-radius:16px;padding:5px;box-shadow:var(--shadow)}
 .tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:600;font-size:14px;color:var(--muted);background:none;border:0;border-radius:11px;padding:10px 8px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .tabs button .ic{width:18px;height:18px}
-.tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.tabs button[aria-selected="true"]{background:var(--surface2);color:var(--accent)}
 
 /* Controles */
 .btn,.chip{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:99px;padding:9px 16px;cursor:pointer;transition:background .15s,transform .1s,border-color .15s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
@@ -238,13 +240,13 @@ input[type=number],input[inputmode=decimal]{width:80px}
 .missions li.ok .ck{background:var(--good);border-color:var(--good)}
 .missions li.ok .ck::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .missions li.ok span.t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.missions .xp{margin-left:auto;font-family:var(--display);font-style:italic;font-weight:800;font-size:13px;color:var(--accent);white-space:nowrap}
+.missions .xp{margin-left:auto;font-family:var(--display);font-weight:700;font-size:13px;color:var(--accent);white-space:nowrap}
 .weekly{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .wk{background:var(--surface2);border-radius:16px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .wk svg{width:52px;height:52px;transform:rotate(-90deg)}
 .wk .trk{stroke:var(--line)}.wk .prg{stroke:var(--good);transition:stroke-dashoffset .5s}
 .wk.done .prg{stroke:var(--accent)}
-.wk b{font-family:var(--display);font-weight:800;font-style:italic;font-size:15px}
+.wk b{font-family:var(--display);font-weight:700;font-size:15px}
 .wk span{font-size:12px;color:var(--muted);line-height:1.3}
 
 /* Ranking */
@@ -252,7 +254,7 @@ input[type=number],input[inputmode=decimal]{width:80px}
 .prow{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 8px;border-radius:16px}
 .prow+.prow{margin-top:2px}
 .prow.me{background:var(--accent-soft)}
-.prow .pos{font-family:var(--display);font-weight:900;font-style:italic;font-size:20px;text-align:center;color:var(--muted)}
+.prow .pos{font-family:var(--display);font-weight:900;font-size:20px;text-align:center;color:var(--muted)}
 .prow .pos.p1{color:var(--gold)}.prow .pos.p2{color:#9AA3B5}.prow .pos.p3{color:#C98A5A}
 .av{width:52px;height:52px;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,var(--stage-warm-a),var(--stage-warm-b));flex:none}
 .av svg{width:100%;height:100%;display:block}
@@ -260,7 +262,7 @@ input[type=number],input[inputmode=decimal]{width:80px}
 .prow .who{min-width:0}
 .prow .who b{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prow .who small{color:var(--muted);font-size:12px}
-.prow .val{font-family:var(--display);font-weight:800;font-style:italic;font-size:20px;text-align:right;white-space:nowrap}
+.prow .val{font-family:var(--display);font-weight:700;font-size:20px;text-align:right;white-space:nowrap}
 .prow .val small{display:block;font-family:var(--body);font-style:normal;font-weight:500;font-size:11px;color:var(--muted)}
 .you{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-left:6px;text-transform:uppercase}
 .feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;max-height:420px;overflow:auto}
@@ -279,7 +281,7 @@ input[type=number],input[inputmode=decimal]{width:80px}
 .spark .area{fill:var(--accent-soft)}.spark .ln{fill:none;stroke:var(--accent);stroke-width:2}.spark .cur{stroke:var(--ink);stroke-width:1.5}.spark .tx{fill:var(--muted);font-size:11px;font-family:var(--body)}
 .stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat3{background:var(--surface2);border-radius:14px;padding:12px}
-.stat3 b{display:block;font-family:var(--display);font-weight:800;font-style:italic;font-size:20px;margin-top:2px}
+.stat3 b{display:block;font-family:var(--display);font-weight:700;font-size:20px;margin-top:2px}
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -301,7 +303,7 @@ td.r,th.r{text-align:right}
 /* comida, fotos, reações */
 .macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .mac{background:var(--surface2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.mac b{font-family:var(--display);font-weight:800;font-style:italic;font-size:18px;line-height:1;white-space:nowrap}
+.mac b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1;white-space:nowrap}
 .mac b small{font-family:var(--body);font-style:normal;font-weight:500;font-size:11.5px;color:var(--muted);margin-left:3px}
 .mac .bar{height:6px;background:var(--line)}
 .mblk{border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
@@ -335,7 +337,7 @@ td.r,th.r{text-align:right}
 @media (max-width:520px){.macros{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .auth{max-width:440px;width:100%;margin:20px auto 0}
 .auth input{width:100%}
-.code{font-family:var(--display);font-weight:900;font-style:italic;font-size:28px;letter-spacing:.08em}
+.code{font-family:var(--display);font-weight:900;font-size:28px;letter-spacing:.08em}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ink);color:var(--on-ink);border-radius:16px;padding:12px 14px 12px 18px;font-weight:600;font-size:14px}
 .banner .btn{background:var(--accent);color:var(--on-accent)}
 /* piloto: modais, tutorial, painel */
@@ -351,7 +353,7 @@ textarea:focus{border-color:var(--accent);outline:none}
 .sheet h4{margin:4px 0 0;font-size:14px}
 .slide-art{display:flex;justify-content:center;align-items:flex-end;gap:10px;background:linear-gradient(180deg,var(--stage-warm-a),var(--stage-warm-b));border-radius:18px;padding:14px 10px 0;min-height:170px}
 .slide-art svg{height:150px;width:auto}
-.slide-art .big{font-family:var(--display);font-weight:900;font-style:italic;font-size:44px;align-self:center;color:var(--accent)}
+.slide-art .big{font-family:var(--display);font-weight:900;font-size:44px;align-self:center;color:var(--accent)}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:all .2s}
 .dots i.on{width:20px;background:var(--accent)}
@@ -365,7 +367,7 @@ textarea:focus{border-color:var(--accent);outline:none}
 .procard h2 span{color:#FF8A4C}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.kpi b{font-family:var(--display);font-weight:800;font-style:italic;font-size:28px;line-height:1.1}
+.kpi b{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.1}
 .kpi small{font-size:12px;color:var(--muted)}
 .st{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;width:max-content}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -406,8 +408,36 @@ textarea:focus{border-color:var(--accent);outline:none}
 .lookprev svg{height:170px;width:auto;flex:0 0 auto}
 #oPrevBox{display:none}
 @media (max-width:880px){#oPrevBox{display:flex}}
-.newlook{display:flex;flex-direction:column;gap:6px;background:linear-gradient(135deg,#FFF1E6,#FFE3D2);border:1.5px solid #FFB98F;border-radius:16px;padding:14px 16px;color:#3a2316}
+.newlook{display:flex;flex-direction:column;gap:6px;background:var(--accent-soft);border:0;border-radius:18px;padding:14px 16px;color:var(--ink)}
 .newlook b{font-size:15.5px}.newlook span{font-size:13.5px;line-height:1.45}
+.mebtn{margin-left:auto;width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:0;overflow:hidden;cursor:pointer;background:linear-gradient(180deg,var(--stage-warm-a),var(--stage-warm-b));box-shadow:var(--shadow);flex:none}
+.mebtn svg{width:100%;height:100%;display:block}
+.mebtn[aria-pressed="true"]{border-color:var(--accent)}
+.hero{display:flex;align-items:center;gap:16px}
+.hero .xpbox{flex:1;min-width:0}
+.hname{font-weight:700;font-size:16px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hstats{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.hstat{display:flex;align-items:center;gap:6px;background:var(--surface2);border-radius:99px;padding:6px 11px;font-size:12.5px;color:var(--muted)}
+.hstat b{color:var(--ink);font-weight:700;font-size:13.5px}
+.hstat .ic{width:15px;height:15px;color:var(--accent)}
+.hstat small{display:none}
+.sumhead{display:flex;align-items:center;gap:10px}
+.sumhead h2{flex:1}
+.sumbig{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.sumbig small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
+.sumlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.sumlist li{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.sumlist li span{color:var(--muted);white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.sumrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sumrow .label{display:block;margin-bottom:6px}
+.sumrow b{font-size:17px;font-weight:700}
+.sumrow b small{font-size:12px;color:var(--muted);font-weight:500;margin-left:3px}
+.sumrow .bar{margin-top:8px;height:6px}
+.btn.wide{width:100%;justify-content:center;padding:13px 16px;font-size:15px}
+.empty{color:var(--muted);font-size:14px}
+@media (min-width:881px){.leftcol{position:sticky;top:16px}}
 @keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
 @keyframes rain{from{transform:translateY(-10px)}to{transform:translateY(30px)}}
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-18px)}}
@@ -428,7 +458,8 @@ textarea:focus{border-color:var(--accent);outline:none}
   .tabs button .ic{width:22px;height:22px}
   .tabs button[aria-selected="true"]{background:none;box-shadow:none;color:var(--accent)}
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  .pills{width:100%}.spill{flex:1}
+  .tabs button{font-size:10.5px}
+  .top{flex-wrap:nowrap}
 }
 @media (max-width:480px){
   .water{grid-template-columns:88px minmax(0,1fr);gap:14px}
@@ -444,17 +475,7 @@ textarea:focus{border-color:var(--accent);outline:none}
 <div class="wrap">
   <header class="top">
     <div class="logo"><h1><svg class="mark" viewBox="0 0 100 102" aria-hidden="true"><defs> <linearGradient id="lg-fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8430F"/><stop offset=".55" stop-color="#FF6A2A"/><stop offset="1" stop-color="#FFB547"/></linearGradient> <linearGradient id="lg-fi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#FFF1C2"/></linearGradient></defs><path d="M50 4 C58 20 77 30 77 55 C77 73 65 84 50 84 C35 84 23 73 23 55 C23 43 29 35 36 28 C36.5 37 40 43 45.5 45.5 C41.5 31 43.5 16 50 4 Z" fill="url(#lg-fg)"/><path d="M50 38 C54.5 48 62 53 62 64 C62 72.5 56.5 78.5 50 78.5 C43.5 78.5 38 72.5 38 64 C38 58 41.5 53.5 44.5 50 C45.5 55.5 48 58 50.5 58.5 C48.5 52 48.5 45 50 38 Z" fill="url(#lg-fi)"/><g fill="currentColor"> <rect x="16" y="84" width="68" height="7.5" rx="3.5"/> <rect x="5" y="76" width="8" height="23" rx="3"/><rect x="14" y="80" width="6.5" height="15" rx="2.5"/> <rect x="87" y="76" width="8" height="23" rx="3"/><rect x="79.5" y="80" width="6.5" height="15" rx="2.5"/></g></svg>FORJA<span>.</span></h1><small id="sync">Carregando…</small></div>
-    <div class="lvlbox">
-      <div class="ring"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--line)" stroke-width="5"/><circle id="lvlRing" cx="28" cy="28" r="24" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" style="transition:stroke-dashoffset .5s"/></svg><b class="num" id="lvl">1</b></div>
-      <div class="xpbox">
-        <div class="between"><span class="label">Nível <span id="lvlName"></span></span><span class="num note" id="xpTxt"></span></div>
-        <div class="xpbar"><i id="xpFill" style="width:0"></i><b id="xpToday" style="left:0;width:0"></b></div>
-      </div>
-    </div>
-    <div class="pills">
-      <div class="spill"><span data-ic="flame"></span><div><b class="num" id="streak">0</b><small>Streak</small></div></div>
-      <div class="spill"><span data-ic="bolt"></span><div><b class="num" id="xpDay">0</b><small>XP hoje</small></div></div>
-    </div>
+    <button class="mebtn" id="meBtn" aria-label="Perfil e configurações" aria-pressed="false"><svg id="meAv" viewBox="84 18 132 132" aria-hidden="true"></svg></button>
   </header>
 
   <div id="simBar" class="simbar" hidden><span>Modo simulador: nada aqui é salvo nem vai para o ranking</span><button class="btn sm primary" id="simExit">Sair do simulador</button></div>
@@ -521,6 +542,18 @@ textarea:focus{border-color:var(--accent);outline:none}
   <!-- Jogo -->
   <div class="grid" id="gameView" data-tab="hoje" hidden>
     <div class="col leftcol">
+      <div class="card hero">
+        <div class="ring"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--surface2)" stroke-width="5"/><circle id="lvlRing" cx="28" cy="28" r="24" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="150.8" style="transition:stroke-dashoffset .5s"/></svg><b class="num" id="lvl">1</b></div>
+        <div class="xpbox">
+          <div class="between"><span class="hname" id="lvlName"></span><span class="num note" id="xpTxt"></span></div>
+          <div class="xpbar"><i id="xpFill" style="width:0"></i><b id="xpToday" style="left:0;width:0"></b></div>
+          <div class="hstats">
+            <span class="hstat"><span data-ic="flame"></span><b class="num" id="streak">0</b> <span id="streakLbl">dias seguidos</span></span>
+            <span class="hstat"><span data-ic="bolt"></span><b class="num" id="xpDay">0</b> XP hoje</span>
+            <span class="hstat">Vitalidade <b class="num" id="vitTxt"></b></span>
+          </div>
+        </div>
+      </div>
       <div class="stage" id="stage">
         <div class="warm" id="warm"></div>
         <div class="tag"><span class="pill tier" id="tierPill"></span><span class="pill" id="moodPill"></span></div>
@@ -528,15 +561,7 @@ textarea:focus{border-color:var(--accent);outline:none}
         <div class="viewing" id="viewing" hidden><button class="btn sm primary" id="backToday">Voltar para hoje</button></div>
         <svg class="char" id="char" viewBox="0 0 300 450" role="img" aria-label="Seu personagem"></svg>
         <div class="toasts" id="toasts" aria-live="polite"></div>
-      </div>
-      <div class="card stack">
-        <div class="between"><span class="label">Vitalidade de hoje</span><span class="bignum num" id="vitTxt"></span></div>
-        <div class="bar vit"><i id="vitFill"></i></div>
-        <span class="note">Responde na hora ao que você registra. O corpo muda de verdade quando o dia fecha, à meia-noite.</span>
-        <div class="divider"></div>
-        <div class="between"><span class="label">Músculos · nível e próximo nível</span><span class="num note" id="avgTxt"></span></div>
-        <div class="regions" id="regions"></div>
-        <p class="note" style="margin:0">Toque num músculo para ver os exercícios. Registrar o treino dá XP ao músculo na hora; o tamanho muda quando o dia fecha.</p>
+        <div class="bar vit" style="position:absolute;left:18px;right:18px;bottom:14px;height:5px;background:color-mix(in srgb,var(--ink) 10%,transparent)"><i id="vitFill"></i></div>
       </div>
       <div class="card timeline stack" style="gap:8px">
         <div class="between"><span class="label">Linha do tempo</span><span class="note num" id="tlTxt"></span></div>
@@ -548,9 +573,10 @@ textarea:focus{border-color:var(--accent);outline:none}
     <div class="col">
       <nav class="tabs" role="tablist" id="tabs">
         <button role="tab" data-tab="hoje"><span data-ic="bolt"></span>Hoje</button>
+        <button role="tab" data-tab="treino"><span data-ic="dumbbell"></span>Treinos</button>
+        <button role="tab" data-tab="comida"><span data-ic="food"></span>Alimentação</button>
         <button role="tab" data-tab="rank"><span data-ic="trophy"></span>Ranking</button>
         <button role="tab" data-tab="evo"><span data-ic="chart"></span>Evolução</button>
-        <button role="tab" data-tab="perfil"><span data-ic="user"></span>Perfil</button>
       </nav>
 
       <!-- SIMULADOR -->
@@ -584,8 +610,29 @@ textarea:focus{border-color:var(--accent);outline:none}
           </div>
         </div>
 
+        <div class="card stack" id="sumTreino">
+          <div class="sumhead"><div class="tile"><span data-ic="dumbbell"></span></div><h2>Treino de hoje</h2></div>
+          <div id="sumTreinoBody"></div>
+          <button class="btn primary wide" data-go="treino">Registrar treino</button>
+        </div>
+        <div class="card stack" id="sumFood">
+          <div class="sumhead"><div class="tile p"><span data-ic="food"></span></div><h2>Alimentação</h2><span class="note" id="sumFoodMeals"></span></div>
+          <div id="sumFoodBody"></div>
+          <button class="btn wide" data-go="comida">Registrar refeição</button>
+        </div>
+
         <div class="card stack">
-          <div class="ch"><div class="tile"><span data-ic="dumbbell"></span></div><h2>Treino</h2><span class="note">Melhor série de cada exercício</span></div>
+          <div class="ch"><div class="tile a"><span data-ic="target"></span></div><h2>Missões de hoje</h2><span class="note">+50 XP se fizer as 3</span></div>
+          <ul class="missions" id="missions"></ul>
+          <span class="label">Desafios da semana</span>
+          <div class="weekly" id="weekly"></div>
+        </div>
+      </div>
+
+      <!-- TREINOS -->
+      <div id="tab-treino" class="col" hidden>
+        <div class="card stack">
+          <div class="ch"><div class="tile"><span data-ic="dumbbell"></span></div><h2>Treino de hoje</h2></div>
           <div class="row" style="gap:6px">
             <button class="btn sm" data-tpl="upper">+ Superiores</button><button class="btn sm" data-tpl="lower">+ Pernas</button><button class="btn sm" data-tpl="full">+ Full body</button>
             <select id="exAdd" aria-label="Adicionar exercício" style="padding:7px 12px;font-size:13px;border-radius:99px"></select>
@@ -605,6 +652,15 @@ textarea:focus{border-color:var(--accent);outline:none}
         </div>
 
         <div class="card stack">
+          <div class="between"><h2>Músculos</h2><span class="num note" id="avgTxt"></span></div>
+          <div class="regions" id="regions"></div>
+          <p class="note" style="margin:0">Toque num músculo para ver os exercícios. O treino dá XP ao músculo na hora; o tamanho muda quando o dia fecha.</p>
+        </div>
+      </div>
+
+      <!-- ALIMENTAÇÃO -->
+      <div id="tab-comida" class="col" hidden>
+        <div class="card stack">
           <div class="ch"><div class="tile p"><span data-ic="food"></span></div><h2>Alimentação</h2></div>
           <div class="macros" id="macros"></div>
           <div class="note" id="foodQual"></div>
@@ -612,12 +668,6 @@ textarea:focus{border-color:var(--accent);outline:none}
           <p class="note" style="margin:0;font-size:12px">Calorias e macros são aproximados e as metas são estimativas para o seu peso e objetivo. Para um plano alimentar, procure um nutricionista.</p>
         </div>
 
-        <div class="card stack">
-          <div class="ch"><div class="tile a"><span data-ic="target"></span></div><h2>Missões de hoje</h2><span class="note">+50 XP se fizer as 3</span></div>
-          <ul class="missions" id="missions"></ul>
-          <span class="label">Desafios da semana</span>
-          <div class="weekly" id="weekly"></div>
-        </div>
       </div>
 
       <!-- RANKING -->
@@ -665,6 +715,10 @@ textarea:focus{border-color:var(--accent);outline:none}
 
       <!-- PERFIL -->
       <div id="tab-perfil" class="col" hidden>
+        <div class="card stack">
+          <div class="between"><h2>Aparência</h2><span class="note">Tema do app</span></div>
+          <div class="seg" id="themeSeg"></div>
+        </div>
         <div class="card stack" style="gap:18px">
           <div class="ch"><div class="tile"><span data-ic="user"></span></div><h2>Perfil e metas</h2></div>
           <div class="newlook" id="lookNewP" hidden><b>Novos personagens chegaram!</b><span>Escolha seu personagem (humano ou um dos 7 animais) e monte o visual com as roupas, calçados e acessórios novos logo abaixo. Seu progresso continua o mesmo.</span><div class="row"><button class="btn sm primary" id="lookDone">Pronto, é esse</button></div></div>
@@ -1876,7 +1930,7 @@ async function loadPlayers(){
   if(P&&tab==='rank'&&!S)renderRanking();
 }
 /* ====================== Render ====================== */
-function show(view){document.querySelector('.lvlbox').hidden=document.querySelector('.pills').hidden=view!=='game';$('loadingView').hidden=view!=='loading';$('authView').hidden=view!=='auth';$('recoverView').hidden=view!=='recover';$('adminView').hidden=view!=='admin';$('onbView').hidden=view!=='onb';$('gameView').hidden=view!=='game'}
+function show(view){$('meBtn').hidden=view!=='game';$('loadingView').hidden=view!=='loading';$('authView').hidden=view!=='auth';$('recoverView').hidden=view!=='recover';$('adminView').hidden=view!=='admin';$('onbView').hidden=view!=='onb';$('gameView').hidden=view!=='game'}
 function stateNow(){return S||P}
 
 function renderAll(){
@@ -1889,18 +1943,18 @@ function live(){
   const G=sim?S.game:pv.C.game, committed=sim?S.game.xp:P.game.xp;
   // HUD
   const li=levelInfo(G.xp), base=levelInfo(committed);
-  $('lvl').textContent=li.lvl; $('lvlRing').style.strokeDashoffset=f1(150.8*(1-li.into/li.need)); $('lvlName').textContent='· '+(P.profile.nick||nickHint||'Você');
+  $('lvl').textContent=li.lvl; $('lvlRing').style.strokeDashoffset=f1(150.8*(1-li.into/li.need)); $('lvlName').textContent=`${P.profile.nick||nickHint||'Você'} · nível ${li.lvl}`;
   $('xpTxt').textContent=`${li.into} / ${li.need} XP`;
   $('xpFill').style.width=(li.lvl===base.lvl?base.into/li.need*100:0)+'%';
   const st=li.lvl===base.lvl?base.into/li.need*100:0; $('xpToday').style.left=st+'%'; $('xpToday').style.width=Math.max(0,li.into/li.need*100-st)+'%';
-  $('streak').textContent=G.streak; $('xpDay').textContent=sim?'—':'+'+pv.xp;
+  $('streak').textContent=G.streak; $('streakLbl').textContent=G.streak===1?'dia seguido':'dias seguidos'; $('xpDay').textContent=sim?'—':'+'+pv.xp;
   // Palco
   const Q=stateNow(), H=Q.game.history;
   let sn; if(viewIdx!==null&&H[viewIdx])sn=H[viewIdx]; else sn={mass:G.mass,vit:G.vit};
   setTarget(sn.mass,sn.vit,P.profile.look);
   const a=avg(sn.mass);
   $('tierPill').textContent=tierOf(a); $('moodPill').textContent=moodOf(sn.vit);
-  $('vitTxt').innerHTML=`${Math.round(sn.vit)}<small>%</small>`; $('vitFill').style.width=sn.vit+'%';
+  $('vitTxt').textContent=`${Math.round(sn.vit)}%`; $('vitFill').style.width=sn.vit+'%';
   $('avgTxt').textContent=`média ${nf(a)} / 100`;
   const baseMass=sim?S.game.mass:P.game.mass;
   renderMuscles(sn, Q, sim?null:pv&&pv.c);
@@ -1911,10 +1965,11 @@ function live(){
   const pts=H.map((h,i)=>`${n<2?150:(i/(n-1)*300).toFixed(1)},${(52-avg(h.mass)/100*48).toFixed(1)}`).join(' ');
   const vx=n<2?150:(viewIdx===null?n-1:viewIdx)/(n-1)*300;
   if(n<2)$('tlTxt').textContent='A curva aparece quando o primeiro dia fechar';
+  document.querySelector('.timeline').hidden=n<2&&viewIdx===null;
   $('spark').innerHTML=(n<2?'':`<polygon class="area" points="0,56 ${pts} 300,56"/><polyline class="ln" points="${pts}" vector-effect="non-scaling-stroke"/>`)+
     `<line class="cur" x1="${vx}" y1="0" x2="${vx}" y2="56" vector-effect="non-scaling-stroke"/>`;
   if(sim){$('simDayTitle').textContent='Dia simulado '+fmtD(S.today.d);return}
-  renderWater(pv.c); renderMissions(pv.c,pv.C);
+  renderWater(pv.c); renderMissions(pv.c,pv.C); renderSummary(pv.c); drawMe(G);
   updateExInfo(); updateFoodBars(pv.c);
   if(tab==='rank')renderRanking();
 }
@@ -1935,11 +1990,44 @@ function renderMuscles(sn,Q,c){
 }
 function renderMChips(cur){const el=$('mChips');if(!el)return;
   el.innerHTML=MUSC.map(([k,n])=>`<button class="mchip" data-mus="${k}" aria-label="${n}, nível ${cur[k]||1}"><b class="num">${MNUM[k]}</b>${n}<small class="mchiplv">nv ${cur[k]||1}</small></button>`).join('')}
+/* --- Resumo da aba Hoje --- */
+function renderSummary(c){
+  const ex=c.validEx, mus=Object.entries(c.mxp||{}).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k])=>MUSC_NAME[k]);
+  let h='';
+  if(ex.length||c.cardio>0){
+    h+=`<div class="sumbig num">${ex.length}<small>exercício${ex.length===1?'':'s'}${c.cardio>0?` · ${c.cardio} min de cardio`:''}</small></div>`;
+    if(ex.length)h+=`<ul class="sumlist">${ex.slice(0,4).map(e=>`<li>${esc(e.n)}<span>${e.kg>0?`${nf(e.kg)} kg × ${e.reps}`:`${e.reps} reps`}</span></li>`).join('')}${ex.length>4?`<li class="empty">+ ${ex.length-4} exercícios</li>`:''}</ul>`;
+    if(mus.length)h+=`<div class="tags">${mus.map(m=>`<span>${esc(m)}</span>`).join('')}</div>`;
+    h+=`<span class="note">${c.checkin?'Check-in publicado no feed.':'Falta o check-in no feed (na aba Treinos).'}</span>`;
+  }else h+=`<p class="empty" style="margin:0">${P.today.rest?'Dia de descanso planejado. Recuperar também conta.':'Nenhum treino registrado hoje.'}</p>`;
+  $('sumTreinoBody').innerHTML=h;
+  const fd=dayFood(P), g={kcal:kcalGoalFor(P),p:protGoalFor(P),c:carbGoalFor(P),f:fatGoalFor(P)};
+  const bar=(v,gl,col)=>`<div class="bar"><i style="width:${clamp(v/gl,0,1)*100}%;background:${col}"></i></div>`;
+  $('sumFoodMeals').textContent=fd.logged?`${fd.logged} refeiç${fd.logged>1?'ões':'ão'}`:'';
+  $('sumFoodBody').innerHTML=`<div><div class="sumbig num">${nf(fd.kcal,0)}<small>/ ${nf(g.kcal,0)} kcal</small></div>${bar(fd.kcal,g.kcal,'var(--accent)')}</div>
+    <div class="sumrow"><div><span class="label">Proteína</span><b class="num">${nf(fd.p,0)}<small>/ ${nf(g.p,0)} g</small></b>${bar(fd.p,g.p,'var(--protein)')}</div>
+    <div><span class="label">Carbo · Gordura</span><b class="num">${nf(fd.c,0)}<small>g</small> · ${nf(fd.f,0)}<small>g</small></b>${bar(fd.c,g.c,'var(--gold)')}</div></div>`;
+}
+let meKey='';
+function drawMe(G){const lk=P.profile.look,k=JSON.stringify(lk)+Math.round(G.vit/10);if(k===meKey)return;meKey=k;$('meAv').innerHTML=charSVG(G.mass,Math.max(60,G.vit),sanitizeLook(lk),{mini:true,uid:'me'})}
+function goTab(t){
+  tab=t;try{localStorage.setItem('forja_tab',tab)}catch(_){}renderTabs();track('view_'+tab);
+  if(tab==='rank'){renderRanking();loadPlayers()}if(tab==='evo')renderEvo();if(tab==='perfil')renderProfile();
+  window.scrollTo({top:0});
+}
+function applyTheme(t){const el=document.documentElement;if(t==='light'||t==='dark')el.setAttribute('data-theme',t);else el.removeAttribute('data-theme');
+  try{t==='light'||t==='dark'?localStorage.setItem('forja_theme',t):localStorage.removeItem('forja_theme')}catch(_){}
+  const dark=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.setAttribute('content',dark?'#09090B':'#F4F4F6');m.removeAttribute('media')});
+  renderTheme()}
+function curTheme(){try{return localStorage.getItem('forja_theme')||'auto'}catch(_){return'auto'}}
+function renderTheme(){const t=curTheme();$('themeSeg').innerHTML=[['auto','Automático'],['light','Claro'],['dark','Escuro']].map(([v,n])=>`<button data-v="${v}" aria-pressed="${t===v}">${n}</button>`).join('')}
 function renderTabs(){
   const sim=!!S;
   $('simBar').hidden=!sim; $('simPanel').hidden=!sim; $('tabs').hidden=sim; $('gameView').dataset.tab=sim?'hoje':tab;
   for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-selected',b.dataset.tab===tab);
-  for(const t of ['hoje','rank','evo','perfil'])$('tab-'+t).hidden=sim||tab!==t;
+  for(const t of ['hoje','treino','comida','rank','evo','perfil'])$('tab-'+t).hidden=sim||tab!==t;
+  $('meBtn').setAttribute('aria-pressed',tab==='perfil');
   if(sim)renderSimPanel();
 }
 
@@ -2367,7 +2455,7 @@ function renderLookNew(){const need=!!(P&&!(P.lookV>=2));$('lookNewP').hidden=!n
 let prevView={o:'f',p:'f'};
 function drawPrev(pre,mass,lk){const el=$(pre+'Prev');if(!el)return;el.innerHTML=charSVG(mass,82,lk,{uid:'pv'+pre,view:prevView[pre]});$(pre+'PrevFlip').textContent=prevView[pre]==='b'?'Ver de frente':'Ver de costas'}
 function renderProfile(){
-  renderLookNew(); renderAccount(); drawPrev('p',P.game.mass,P.profile.look); if(P){renderGroup()} renderInstall();
+  renderTheme(); renderLookNew(); renderAccount(); drawPrev('p',P.game.mass,P.profile.look); if(P){renderGroup()} renderInstall();
   if(document.activeElement!==$('pNick'))$('pNick').value=P.profile.nick||'';
   $('pNick').placeholder=nickHint||'Seu apelido';
   $('pGoal').value=P.profile.goal;
@@ -2396,7 +2484,10 @@ function toast(evs){
 
 /* ====================== Eventos ====================== */
 function changed(full){if(full)renderAll();else live();scheduleSave()}
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.tab;try{localStorage.setItem('forja_tab',tab)}catch(_){}renderTabs();track('view_'+tab);if(tab==='rank'){renderRanking();loadPlayers()}if(tab==='evo')renderEvo();if(tab==='perfil')renderProfile();if(matchMedia('(max-width:880px)').matches)window.scrollTo({top:0})};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)goTab(b.dataset.tab)};
+$('meBtn').onclick=()=>goTab('perfil');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&P)goTab(b.dataset.go)});
+$('themeSeg').onclick=e=>{const b=e.target.closest('button');if(b)applyTheme(b.dataset.v)};
 $('wAdd').onclick=()=>{P.today.waterMl+=500;track('water',{ml:P.today.waterMl});const c=choicesFromToday(P);if(c.water&&P.today.waterMl-500<waterGoalFor(P,c.trained))toast([['good','Meta de água batida! +20 XP']]);changed()};
 $('wSub').onclick=()=>{P.today.waterMl=Math.max(0,P.today.waterMl-500);changed()};
 document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{for(const n of TPL[b.dataset.tpl])if(!P.today.ex.some(e=>e.n===n))P.today.ex.push({n,kg:0,reps:0});renderWorkout();changed()});
@@ -2473,7 +2564,7 @@ $('wSave').onclick=()=>{
 $('liftSel').onchange=renderLift;
 $('pPrevFlip').onclick=()=>{prevView.p=prevView.p==='b'?'f':'b';drawPrev('p',P.game.mass,P.profile.look)};
 $('lookDone').onclick=()=>{P.lookV=2;track('look_new',{sp:P.profile.look.sp,top:P.profile.look.top,shoe:P.profile.look.shoe});renderLookNew();toast([['good','Personagem salvo!']]);scheduleSave()};
-$('lookGo').onclick=()=>{tab='perfil';try{localStorage.setItem('forja_tab',tab)}catch(_){}renderTabs();renderProfile();setTimeout(()=>$('lookNewP').scrollIntoView({behavior:'smooth',block:'start'}),60)};
+$('lookGo').onclick=()=>{goTab('perfil');setTimeout(()=>$('lookNewP').scrollIntoView({behavior:'smooth',block:'start'}),60)};
 $('pNick').oninput=e=>{P.profile.nick=e.target.value.trim().slice(0,18);live();scheduleSave()};
 $('pGoal').onchange=e=>{P.profile.goal=e.target.value;renderEvo();changed()};
 $('pHeight').onchange=e=>{const v=parseInt(e.target.value);if(!e.target.value){P.profile.height=null}else if(v>=120&&v<=230){P.profile.height=v}else{toast([['bad','Altura entre 120 e 230 cm']]);return}renderEvo();changed()};
@@ -2911,7 +3002,7 @@ function migrate(d){
 async function init(){
   paintIcons(); show('loading'); setupInstall();
   if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-  try{const t=localStorage.getItem('forja_tab');if(['hoje','rank','evo','perfil'].includes(t))tab=t}catch(e){}
+  try{const t=localStorage.getItem('forja_tab');if(['hoje','treino','comida','rank','evo','perfil'].includes(t))tab=t}catch(e){}
   const g=new URLSearchParams(location.search).get('g'); if(g&&/^[A-Za-z0-9]{4,8}$/.test(g))pendingGroup=g.toUpperCase();
   const hash=location.hash||'', isRecovery=/type=recovery/.test(hash), linkErr=/error_code=|error=/.test(hash);
   if(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase){
