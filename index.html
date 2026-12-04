@@ -43,6 +43,8 @@
 html{-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
 body{overscroll-behavior:none}
 body.kb .tabs{display:none}
+*{touch-action:manipulation}
+.timeline input{touch-action:pan-x}
 img{max-width:100%}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
@@ -3095,6 +3097,10 @@ init();
 
 // iPhone: sem zoom por pinça/duplo toque; esconde a barra de abas com o teclado aberto e reposiciona ao fechar
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+(function(){let last=0;document.addEventListener('touchend',e=>{const now=Date.now(),t=e.target;
+  if(now-last<350&&!(t.closest&&t.closest('input,textarea,select,[contenteditable]'))){e.preventDefault();if(t.closest){const c=t.closest('button,a,label,[data-go],[data-m],.mhit,summary')||t;c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}}
+  last=now},{passive:false})})();
 (function(){const vv=window.visualViewport;if(!vv)return;let base=vv.height;
   const chk=()=>{if(vv.height>base)base=vv.height;const ed=document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
     const kb=ed&&vv.height<base*0.8;document.body.classList.toggle('kb',kb)};
