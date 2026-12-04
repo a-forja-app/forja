@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Forja</title>
 <meta name="description" content="Treino, alimentação e água viram um jogo: seu personagem evolui com você.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -40,7 +40,9 @@
   --stage-cool-a:#18181C; --stage-cool-b:#111114; --stage-warm-a:#21150F; --stage-warm-b:#3A1C10; --stage-plat:#FFFFFF0E;
   --shadow:none; color-scheme:dark}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
+body{overscroll-behavior:none}
+body.kb .tabs{display:none}
 img{max-width:100%}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
@@ -3090,6 +3092,15 @@ $('aLogin').onclick=()=>doAuth('in'); $('aSignup').onclick=()=>doAuth('up');
 $('aPass').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth('in')});
 $('aLocal').onclick=()=>{try{localStorage.setItem('forja_mode','local')}catch(_){}startLocal()};
 init();
+
+// iPhone: sem zoom por pinça/duplo toque; esconde a barra de abas com o teclado aberto e reposiciona ao fechar
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+(function(){const vv=window.visualViewport;if(!vv)return;let base=vv.height;
+  const chk=()=>{if(vv.height>base)base=vv.height;const ed=document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    const kb=ed&&vv.height<base*0.8;document.body.classList.toggle('kb',kb)};
+  vv.addEventListener('resize',chk);window.addEventListener('orientationchange',()=>{base=0;setTimeout(()=>{base=vv.height;chk()},400)});
+  document.addEventListener('focusin',()=>setTimeout(chk,350));
+  document.addEventListener('focusout',()=>setTimeout(()=>{chk();if(!document.body.classList.contains('kb'))window.scrollTo(window.scrollX,window.scrollY)},150));})();
 </script>
 </body>
 </html>
