@@ -1827,6 +1827,7 @@ const newWid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 async function remoteState(){const{data,error}=await sb.from('states').select('data').eq('user_id',uid).maybeSingle();if(error)throw error;return data&&data.data?migrate(data.data):null}
 function cacheNow(){try{localStorage.setItem(cacheKey(),JSON.stringify(P))}catch(e){}}
 function afterRemoteChange(){const ev=rollover(P);if(S)return;viewIdx=null;renderAll();if(ev.length){toast(ev);scheduleSave()}}
+let retryN=0,retryT=null;
 function save(){
   if(!P)return;
   cacheNow();
@@ -1840,7 +1841,12 @@ function save(){
       const a=await sb.from('states').upsert({user_id:uid,data:priv,updated_at:now}); if(a.error)throw a.error;
       const b=await sb.from('players').upsert({user_id:uid,grp:myGroups[0]||'',data:pub,updated_at:now}); if(b.error)throw b.error;
       markDirty(false); cacheNow(); setSync('Salvo na nuvem');
-    }catch(e){console.error('Forja: erro ao salvar',e);setSync(navigator.onLine?'Erro ao salvar na nuvem: '+String((e&&(e.message||e.code))||e).slice(0,140):'Sem internet: salvo no aparelho, envio quando voltar')}
+      retryN=0;clearTimeout(retryT);
+    }catch(e){console.error('Forja: erro ao salvar',e);const msg=String((e&&(e.message||e.code))||e);
+      const net=!navigator.onLine||/load failed|failed to fetch|network|fetch|timeout|aborted|503|502|504/i.test(msg);
+      if(net){setSync('Sem conexão agora: salvo no aparelho, envio em seguida');clearTimeout(retryT);
+        retryT=setTimeout(()=>{if(isDirty()&&!document.hidden)save()},[3000,10000,30000,60000][Math.min(retryN++,3)])}
+      else setSync('Erro ao salvar na nuvem: '+msg.slice(0,140))}
   });
   return saveChain;
 }
@@ -3066,7 +3072,7 @@ function startTimers(){
   if(timersOn)return; timersOn=true;
   setInterval(()=>{if(P&&!S&&P.today.d<todayStr()){const e=rollover(P);renderAll();toast(e);save()}},60000);
   setInterval(()=>{if(document.hidden)return;if(mode==='cloud')pullRemote();if(mode==='cloud'&&tab==='rank')loadPlayers()},30000);
-  const resume=async()=>{if(document.hidden||!P||S)return;trackOpen();if(mode==='cloud')await pullRemote();if(P.today.d<todayStr()){const e=rollover(P);renderAll();toast(e);save()}};
+  const resume=async()=>{if(document.hidden||!P||S)return;trackOpen();if(mode==='cloud')await pullRemote();if(mode==='cloud'&&isDirty())save();if(P.today.d<todayStr()){const e=rollover(P);renderAll();toast(e);save()}};
   document.addEventListener('visibilitychange',resume); window.addEventListener('focus',resume); window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
 }
 function setupInstall(){
