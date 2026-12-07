@@ -600,7 +600,7 @@ textarea:focus{border-color:var(--accent);outline:none}
   <section id="onbView" class="onb" hidden>
     <div class="stage">
       <div class="warm" style="opacity:.75"></div>
-      <svg class="char" id="onbChar" viewBox="0 0 300 450" role="img" aria-label="Prévia do personagem"></svg>
+      <svg class="char" id="onbChar" viewBox="0 -14 300 464" role="img" aria-label="Prévia do personagem"></svg>
     </div>
     <div class="card stack" style="gap:18px">
       <div><h2 style="font-size:26px">Crie seu personagem</h2><p class="note" style="margin:6px 0 0;font-size:14px">Ele começa do seu jeito de hoje e muda conforme seu treino, sua alimentação e sua água.</p></div>
@@ -649,7 +649,7 @@ textarea:focus{border-color:var(--accent);outline:none}
         <div class="tag"><span class="pill tier" id="tierPill"></span><span class="pill" id="moodPill"></span></div>
         <div class="stagebtns"><button class="btn sm" id="flipBtn">Ver de costas</button><button class="btn sm" id="mapBtn" aria-pressed="true">Músculos</button></div>
         <div class="viewing" id="viewing" hidden><button class="btn sm primary" id="backToday">Voltar para hoje</button></div>
-        <svg class="char" id="char" viewBox="0 0 300 450" role="img" aria-label="Seu personagem"></svg>
+        <svg class="char" id="char" viewBox="0 -14 300 464" role="img" aria-label="Seu personagem"></svg>
         <div class="bar vit" style="position:absolute;left:18px;right:18px;bottom:14px;height:5px;background:color-mix(in srgb,var(--ink) 10%,transparent)"><i id="vitFill"></i></div>
       </div>
       <div class="card timeline stack" style="gap:8px">
@@ -1642,20 +1642,43 @@ function charSVG(m0,v,lk,opt){
     s+=`<ellipse cx="150" cy="432" rx="${f1(62+L*22)}" ry="8" fill="#000" opacity=".22"/>`;
   }
   s+=`<g style="filter:saturate(${f1(.55+.45*V)}) brightness(${(.9+.1*V).toFixed(2)})">`;
-  if(SPc&&SPc.head==='tiger'){
-    const TA=TIGER_ART[back?'back':'front'], cS=shade(FU.c,-.16);
-    const col=h=>h.replace(/#F47B2A/g,FU.c).replace(/#D95D14/g,cS).replace(/#FFF8F0/g,FU.l).replace(/#2A323D/g,BOT);
+  const NB=!!FU, TGA=NB&&SPc.head==='tiger';
+  if(NB){
+    // Corpo novo (arte vetorial do tigre) para todos os animais; cabeça própria de cada espécie
+    const TA=TIGER_ART[back?'back':'front'], cS=shade(FU.c,-.16), keepSt=TGA||FU.pat==='tigrado'||FU.pat==='listras';
+    const col=h=>{h=h.replace(/#F47B2A/g,FU.c).replace(/#D95D14/g,cS).replace(/#2A323D/g,BOT);
+      if(!TGA)h=keepSt?h.replace(/fill="#1A1D24" stroke="none"/g,`fill="${FU.m||INK}" stroke="none"`):h.replace(/<path [^>]*fill="#1A1D24" stroke="none"[^>]*>(<\/path>)?/g,'');
+      return h.replace(/#FFF8F0/g,FU.l)};
+    const colL=h=>{const i=h.indexOf('<g id="shoes"');return i<0?col(h):col(h.slice(0,i))+h.slice(i)};   // tênis ficam brancos
+    const UP=new Set(['torso','hands','trapezio','peito','obliquos','abdomen','ombros','biceps','triceps','antebraco','costas','lombar']);
+    const fx=k=>!F?'':UP.has(k)?'translate(150,0) scale(.86,1) translate(-150,0) ':'translate(150,0) scale(1.07,1) translate(-150,0) ';
+    const fX=(k,x)=>!F?x:Math.round(150+(x-150)*(UP.has(k)?.86:1.07));
     const BP=back?{trapezio:'C',ombros:'L',costas:'R',lombar:'L',triceps:'R',antebraco:'L',gluteos:'R',posteriores:'L',panturrilhas:'R'}
                  :{trapezio:'L',obliquos:'R',peito:'L',abdomen:'R',ombros:'R',biceps:'L',antebraco:'R',quadriceps:'L',panturrilhas:'R'};
+    const tlS=30+12*((n('quadriceps')+n('posteriores'))/2)+4*n('gluteos');
+    if(!TGA&&!back&&!mini)s+=tailSVG(SPc,FU,cx,262,tlS,false);
     for(const e of TA){
-      if(!e[2]){s+=col(e[1]);continue}
+      if(!e[2]){
+        if(!TGA&&(e[0]==='head'||e[0]==='tail'))continue;
+        if(!TGA&&back&&e[0]==='hands'&&!mini)s+=tailSVG(SPc,FU,cx,262,tlS,true);
+        const h=e[0]==='legs'?colL(e[1]):col(e[1]);
+        s+=F&&e[0]!=='head'&&e[0]!=='tail'?`<g transform="${fx(e[0])}">${h}</g>`:h;continue}
       const[k,at,parts]=e, sc=f1(.9+.22*n(k));
       let inner='';
-      for(const q of parts){const tf=`translate(${q.c[0]},${q.c[1]}) scale(${sc}) translate(${-q.c[0]},${-q.c[1]})`;inner+=`<g transform="${tf}">${col(q.html)}</g>`;armHits.push([tf,k,q.d])}
+      for(const q of parts){const tf=`${fx(k)}translate(${q.c[0]},${q.c[1]}) scale(${sc}) translate(${-q.c[0]},${-q.c[1]})`;inner+=`<g transform="${tf}">${col(q.html)}</g>`;armHits.push([tf,k,q.d])}
       s+=`<g ${at}>${inner}</g>`;
-      const bp=parts.find(q=>q.sd===BP[k])||parts[0];badge[k]=bp.sd==='C'&&k==='trapezio'?[150,150]:[bp.c[0],bp.c[1]];
+      if(F&&k==='peito'){            // top esportivo com busto
+        const tc=lk.tank||'#FF5A1F', tS=shade(tc,-.25), X=x=>f1(150+(x-150)*.86);
+        s+=`<path d="M${X(98)},150 C${X(112)},146 ${X(140)},150 150,158 C${X(160)},150 ${X(188)},146 ${X(202)},150 C${X(206)},164 ${X(204)},178 ${X(200)},190 L${X(100)},190 C${X(96)},178 ${X(94)},164 ${X(98)},150 Z" fill="${tc}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;
+        s+=`<path d="M${X(100)},184 L${X(200)},184 L${X(200)},190 L${X(100)},190 Z" fill="${tS}"/>`+ln(`M${X(104)},172 C${X(116)},182 ${X(136)},182 ${X(146)},170 M${X(154)},170 C${X(164)},182 ${X(184)},182 ${X(196)},172`,2.4,.55);
+      }
+      if(F&&k==='costas'){const tc=lk.tank||'#FF5A1F',X=x=>f1(150+(x-150)*.86);
+        s+=`<path d="M${X(100)},176 C${X(130)},172 ${X(170)},172 ${X(200)},176 L${X(199)},192 C${X(170)},188 ${X(130)},188 ${X(101)},192 Z" fill="${tc}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`+ln(`M${X(120)},152 L${X(124)},176 M${X(180)},152 L${X(176)},176`,7,1,tc)+ln(`M${X(120)},152 L${X(124)},176 M${X(180)},152 L${X(176)},176`,2.2,.6)}
+      const bp=parts.find(q=>q.sd===BP[k])||parts[0];badge[k]=bp.sd==='C'&&k==='trapezio'?[150,150]:[fX(k,bp.c[0]),bp.c[1]];
     }
-  }else{
+    if(!TGA)s+=`<g transform="translate(150,148) scale(1.05) translate(-150,${f1(-(hy+50))})">`;
+  }
+  if(!NB){
   if(FU&&!back&&!mini)s+=tailSVG(SPc,FU,cx,272,30+12*((n('quadriceps')+n('posteriores'))/2)+4*n('gluteos'),false);
   if(!FU&&lk.hair==='longo'&&!back)s+=part(u+'hb',`M${cx-44},${hy-20} C${cx-60},${hy+30} ${cx-54},${hy+72} ${cx-30},${hy+88} L${cx+30},${hy+88} C${cx+54},${hy+72} ${cx+60},${hy+30} ${cx+44},${hy-20} Z`,HAIRC,`M${cx+10},${hy-30} L${cx+70},${hy-30} L${cx+70},${hy+100} L${cx+10},${hy+100}Z`,shade(HAIRC,-.3));
   // PERNAS
@@ -1810,6 +1833,8 @@ function charSVG(m0,v,lk,opt){
     armHits.push(['','ombros',eP(sx,sy,dr+1,dr+1)]);
     if(sd>0)badge.ombros=[sx,sy];
   }
+  }
+  if(!TGA){
   // CABEÇA
   if(FU)s+=earSVG(SPc,FU,cx,hy,back);
   else for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*41}" cy="${hy+6}" rx="8.5" ry="11" fill="${skin}" stroke="${INK}" stroke-width="4"/>`+(back?'':ln(`M${cx+sd*42},${hy+1} q${-sd*3},5 0,10`,2.4,.6));
@@ -1899,13 +1924,14 @@ function charSVG(m0,v,lk,opt){
     if(F&&V>.3)for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*(FU?(edx>30?22:Math.max(33,edx+4)):27)}" cy="${hy+(FU?16:21)}" rx="7" ry="4" fill="#ff6f86" opacity="${F?.5:.4}"/>`;
     if(FU)s+=faceTop(SPc,FU,cx,hy,V,my,u);
   }
+  if(NB)s+=`</g>`;
   }
   s+=`</g>`;
   if(mini)return s;
   // MAPA DOS MÚSCULOS: zonas coloridas pelo nível e números tocáveis
   if(lv){
     const op=k=>f1(.12+Math.min((lv[k]||1)-1,6)*.05);
-    s+=`<g class="mzones${SPc&&SPc.head==='tiger'?' tg':''}" aria-hidden="true">${zones.map(([k,d])=>`<path d="${d}" style="fill-opacity:${op(k)}"/>`).join('')}${armHits.map(([tf,k,d])=>tf?`<g transform="${tf}"><path d="${d}" style="fill-opacity:${op(k)}"/></g>`:`<path d="${d}" style="fill-opacity:${op(k)}"/>`).join('')}</g>`;
+    s+=`<g class="mzones${FU?' tg':''}" aria-hidden="true">${zones.map(([k,d])=>`<path d="${d}" style="fill-opacity:${op(k)}"/>`).join('')}${armHits.map(([tf,k,d])=>tf?`<g transform="${tf}"><path d="${d}" style="fill-opacity:${op(k)}"/></g>`:`<path d="${d}" style="fill-opacity:${op(k)}"/>`).join('')}</g>`;
   }
   // ÁREAS TOCÁVEIS (por cima de tudo)
   s+=`<g class="mhits">${hits}`;
