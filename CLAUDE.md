@@ -30,6 +30,15 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `rollover` grava `P.recap` (XP, missões, músculos que subiram, PRs, streak, níveis) e `afterRoll(ev)` abre a janela "Resumo de ontem"
   uma vez por aparelho (`localStorage` `forja_recap_<uid>`); sem resumo, cai no toast antigo.
 
+## Streak e escudos
+- O dia conta se `dayCountsHow(c,g)` devolve 'train' (treino), 'rest' (descanso marcado, até 2 seguidos via `game.restRun`) ou 'care'
+  (meta de água + 2 refeições). Regra aplicada em `processDay`, então vale também para os dias sem abrir o app (`rollover`).
+- `game.shields` (0–2): +1 a cada 7 dias de streak; dia que não conta gasta 1 e o streak não zera. Saves antigos: 0 (`migrate`).
+- No topo: escudos ao lado do streak (`#shields`) e dica `#streakHint` enquanto o dia ainda não conta. O HUD mostra o streak salvo
+  (não o projetado) até o dia contar.
+- Lembrete "Seu streak de N dias acaba hoje" (slot `streak`, 19h–23h, streak ≥ 3, dia sem contar) na Edge Function; com escudo,
+  a mensagem avisa que vai gastar um. Mudou a função → publicar de novo (`supabase functions deploy forja-lembretes --no-verify-jwt`).
+
 ## Grupos e feed
 - Sem placar geral. A lista oficial de grupos é `group_members` (`myGroups` no cliente; `P.groups` é só cópia). `rankGroup` = grupo aberto no ranking.
   `players.grp` guarda o primeiro grupo só para o painel do piloto. `P.group` (versão antiga, um grupo) é migrado em `loadGroups()`.

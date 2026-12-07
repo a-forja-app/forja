@@ -501,6 +501,13 @@ textarea:focus{border-color:var(--accent);outline:none}
 .hstat b{color:var(--ink);font-weight:700;font-size:13.5px}
 .hstat .ic{width:15px;height:15px;color:var(--accent)}
 .hstat small{display:none}
+.shd{display:inline-flex;gap:2px;margin-left:2px}
+.shd svg{width:15px;height:15px}
+.shd .on{color:#2F8CFF;fill:color-mix(in srgb,#2F8CFF 30%,transparent)}
+.shd .off{color:color-mix(in srgb,var(--muted) 55%,transparent)}
+.hstat.pend .ic{color:var(--muted)}
+.shint{margin:10px 0 0;font-size:12.5px;line-height:1.45}
+.shint b{color:var(--ink)}
 .sumhead{display:flex;align-items:center;gap:10px}
 .sumhead h2{flex:1}
 .sumbig{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1}
@@ -628,10 +635,11 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="between"><span class="hname" id="lvlName"></span><span class="num note" id="xpTxt"></span></div>
           <div class="xpbar"><i id="xpFill" style="width:0"></i><b id="xpToday" style="left:0;width:0"></b></div>
           <div class="hstats">
-            <span class="hstat"><span data-ic="flame"></span><b class="num" id="streak">0</b> <span id="streakLbl">dias seguidos</span></span>
+            <span class="hstat" id="streakStat"><span data-ic="flame"></span><b class="num" id="streak">0</b> <span id="streakLbl">dias seguidos</span><span class="shd" id="shields" role="img"></span></span>
             <span class="hstat"><span data-ic="bolt"></span><b class="num" id="xpDay">0</b> XP hoje</span>
             <span class="hstat">Vitalidade <b class="num" id="vitTxt"></b></span>
           </div>
+          <p class="note shint" id="streakHint" hidden></p>
         </div>
       </div>
       <div class="stage" id="stage">
@@ -1258,7 +1266,7 @@ const lastLift=(Q,n)=>{const l=Q.lifts[n];return l&&l.length?l[l.length-1]:null}
 function newPriv(p){
   const t=todayStr(), m=Object.fromEntries(MK.map(k=>[k,18]));
   const Q={v:2,profile:{nick:p.nick,goal:p.goal,target:p.target,startKg:p.kg,look:p.look,height:p.height||null,birthYear:p.age?new Date().getFullYear()-p.age:null,sex:p.look&&p.look.base||'m'},
-    game:{mass:{...m},peak:{...m},since:Object.fromEntries(MK.map(k=>[k,0])),mxp:{},vit:55,xp:0,streak:0,restRun:0,badFood:0,history:[{d:t,start:true,mass:{...m},vit:55,xp:0}]},
+    game:{mass:{...m},peak:{...m},since:Object.fromEntries(MK.map(k=>[k,0])),mxp:{},vit:55,xp:0,streak:0,restRun:0,shields:0,badFood:0,history:[{d:t,start:true,mass:{...m},vit:55,xp:0}]},
     weights:[{d:t,kg:p.kg}],lifts:{},log:[],feed:[],week:{key:weekKey(t),xp:0,train:0,water:0,prot:0,done:{}},today:null};
   Q.today=newToday(Q,t);
   Q.today.weighed=true;
@@ -1318,6 +1326,8 @@ function choicesFromToday(Q){
     protein:pgot>=pg,protRatio:pgot/pg,logged:fd.logged,foodScore:fs,kcalOk:fd.logged>=3&&Math.abs(fd.kcal-kg)<=kg*.1,
     veg:fd.veg,nosugar:fd.logged>=3&&!fd.sugar,prs,unv,weighed:t.weighed,checkin:t.checkin,validEx,missions:t.missions};
 }
+/* Em que categoria o dia conta para o streak (ou null). g = estado do jogo ANTES de fechar o dia. */
+function dayCountsHow(c,g){if(c.trained)return'train';if(c.rest&&(Number(g.restRun)||0)<2)return'rest';if(c.water&&c.logged>=2)return'care';return null}
 function emptyChoice(Q){const sv=Q.today;Q.today=newToday(Q,sv.d);const c=choicesFromToday(Q);Q.today=sv;return c}
 
 function processDay(Q,c,date,opt={}){
@@ -1348,8 +1358,13 @@ function processDay(Q,c,date,opt={}){
   if(pv>=20&&g.vit<20)ev.push(['bad','Personagem apagado. Água e um treino reacendem rápido']);
   if(pv<88&&g.vit>=88)ev.push(['gold','Em chamas! XP ×1,2']);
 
-  if(c.trained){g.streak++;g.restRun=0}
-  else if(c.rest&&g.restRun<2){g.streak++;g.restRun++}
+  /* Streak: conta treino, descanso marcado (até 2 seguidos) ou "dia cuidado" (meta de água + 2 refeições).
+     A cada 7 dias de streak ganha 1 escudo (máx. 2); dia que não conta gasta 1 escudo e o streak não zera. */
+  g.shields=clamp(Number(g.shields)||0,0,2); g.restRun=Number(g.restRun)||0;
+  const how=dayCountsHow(c,g);
+  if(how){g.streak++;g.restRun=how==='rest'?g.restRun+1:how==='care'&&c.rest?g.restRun:0;
+    if(g.streak%7===0&&g.shields<2){g.shields++;ev.push(['gold',`Escudo de streak ganho! Você tem ${g.shields} de 2`])}}
+  else if(g.streak>0&&g.shields>0){g.shields--;g.restRun=0;ev.push(['',`Escudo usado: streak de ${g.streak} dia${g.streak>1?'s':''} protegido (sobra${g.shields===1?'':'m'} ${g.shields})`])}
   else{if(g.streak>=3)ev.push(['bad',`Streak de ${g.streak} dias perdido`]);g.streak=0;g.restRun=0}
 
   let xp=0;
@@ -2067,7 +2082,14 @@ function live(){
   $('xpTxt').textContent=`${li.into} / ${li.need} XP`;
   $('xpFill').style.width=(li.lvl===base.lvl?base.into/li.need*100:0)+'%';
   const st=li.lvl===base.lvl?base.into/li.need*100:0; $('xpToday').style.left=st+'%'; $('xpToday').style.width=Math.max(0,li.into/li.need*100-st)+'%';
-  $('streak').textContent=G.streak; $('streakLbl').textContent=G.streak===1?'dia seguido':'dias seguidos'; $('xpDay').textContent=sim?'—':'+'+pv.xp;
+  {const cG=sim?S.game:P.game, cnt=sim?true:!!dayCountsHow(pv.c,cG), st=sim||cnt?G.streak:cG.streak, sh=sim||cnt?(G.shields||0):(cG.shields||0);
+   $('streak').textContent=st; $('streakLbl').textContent=st===1?'dia seguido':'dias seguidos';
+   const shp='M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z';
+   $('shields').innerHTML=[0,1].map(i=>`<svg viewBox="0 0 24 24" class="${i<sh?'on':'off'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="${shp}"/></svg>`).join('');
+   $('shields').setAttribute('aria-label',`${sh} de 2 escudos de streak`);
+   $('streakStat').classList.toggle('pend',!cnt); $('streakStat').title=cnt?'Hoje já conta para o streak':'Hoje ainda não conta para o streak';
+   const hint=$('streakHint'); hint.hidden=sim||cnt||cG.streak<1;
+   if(!hint.hidden)hint.innerHTML=`Para o streak contar hoje: <b>treine</b>, marque <b>descanso</b>${(Number(cG.restRun)||0)>=2?' (já foram 2 seguidos)':''} ou bata a <b>água + 2 refeições</b>.${cG.shields>0?` Se não der, 1 escudo protege o streak.`:''}`} $('xpDay').textContent=sim?'—':'+'+pv.xp;
   // Palco
   const Q=stateNow(), H=Q.game.history;
   let sn; if(viewIdx!==null&&H[viewIdx])sn=H[viewIdx]; else sn={mass:G.mass,vit:G.vit};
@@ -3014,7 +3036,7 @@ function tutSlides(){
   return[
     {t:'Seu personagem é você',x:'Cada treino registrado faz crescer os músculos trabalhados (são 14, do peito à panturrilha). Ficar mais de 9 dias sem treinar um músculo faz ele perder massa aos poucos.',a:fig(18,70)+'<span class="big">→</span>'+fig(70,90)},
     {t:'Água e comida mudam o humor',x:'A vitalidade responde na hora: beba sua meta de água, bata a proteína e escolha bem as refeições para o personagem ficar disposto. Se descuidar, ele fica cansado e apagado.',a:fig(45,15)+'<span class="big">→</span>'+fig(45,95)},
-    {t:'XP, missões e streak',x:'Tudo que você registra vale XP e sobe seu nível. Todo dia aparecem 3 missões, e toda semana, desafios. Treinar em dias seguidos aumenta o streak e multiplica seu XP.',a:'<span class="big" style="font-size:64px">+125 XP</span>'},
+    {t:'XP, missões e streak',x:'Tudo que você registra vale XP e sobe seu nível. Todo dia aparecem 3 missões, e toda semana, desafios. O streak conta os dias seguidos em que você treina, marca descanso (até 2 seguidos) ou faz um dia cuidado (meta de água + 2 refeições). A cada 7 dias você ganha um escudo (até 2): ele salva o streak num dia que não contou. Streak alto multiplica seu XP.',a:'<span class="big" style="font-size:64px">+125 XP</span>'},
     {t:'Treine com os amigos',x:'Crie um grupo no Perfil (toque no seu avatar) e mande o convite. Vocês disputam o ranking da semana, fazem check-in com foto e reagem aos treinos uns dos outros.',a:fig(40,80)+fig(60,90)+fig(30,75)}
   ];
 }
@@ -3316,7 +3338,7 @@ function migrateMuscles(g){
 }
 function migrate(d){
   const Q=structuredClone(d);
-  migrateMuscles(Q.game);
+  migrateMuscles(Q.game); Q.game.shields=clamp(Number(Q.game.shields)||0,0,2);
   Q.profile.look=sanitizeLook(Q.profile.look); Q.lifts=Q.lifts||{}; Q.feed=Q.feed||[]; Q.log=Q.log||[]; Q.weights=Q.weights||[];
   Q.reacts=Array.isArray(Q.reacts)?Q.reacts:[];
   Q.routines=Array.isArray(Q.routines)?Q.routines.filter(r=>r&&r.id&&Array.isArray(r.ex)):[]; Q.routineDel=Array.isArray(Q.routineDel)?Q.routineDel:[];
