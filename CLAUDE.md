@@ -32,6 +32,10 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - 14 grupos (`MUSC`, chaves em `MK`); `game.mass/peak/since` por músculo e `game.mxp` (XP por músculo, nível via `mlevel`).
   Saves antigos com 4 regiões (`arms/torso/legs/core`) são convertidos por `migrateMuscles()`; `sanitizeMass()` aceita os dois formatos
   (fichas públicas antigas de outros jogadores).
+- Treinos salvos: `P.routines=[{id,nome,ex:[nomes],upd}]` (cartão "Meus treinos" no topo da aba Treinos; editor `#rtModal`, `openRoutine`/`saveRoutine`,
+  `applyRoutine` preenche com `lastLift`). Exclusões em `P.routineDel`; `mergeStates` junta por id e vence o `upd` maior. `TPL` aparece como sugestão.
+- Só conta XP o exercício com ✓: `exDone(e)` = `exValid(e)` e `e.done!==false` (linhas antigas sem `done` contam). Novas linhas entram com `done:false`;
+  `−/+` muda 2,5 kg (ou 1 repetição nos de peso do corpo); "Fiz tudo igual" (`#exAll`) marca todas.
 - Biblioteca `EXLIB` (~135 exercícios, "Nome|principais|secundários|bw"); `exValid()` aceita peso do corpo só com repetições.
 - `charSVG(m,v,lk,{view:'f'|'b',sel,pulse})` desenha frente/costas; áreas tocáveis `.mhit[data-m]` abrem a janela do músculo.
 - Números no desenho (`.mbadge`) e nos botões são a localização fixa de cada músculo (`MNUM`, 1–14, ordem de `MUSC`), não o nível; o nível aparece como "nv N".
