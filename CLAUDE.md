@@ -60,6 +60,11 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   campo `g` força `look.base`; desenho próprio, sem copiar séries). Cabeça `spHead`, rosto `faceBase`/`faceTop`, costas `backExtras`. `look.skin` vira índice da pelagem
   (`furs`: c/l/m/p1/p2/pat). Partes de pele passam `pz(...)` como `inner` de `part()` (marcas recortadas). Cauda `tailSVG`, orelhas `earSVG`,
   calçados `shoeSVG` (`look.shoe`/`look.shc`). Novo animal = nova entrada em `SPECIES` (+ `SPS`).
+- Tigre (arte pronta, não desenhada por código): `TIGER_T` (frente magra, arte original), `TIGER_M` (frente forte), `TIGER_TB`/`TIGER_B` (costas magra/forte,
+  mesmos pontos). `tgMorph()` faz cada músculo crescer sozinho (`tgGrow`: massa 18 = magro, 85 = forte) usando a grade `TGW` (peso de cada músculo por ponto +
+  deslocamento magro↔forte da frente). Costas: interpola ponto a ponto. Frente: entorta as duas artes até o meio e mostra a forte por máscara por músculo.
+  Rosto: `TIGER_FACE` (sad/neutral/happy) por cima da cabeça; o próprio personagem usa `myMood()` (sem água nem comida hoje = triste, um pouco = neutro,
+  água + refeições = feliz); fichas de outros usam a vitalidade (`tgMoodV`). Cores por pelagem/short: `tgmColors(FU,BOT,ART)`.
 - Feminino (`F`): ombros/cintura menores, quadril maior, braços mais finos, busto, cílios e boca rosada.
 - Prévia fixa (`.lookprev`, `drawPrev`) no Perfil e na criação (celular) enquanto monta o visual.
 - `P.lookV<2` mostra o convite "Novos personagens" (Hoje e Perfil) até a pessoa tocar em "Pronto, é esse".
