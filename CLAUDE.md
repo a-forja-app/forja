@@ -64,7 +64,7 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `TGX`: etiqueta de cada camada (`tg`: o pelo, c pelo claro, k linha escura, h tênis, w meia, s short), remendos das listras (`st`), máscara da cabeça (`hm`),
   cauda (`tail`/`tidx`), roupas desenhadas sobre a arte (`cl.f` no espaço da frente forte, `cl.b` no das costas forte) e a grade costas forte→magra (`bt`).
   `tgPal(lk,...)` monta as cores; `tgCols` recolore por etiqueta; `tgFem(x,y)` afina ombros/cintura e alarga quadril (feminino; também busto em `tgChar`).
-- `tgChar`: corpo + pescoço (`tgNeck`, no lugar da juba do tigre) + pés descalços/chinelo (`tgFeet`) + roupas (`TOPS`/`BOTTOMS`, seguem o crescimento)
+- `tgChar`: corpo + pescoço (`tgNeck`, no lugar da juba do tigre) + pés descalços/chinelo (`tgFeet`, desenhados POR BAIXO do corpo com a largura do tornozelo da arte; a arte é cortada em y 1600 e tênis/meia somem pela máscara `hide:'hw'`) + roupas (`TOPS`/`BOTTOMS`, seguem o crescimento)
   + acessórios + cauda da espécie (`tgTail`; tigre/gata/touro usam a cauda da arte) + cabeça (`tgHead`) + acessórios da cabeça (`tgHeadAcc`, pelas âncoras
   `a={cx,top,fy,hw,eyes,er,ears}` que cada cabeça devolve). Tigre e gata usam a cabeça da arte e `TIGER_FACE` (sad/neutral/happy); as outras cabeças
   (`tgHead`: touro, tubarão-martelo, jacaré, coelha, gaviã, humano com `hHair`) são desenhadas no mesmo estilo, com olhos `hEyes` e boca `hMouth` por humor.
