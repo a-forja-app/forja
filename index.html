@@ -16,29 +16,29 @@
 <meta name="apple-mobile-web-app-title" content="Forja">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,600..900;1,100..125,600..900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,600..900;1,100..125,600..900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
 <style>
 /* Layout: app fitness clean. Topo com nível e streak; palco do personagem + condição à esquerda; abas à direita. No celular as abas viram barra inferior e o palco aparece só em Hoje. */
 :root{
-  --bg:#F4F4F6; --surface:#FFFFFF; --surface2:#F1F1F4; --line:#E7E7EC;
-  --ink:#111114; --on-ink:#FFFFFF; --muted:#7A7A85;
-  --accent:#FF5A1F; --accent-soft:#FFE6DB; --on-accent:#FFFFFF;
-  --water:#1E86FF; --protein:#8B5CF6; --good:#16A34A; --bad:#E5484D; --gold:#F5A524;
+  --bg:#F6F5F3; --surface:#FFFFFF; --surface2:#F3F2F0; --line:#ECEAE6;
+  --ink:#17171A; --on-ink:#FFFFFF; --muted:#80808A;
+  --accent:#F2672E; --accent-soft:#FDEBE2; --on-accent:#FFFFFF;
+  --water:#3B8EF0; --protein:#8B6CF0; --good:#2FB36A; --bad:#E5575B; --gold:#F5A524;
   --stage-cool-a:#F1F1F4; --stage-cool-b:#E6E6EB; --stage-warm-a:#FFF5EF; --stage-warm-b:#FFE3D3; --stage-plat:#0E101510;
-  --shadow:0 1px 2px #0000000a,0 10px 30px #0000000a;
-  --display:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --brand:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --shadow:0 1px 2px #00000008,0 8px 24px #0000000a; --cardline:#EFEDEA;
+  --display:"Plus Jakarta Sans","Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --brand:"Archivo","Arial Narrow",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#09090B; --surface:#141417; --surface2:#1D1D21; --line:#26262B; --ink:#F4F4F6; --on-ink:#09090B; --muted:#8D8D97;
-  --accent:#FF6A33; --accent-soft:#33190F; --water:#4A9DFF; --protein:#A37BFF; --good:#34C66B; --bad:#FF6369; --gold:#FFB534;
+  --bg:#0F0F12; --surface:#17171B; --surface2:#202025; --line:#2A2A30; --ink:#F2F2F4; --on-ink:#0F0F12; --muted:#8E8E98;
+  --accent:#F47A45; --accent-soft:#33190F; --water:#5A9FF2; --protein:#A58AF5; --good:#3DBF74; --bad:#F06A6E; --gold:#F5B84A;
   --stage-cool-a:#18181C; --stage-cool-b:#111114; --stage-warm-a:#21150F; --stage-warm-b:#3A1C10; --stage-plat:#FFFFFF0E;
-  --shadow:none; color-scheme:dark}}
+  --shadow:none; --cardline:#26262C; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#09090B; --surface:#141417; --surface2:#1D1D21; --line:#26262B; --ink:#F4F4F6; --on-ink:#09090B; --muted:#8D8D97;
-  --accent:#FF6A33; --accent-soft:#33190F; --water:#4A9DFF; --protein:#A37BFF; --good:#34C66B; --bad:#FF6369; --gold:#FFB534;
+  --bg:#0F0F12; --surface:#17171B; --surface2:#202025; --line:#2A2A30; --ink:#F2F2F4; --on-ink:#0F0F12; --muted:#8E8E98;
+  --accent:#F47A45; --accent-soft:#33190F; --water:#5A9FF2; --protein:#A58AF5; --good:#3DBF74; --bad:#F06A6E; --gold:#F5B84A;
   --stage-cool-a:#18181C; --stage-cool-b:#111114; --stage-warm-a:#21150F; --stage-warm-b:#3A1C10; --stage-plat:#FFFFFF0E;
-  --shadow:none; color-scheme:dark}
+  --shadow:none; --cardline:#26262C; color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation;overscroll-behavior:none}
 body{overscroll-behavior:none}
@@ -50,7 +50,7 @@ img{max-width:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;
   margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-h1,h2,h3,.d{font-family:var(--display);font-weight:700;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,h3,.d{font-family:var(--display);font-weight:650;margin:0;letter-spacing:-.02em;text-wrap:balance}
 h2{font-size:17px}
 .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .num{font-variant-numeric:tabular-nums}
@@ -130,7 +130,7 @@ h2{font-size:17px}
 .simbar{background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:10px 12px 10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;font-size:14px}
 
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
-.card{background:var(--surface);border:0;border-radius:22px;padding:20px;min-width:0;box-shadow:var(--shadow)}
+.card{background:var(--surface);border:1px solid var(--cardline);border-radius:22px;padding:20px;min-width:0;box-shadow:var(--shadow)}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .ch{display:flex;align-items:center;gap:12px}
 .ch h2{flex:1;min-width:0}
@@ -147,7 +147,7 @@ h2{font-size:17px}
 .stage svg.char{position:relative;display:block;width:100%;max-width:360px;height:auto;margin:0 auto;aspect-ratio:300/450}
 .stage .plat{fill:var(--stage-plat)}
 .tag{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2;flex-wrap:wrap}
-.pill{font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--surface);color:var(--ink);border:1px solid var(--cardline)}
 .pill.tier{background:var(--ink);color:var(--on-ink)}
 .viewing{position:absolute;right:14px;top:14px;z-index:2}
 .toasts{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:70;width:min(520px,calc(100% - 32px));pointer-events:none}
@@ -176,7 +176,7 @@ h2{font-size:17px}
 .mhit.msel{fill:color-mix(in srgb,var(--accent) 38%,transparent);stroke:var(--accent);stroke-width:3}
 .mhit.mpulse{fill:color-mix(in srgb,#FFD34D 55%,transparent);stroke:#F5A524;stroke-width:3}
 .stagebtns{position:absolute;right:14px;top:14px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.stagebtns .btn{background:var(--surface);box-shadow:var(--shadow)}
+.stagebtns .btn{background:var(--surface);border-color:var(--cardline)}
 .stagebtns #mapBtn[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
 .stage .viewing{top:96px}
 .mzones path{fill:var(--accent);stroke:#fff;stroke-width:1.5;stroke-dasharray:4 3;stroke-opacity:.7}
@@ -201,13 +201,13 @@ h2{font-size:17px}
 .divider{height:1px;background:var(--line);margin:2px 0}
 
 /* Abas */
-.tabs{display:flex;gap:4px;background:var(--surface);border-radius:16px;padding:5px;box-shadow:var(--shadow)}
-.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:600;font-size:14px;color:var(--muted);background:none;border:0;border-radius:11px;padding:10px 8px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.tabs{display:flex;gap:4px;background:var(--surface);border-radius:16px;padding:5px;border:1px solid var(--cardline)}
+.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:500;font-size:14px;color:var(--muted);background:none;border:0;border-radius:11px;padding:10px 8px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .tabs button .ic{width:18px;height:18px}
 .tabs button[aria-selected="true"]{background:var(--surface2);color:var(--accent)}
 
 /* Controles */
-.btn,.chip{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:99px;padding:9px 16px;cursor:pointer;transition:background .15s,transform .1s,border-color .15s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn,.chip{font:inherit;font-size:14px;font-weight:550;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:99px;padding:9px 16px;cursor:pointer;transition:background .15s,transform .1s,border-color .15s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .btn:hover,.chip:hover{border-color:var(--line);background:color-mix(in srgb,var(--ink) 7%,var(--surface2))}
 .btn:active,.chip:active{transform:scale(.97)}
 .btn.sm{font-size:13px;padding:7px 12px}
@@ -217,13 +217,14 @@ h2{font-size:17px}
 .btn.water:hover{background:color-mix(in srgb,var(--water) 85%,#000)}
 .btn.danger{color:var(--bad)}
 .btn.ghost{background:none;border-color:var(--line)}
+.btn.primary,.btn.wide.primary{font-weight:600}
 .chip .dot{width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent));opacity:.4}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
 .chip[aria-pressed="true"] .dot{opacity:1}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg>button{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:99px;padding:8px 14px;cursor:pointer;transition:background .15s}
+.seg>button{font:inherit;font-size:13.5px;font-weight:550;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;transition:background .15s}
 .seg>button:hover{border-color:var(--line)}
-.seg>button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.seg>button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .segc{display:flex;background:var(--surface2);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
 .segc>button{flex:1;font:inherit;font-size:13px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:9px;padding:7px 10px;cursor:pointer;white-space:nowrap}
 .segc>button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
@@ -316,7 +317,7 @@ input[type=number],input[inputmode=decimal]{width:80px}
 .missions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .missions li{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
 .missions li:first-child{border-top:0}
-.missions .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;transition:all .2s}
+.missions .ck{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--muted) 45%,transparent);display:grid;place-items:center;transition:all .2s}
 .missions li.ok .ck{background:var(--good);border-color:var(--good)}
 .missions li.ok .ck::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .missions li.ok span.t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
@@ -497,8 +498,8 @@ textarea:focus{border-color:var(--accent);outline:none}
 .hero .xpbox{flex:1;min-width:0}
 .hname{font-weight:700;font-size:16px;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hstats{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.hstat{display:flex;align-items:center;gap:6px;background:var(--surface2);border-radius:99px;padding:6px 11px;font-size:12.5px;color:var(--muted)}
-.hstat b{color:var(--ink);font-weight:700;font-size:13.5px}
+.hstat{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12.5px;color:var(--muted)}
+.hstat b{color:var(--ink);font-weight:650;font-size:13.5px}
 .hstat .ic{width:15px;height:15px;color:var(--accent)}
 .hstat small{display:none}
 .shd{display:inline-flex;gap:2px;margin-left:2px}
@@ -539,7 +540,7 @@ textarea:focus{border-color:var(--accent);outline:none}
   .grid,.onb{grid-template-columns:minmax(0,1fr)}
   #gameView:not([data-tab="hoje"]) .leftcol{display:none}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:0;gap:0;
-    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:0;border-top:1px solid var(--line);
     padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
   .tabs button{flex-direction:column;gap:3px;font-size:11px;padding:7px 4px}
   .tabs button .ic{width:22px;height:22px}
@@ -1132,9 +1133,9 @@ const HAIRS=[['curto','Curto'],['raspado','Raspado'],['coque','Coque'],['longo',
 const BASES=[['m','Masculino'],['f','Feminino']];
 /* Personagens: humano ou animais (desenho próprio da Forja). furs = 4 pelagens: c cor, l claro (focinho/peito), m marcas, p1/p2 manchas */
 const SPECIES={
-  tigre:{n:'Tigre',g:'m',head:'cat',ear:'round',tail:'long',nose:'#B85A4E',furs:[
-    {c:'#F28C28',l:'#FFF3E2',m:'#2a1a12',pat:'listras'},{c:'#ECE6DC',l:'#FFFFFF',m:'#2a2230',pat:'listras'},
-    {c:'#C8702E',l:'#F8E6D0',m:'#22130b',pat:'listras'},{c:'#E3A73C',l:'#FFF5DE',m:'#3a2412',pat:'listras'}]},
+  tigre:{n:'Tigre',g:'m',head:'tiger',ear:'tiger',tail:'long',nose:'#E08A80',furs:[
+    {c:'#F2862E',l:'#FFF8EF',ch:'#F9CDA9',m:'#2a1a12',pat:'listras'},{c:'#ECE6DC',l:'#FFFFFF',ch:'#F3ECE8',m:'#2a2230',pat:'listras'},
+    {c:'#C8702E',l:'#FBEFE2',ch:'#EEC09C',m:'#22130b',pat:'listras'},{c:'#E3A73C',l:'#FFF8EA',ch:'#F8DDAE',m:'#3a2412',pat:'listras'}]},
   touro:{n:'Touro',g:'m',head:'bull',ear:'bull',tail:'tuft',my:40,furs:[
     {c:'#8A5232',l:'#D9B08C',m:'#3E2416',pat:''},{c:'#3F3539',l:'#A8949A',m:'#1E1719',pat:''},
     {c:'#B8763E',l:'#EBCBA6',m:'#5A3418',pat:''},{c:'#8E8682',l:'#D8D0CC',m:'#3E3836',pat:''}]},
@@ -1460,7 +1461,7 @@ const f1=x=>Math.round(x*10)/10;
 /* peça com contorno grosso + sombra chapada recortada dentro dela */
 function part(id,d,fill,shadeD,shadeFill,sw,inner){
   return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/>`+(inner?`<g clip-path="url(#${id})">${inner}</g>`:'')+
-    (shadeD?`<path d="${shadeD}" fill="${shadeFill}" clip-path="url(#${id})"/>`:'')+
+    (shadeD?`<path d="${shadeD}" fill="${shadeFill}" opacity=".5" clip-path="url(#${id})"/>`:'')+
     `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${sw||4.5}" stroke-linejoin="round"/>`;
 }
 const ln=(d,w,op,col)=>`<path d="${d}" fill="none" stroke="${col||INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${op!=null?` opacity="${f1(clamp(op,0,1))}"`:''}/>`;
@@ -1512,6 +1513,10 @@ function earSVG(sp,fu,cx,hy,back){
   if(e==='none')return'';
   if(e==='crest'){for(let i=0;i<3;i++)o+=`<path d="M${cx-10+i*9},${hy-48} Q${cx-6+i*12},${hy-72} ${cx+6+i*13},${hy-78} Q${cx+4+i*10},${hy-60} ${cx+6+i*9},${hy-46} Z" fill="${fu.m}" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`;return o}
   for(const sd of[-1,1]){
+    if(e==='tiger'){const b1=[cx+sd*16,hy-50],tip=[cx+sd*42,hy-80],b2=[cx+sd*48,hy-34];
+      o+=`<path d="M${b1[0]},${b1[1]} C${cx+sd*22},${hy-70} ${cx+sd*32},${hy-82} ${tip[0]},${tip[1]} C${cx+sd*50},${hy-76} ${cx+sd*54},${hy-54} ${b2[0]},${b2[1]} Z" fill="${back?shade(fu.c,-.35):fu.c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
+      if(!back)o+=`<path d="M${cx+sd*24},${hy-52} C${cx+sd*28},${hy-66} ${cx+sd*34},${hy-73} ${cx+sd*40},${hy-73} C${cx+sd*45},${hy-64} ${cx+sd*46},${hy-52} ${cx+sd*43},${hy-42} Z" fill="${fu.l}"/>`;
+      continue}
     if(e==='round'){const ex=cx+sd*31,ey=hy-44;
       o+=`<circle cx="${ex}" cy="${ey}" r="15" fill="${back?fu.m:fu.c}" stroke="${INK}" stroke-width="4"/>`+(back?`<circle cx="${ex}" cy="${ey+1}" r="5.5" fill="${fu.l}"/>`:`<circle cx="${ex}" cy="${ey+2}" r="8" fill="${fu.l}"/>`)}
     else if(e==='point'){const tip=[cx+sd*40,hy-82],a=[cx+sd*14,hy-50],b=[cx+sd*46,hy-34];
@@ -1532,7 +1537,22 @@ function spHead(sp,fu,cx,hy,back){
   else if(h==='croc')d=`M${cx-40},${hy-24} C${cx-46},${hy+8} ${cx-42},${hy+34} ${cx-32},${hy+44} L${cx+32},${hy+44} C${cx+42},${hy+34} ${cx+46},${hy+8} ${cx+40},${hy-24} C${cx+30},${hy-48} ${cx-30},${hy-48} ${cx-40},${hy-24} Z`;
   else if(h==='round'||h==='bird')d=`M${cx-40},${hy-24} C${cx-46},${hy+14} ${cx-30},${hy+46} ${cx},${hy+48} C${cx+30},${hy+46} ${cx+46},${hy+14} ${cx+40},${hy-24} C${cx+32},${hy-58} ${cx-32},${hy-58} ${cx-40},${hy-24} Z`;
   else d=`M${cx-40},${hy-30} C${cx-46},${hy-8} ${cx-50},${hy+10} ${cx-52},${hy+20} L${cx-43},${hy+24} L${cx-49},${hy+33} C${cx-32},${hy+50} ${cx+32},${hy+50} ${cx+49},${hy+33} L${cx+43},${hy+24} L${cx+52},${hy+20} C${cx+50},${hy+10} ${cx+46},${hy-8} ${cx+40},${hy-30} C${cx+32},${hy-62} ${cx-32},${hy-62} ${cx-40},${hy-30} Z`;
-  if(h==='cat'){const big=fu.pat==='listras';
+  if(h==='tiger'){
+    d=`M${cx-40},${hy-36} C${cx-30},${hy-64} ${cx+30},${hy-64} ${cx+40},${hy-36} C${cx+47},${hy-22} ${cx+49},${hy-6} ${cx+48},${hy+6} L${cx+60},${hy+12} L${cx+51},${hy+20} L${cx+60},${hy+30} L${cx+48},${hy+34} L${cx+53},${hy+45} C${cx+36},${hy+60} ${cx+18},${hy+64} ${cx},${hy+64} C${cx-18},${hy+64} ${cx-36},${hy+60} ${cx-53},${hy+45} L${cx-48},${hy+34} L${cx-60},${hy+30} L${cx-51},${hy+20} L${cx-60},${hy+12} L${cx-48},${hy+6} C${cx-49},${hy-6} ${cx-47},${hy-22} ${cx-40},${hy-36} Z`;
+    const W=fu.l, M=fu.m;
+    if(back){pat=`<path d="M${cx-64},${hy+2} C${cx-48},${hy+4} ${cx-40},${hy+20} ${cx-34},${hy+66} L${cx-70},${hy+66}Z M${cx+64},${hy+2} C${cx+48},${hy+4} ${cx+40},${hy+20} ${cx+34},${hy+66} L${cx+70},${hy+66}Z" fill="${W}"/>`;
+      for(const dx of[-16,0,16])pat+=`<path d="M${cx+dx-6},${hy-62} L${cx+dx+6},${hy-62} L${cx+dx},${hy-(dx?30:22)} Z" fill="${M}"/>`;
+      for(const sd of[-1,1])for(const yy of[hy-28,hy-10,hy+8])pat+=`<path d="M${cx+sd*52},${yy-6} Q${cx+sd*36},${yy-1} ${cx+sd*22},${yy+3} Q${cx+sd*36},${yy+3} ${cx+sd*52},${yy+6}Z" fill="${M}"/>`;
+}
+    else{
+      // máscara branca: bochechas, focinho e queixo; manchinhas brancas sobre os olhos
+      pat=`<path d="M${cx-66},${hy+14} C${cx-50},${hy+12} ${cx-34},${hy+14} ${cx-24},${hy+20} C${cx-16},${hy+24} ${cx-8},${hy+22} ${cx},${hy+22} C${cx+8},${hy+22} ${cx+16},${hy+24} ${cx+24},${hy+20} C${cx+34},${hy+14} ${cx+50},${hy+12} ${cx+66},${hy+14} L${cx+66},${hy+70} L${cx-66},${hy+70} Z" fill="${W}"/>`;
+      for(const sd of[-1,1])pat+=`<ellipse cx="${cx+sd*23}" cy="${hy-16}" rx="9" ry="5" fill="${W}" opacity=".9" transform="rotate(${sd*-14} ${cx+sd*23} ${hy-16})"/>`;
+      for(const dx of[-15,0,15])pat+=`<path d="M${cx+dx-(dx?5:6)},${hy-62} L${cx+dx+(dx?5:6)},${hy-62} L${cx+dx+(dx?-dx*.12:0)},${hy-(dx?36:26)} Z" fill="${M}"/>`;
+      for(const sd of[-1,1]){for(const[yy,len]of[[hy-26,22],[hy-12,18]])pat+=`<path d="M${cx+sd*52},${yy-5} Q${cx+sd*(52-len*.6)},${yy-1} ${cx+sd*(52-len)},${yy+3} Q${cx+sd*(52-len*.6)},${yy+2} ${cx+sd*52},${yy+5}Z" fill="${M}"/>`;
+        pat+=`<path d="M${cx+sd*60},${hy+16} Q${cx+sd*48},${hy+20} ${cx+sd*40},${hy+26} Q${cx+sd*50},${hy+24} ${cx+sd*60},${hy+24}Z" fill="${M}" opacity=".8"/>`}
+    }}
+  else if(h==='cat'){const big=fu.pat==='listras';
     if(fu.pat==='malhado')pat=`<path d="M${cx-60},${hy-70} L${cx-8},${hy-70} C${cx-4},${hy-40} ${cx-18},${hy-18} ${cx-34},${hy-8} C${cx-48},${hy} ${cx-60},${hy-10} ${cx-60},${hy-30}Z" fill="${fu.p2}"/><path d="M${cx+60},${hy-70} L${cx+14},${hy-70} C${cx+14},${hy-46} ${cx+26},${hy-30} ${cx+44},${hy-26} C${cx+54},${hy-24} ${cx+60},${hy-30} ${cx+60},${hy-40}Z" fill="${fu.p1}"/>`;
     else if(fu.m){const bw=big?6.5:4;for(const dx of[-14,0,14])pat+=`<path d="M${cx+dx-bw},${hy-62} L${cx+dx+bw},${hy-62} L${cx+dx},${hy-(dx?36:28)} Z" fill="${fu.m}"/>`;
       for(const sd of[-1,1])for(const yy of(back?[hy-22,hy-4,hy+14]:big?[hy+2,hy+18]:[hy+10]))pat+=`<path d="M${cx+sd*58},${yy-6} Q${cx+sd*44},${yy-1} ${cx+sd*30},${yy+2} Q${cx+sd*44},${yy+3} ${cx+sd*58},${yy+6}Z" fill="${fu.m}"/>`}}
@@ -1543,7 +1563,11 @@ function spHead(sp,fu,cx,hy,back){
 /* Focinho/bico (antes dos olhos) e detalhes do rosto (depois da boca) */
 function faceBase(sp,fu,cx,hy){
   const h=sp.head;let o='';
-  if(h==='cat'||sp.ear==='long'){const k=h==='cat'?1:.78;
+  if(h==='tiger'){
+    for(const sd of[-1,1])o+=`<path d="M${cx},${hy+24} C${cx+sd*6},${hy+18} ${cx+sd*20},${hy+18} ${cx+sd*22},${hy+28} C${cx+sd*23},${hy+38} ${cx+sd*10},${hy+40} ${cx},${hy+35} Z" fill="${fu.l}" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" opacity=".98"/>`;
+    o+=`<path d="M${cx-10},${hy+12} C${cx-4},${hy+9} ${cx+4},${hy+9} ${cx+10},${hy+12} C${cx+10},${hy+18} ${cx+4},${hy+23} ${cx},${hy+24} C${cx-4},${hy+23} ${cx-10},${hy+18} ${cx-10},${hy+12} Z" fill="${sp.nose}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;
+    o+=`<ellipse cx="${cx-3}" cy="${hy+13.5}" rx="3" ry="1.6" fill="#fff" opacity=".55"/>`}
+  else if(h==='cat'||sp.ear==='long'){const k=h==='cat'?1:.78;
     for(const sd of[-1,1])o+=`<ellipse cx="${f1(cx+sd*10*k)}" cy="${hy+26}" rx="${f1(14*k)}" ry="${f1(10.5*k)}" fill="${fu.l}" stroke="${INK}" stroke-width="3"/>`;
     o+=`<ellipse cx="${cx}" cy="${hy+22}" rx="${f1(16*k)}" ry="6" fill="${fu.l}"/>`+`<path d="M${f1(cx-8*k)},${hy+14} L${f1(cx+8*k)},${hy+14} Q${f1(cx+8*k)},${hy+19} ${cx},${hy+23} Q${f1(cx-8*k)},${hy+19} ${f1(cx-8*k)},${hy+14} Z" fill="${sp.nose||'#EE7F96'}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`}
   else if(h==='bull'){o+=`<path d="${rrP(cx-29,hy+12,cx+29,hy+52,18)}" fill="${fu.l}" stroke="${INK}" stroke-width="3.5"/>`;for(const sd of[-1,1])o+=`<ellipse cx="${cx+sd*11}" cy="${hy+24}" rx="4.6" ry="3.6" fill="${INK}" opacity=".8"/>`}
@@ -1558,6 +1582,7 @@ function faceTop(sp,fu,cx,hy,V,my,u){
   const h=sp.head;let o='';
   const wh=k=>{let w='';for(const sd of[-1,1])w+=ln(`M${cx+sd*20*k},${hy+24} l${sd*22*k},-4 M${cx+sd*20*k},${hy+29} l${sd*23*k},2`,2.2,.75);return w};
   if(h==='cat')o+=wh(1);
+  else if(h==='tiger')for(const sd of[-1,1])for(const[dx,dy]of[[9,28],[14,31],[12,25]])o+=`<circle cx="${cx+sd*dx}" cy="${hy+dy}" r="1.2" fill="${INK}" opacity=".55"/>`;
   else if(sp.ear==='long'){if(V<.7)o+=`<rect x="${cx-5.5}" y="${my+1.5}" width="11" height="9" rx="2" fill="#fff" stroke="${INK}" stroke-width="2.4"/>`+ln(`M${cx},${my+2} L${cx},${my+10}`,1.8,.7);o+=wh(.82)}
   else if(h==='shark'){const hp=V>=.45,w=hp?25:20,d=hp?`M${cx-w},${my-6} Q${cx},${my+18} ${cx+w},${my-6} Q${cx},${my+3} ${cx-w},${my-6} Z`:`M${cx-w},${my+2} Q${cx},${my+(V<.25?-4:8)} ${cx+w},${my+2} Q${cx},${my+(V<.25?-10:-1)} ${cx-w},${my+2} Z`;
     let zz=`M${cx-w-2},${my-12}`;for(let x=cx-w;x<=cx+w;x+=6)zz+=` L${x},${my+(hp?6:4)} L${x+3},${my-9}`;zz+=` L${cx+w+2},${my-12} Z`;
@@ -1654,8 +1679,25 @@ function charSVG(m0,v,lk,opt){
   const tD=`M${f1(cx-sw)},${shY+8} C${f1(cx-sw-2)},${shY-8} ${f1(cx-sw+14)},${shY-14} ${f1(cx-sw+26)},${shY-14} L${f1(cx+sw-26)},${shY-14} C${f1(cx+sw-14)},${shY-14} ${f1(cx+sw+2)},${shY-8} ${f1(cx+sw)},${shY+8} C${f1(cx+sw-4)},${shY+52} ${f1(cx+ww+8)},226 ${f1(cx+ww+2)},258 L${f1(cx-ww-2)},258 C${f1(cx-ww-8)},226 ${f1(cx-sw+4)},${shY+52} ${f1(cx-sw)},${shY+8} Z`;
   const tShade=`M${f1(cx+sw*.28)},${shY-30} Q${f1(cx+sw*.5)},215 ${f1(cx+ww*.25)},270 L300,270 L300,${shY-30} Z`;
   const lc=bare?INK:shade(tank,-.45);   // cor das linhas de definição
-  s+=part(u+'tr',tD,bare?skin:tank,tShade,bare?skinS:tankS,undefined,bare&&FU?(back?'':`<ellipse cx="${cx}" cy="${shY+74}" rx="${f1(sw*.46)}" ry="66" fill="${FU.l}"/>`)+pz('tr',cx-sw,shY-14,cx+sw,258):'');
-  if(back){
+  s+=part(u+'tr',tD,bare?skin:tank,tShade,bare?skinS:tankS,undefined,bare&&FU?pz('tr',cx-sw,shY-14,cx+sw,258)+(back?'':`<path d="M${f1(cx-sw*.66)},${shY-14} C${f1(cx-sw*.7)},${shY+40} ${f1(cx-ww*.95)},206 ${f1(cx-ww*.72)},260 L${f1(cx+ww*.72)},260 C${f1(cx+ww*.95)},206 ${f1(cx+sw*.7)},${shY+40} ${f1(cx+sw*.66)},${shY-14} Z" fill="${FU.ch||FU.l}"/>`):'');
+  if(back&&bare){
+    const bS=shade(skin,-.18), bH=shade(skin,.3);
+    s+=`<path d="M${cx},${f1(shY-16)} L${f1(cx+sw*.5)},${shY+2} C${f1(cx+sw*.3)},${shY+18} ${cx+10},${shY+40} ${cx},${shY+62} C${cx-10},${shY+40} ${f1(cx-sw*.3)},${shY+18} ${f1(cx-sw*.5)},${shY+2} Z" fill="${bH}" opacity="${f1(.2+Tp*.35)}" stroke="${INK}" stroke-width="2.6" stroke-opacity="${f1(.25+Tp*.55)}" stroke-linejoin="round"/>`;
+    for(const sd of[-1,1]){
+      const ld=`M${cx+sd*9},${shY+44} C${f1(cx+sd*sw*.45)},${shY+30} ${f1(cx+sd*(sw-6))},${shY+34} ${f1(cx+sd*(sw-8))},${shY+60} C${f1(cx+sd*(sw-14))},${shY+86} ${f1(cx+sd*(ww+10))},212 ${f1(cx+sd*(ww+2))},236 C${f1(cx+sd*(ww-6))},242 ${cx+sd*14},244 ${cx+sd*8},236 Z`;
+      s+=`<path d="${ld}" fill="${bS}" opacity="${f1(.18+Co*.35)}"/><path d="${ld}" fill="none" stroke="${INK}" stroke-width="2.8" stroke-opacity="${f1(.25+Co*.6)}" stroke-linejoin="round"/>`;
+      s+=ln(`M${f1(cx+sd*sw*.22)},${shY+16} Q${f1(cx+sd*sw*.5)},${shY+12} ${f1(cx+sd*(sw-12))},${shY+30}`,2.6,.2+Co*.55)+ln(`M${f1(cx+sd*sw*.3)},${shY+40} Q${f1(cx+sd*sw*.55)},${shY+44} ${f1(cx+sd*(sw-14))},${shY+52}`,2.4,.15+Co*.5);
+      s+=ln(`M${cx+sd*7},212 L${cx+sd*7},246`,2.6,.2+Lo*.65);
+    }
+    s+=ln(`M${cx},${shY+56} L${cx},250`,3,.3+Lo*.45);
+    if(FU)s+=backExtras(SPc,FU,cx,shY);
+    if(bare&&F){s+=`<rect x="${f1(cx-sw*.66)}" y="${shY+26}" width="${f1(sw*1.32)}" height="14" rx="5" fill="${tank}" stroke="${INK}" stroke-width="3.5"/>`;
+      for(const sd of[-1,1])s+=ln(`M${f1(cx+sd*sw*.42)},${shY-12} L${f1(cx+sd*sw*.36)},${shY+27}`,5,1,tank)+ln(`M${f1(cx+sd*sw*.42)},${shY-12} L${f1(cx+sd*sw*.36)},${shY+27}`,1.5,.6)}
+    hit('trapezio',`M${cx},${hy+38} L${f1(cx+sw*.52)},${shY+2} L${cx},${shY+48} L${f1(cx-sw*.52)},${shY+2} Z`);
+    for(const sd of[-1,1])hit('costas',eP(cx+sd*sw*.5,shY+58,sw*.38,34));
+    hit('lombar',rrP(cx-19,212,cx+19,250,8));
+    badge.trapezio=[cx,f1(shY+4)];badge.costas=[f1(cx+sw*.5),f1(shY+56)];badge.lombar=[cx,232];
+  }else if(back){
     s+=ln(`M${cx},${shY+8} L${cx},250`,2.6,.25+Lo*.45,lc);                                           // coluna
     for(const sd of[-1,1]){
       s+=ln(`M${cx+sd*6},${shY+16} Q${f1(cx+sd*sw*.62)},${shY+26} ${f1(cx+sd*(sw-9))},${shY+58}`,3,.15+Co*.7,lc);   // escápula / dorsal alto
@@ -1674,10 +1716,20 @@ function charSVG(m0,v,lk,opt){
     badge.trapezio=[cx,f1(shY+4)];badge.costas=[f1(cx+sw*.5),f1(shY+56)];badge.lombar=[cx,232];
   }else{
     if(bare){
-      if(!F)for(const sd of[-1,1])s+=ln(`M${cx+sd*3},${shY+36} Q${f1(cx+sd*sw*.5)},${f1(shY+48+Pe*12)} ${f1(cx+sd*(sw-12))},${shY+26}`,3,.3+Pe*.65);
-      s+=ln(`M${cx},${shY+(F?58:44)} L${cx},244`,2.6,.25+Ab*.6);
-      const ao=.2+Ab*.75; for(const y of[202,220,238])for(const sd of[-1,1])s+=ln(`M${cx+sd*4},${y} q${sd*7},-3 ${sd*12},0`,2.6,y===238?ao*.6:ao);
-      s+=ln(`M${cx-1.5},246 q1.5,3 3,0`,2.4,.6);
+      const cb=FU&&FU.ch?FU.ch:FU?FU.l:skin, cbS=shade(cb,-.22), cbH=shade(cb,.4);
+      if(!F){ // peitoral: duas placas com sombra embaixo
+        const pb=f1(shY+34+Pe*10);
+        for(const sd of[-1,1]){const pd=`M${cx+sd*2},${shY-4} C${f1(cx+sd*sw*.3)},${shY-10} ${f1(cx+sd*(sw-18))},${shY-10} ${f1(cx+sd*(sw-9))},${shY+4} C${f1(cx+sd*(sw-6))},${shY+20} ${f1(cx+sd*(sw-18))},${pb} ${f1(cx+sd*sw*.46)},${f1(+pb+4)} C${f1(cx+sd*sw*.22)},${f1(+pb+7)} ${cx+sd*6},${f1(+pb+3)} ${cx+sd*2},${f1(+pb-6)} Z`;
+          s+=`<path d="${pd}" transform="translate(0,4)" fill="${cbS}" opacity="${f1(.35+Pe*.4)}"/><path d="${pd}" fill="${cb}" stroke="${INK}" stroke-width="2.8" stroke-opacity="${f1(.3+Pe*.6)}" stroke-linejoin="round"/>`;
+          s+=`<ellipse cx="${f1(cx+sd*sw*.4)}" cy="${shY+6}" rx="${f1(sw*.16)}" ry="5" fill="${cbH}" opacity=".55"/>`}
+      }
+      // abdômen: 3 pares de blocos (aparecem mais com o músculo forte)
+      const a0=shY+(F?52:40)+Pe*10, a1=247, rh=(a1-a0)/3, wA=12+Ab*6, ao=.25+Ab*.65;
+      for(let r=0;r<3;r++)for(const sd of[-1,1]){const y1=a0+r*rh+2,y2=a0+(r+1)*rh-2,x1=cx+sd*2.5,x2=cx+sd*(2.5+wA-r*1.2);
+        const bd=rrP(Math.min(x1,x2),y1,Math.max(x1,x2),y2,Math.min(6,rh/2.4));
+        s+=`<path d="${bd}" transform="translate(0,2.5)" fill="${cbS}" opacity="${f1(ao*.55)}"/><path d="${bd}" fill="${cb}" stroke="${INK}" stroke-width="2.4" stroke-opacity="${f1(ao)}"/>`+ln(`M${f1(Math.min(x1,x2)+3)},${f1(y1+3)} L${f1(Math.max(x1,x2)-3)},${f1(y1+3)}`,2,.35,cbH)}
+      // serrátil
+      for(const sd of[-1,1])for(let i=0;i<3;i++)s+=ln(`M${f1(cx+sd*(sw*.62-i*2))},${f1(shY+46+i*9)} l${sd*-7},3`,2.4,.15+Pe*.5);
       if(F){
         const br=`M${f1(cx-sw+8)},${shY-8} C${f1(cx-sw*.6)},${shY-12} ${cx-14},${shY+2} ${cx},${shY+6} C${cx+14},${shY+2} ${f1(cx+sw*.6)},${shY-12} ${f1(cx+sw-8)},${shY-8} C${f1(cx+sw-4)},${shY+24} ${f1(cx+sw*.72)},${shY+50} ${f1(cx+sw*.58)},${shY+56} L${f1(cx-sw*.58)},${shY+56} C${f1(cx-sw*.72)},${shY+50} ${f1(cx-sw+4)},${shY+24} ${f1(cx-sw+8)},${shY-8} Z`;
         s+=part(u+'bra',br,tank,`M${cx+10},${shY-20} L${cx+80},${shY-20} L${cx+80},${shY+70} L${cx+10},${shY+70}Z`,tankS);
@@ -1729,7 +1781,7 @@ function charSVG(m0,v,lk,opt){
     if(FU&&SPc.wings&&!hood)for(const[y,w]of[[18,wU],[38,wU],[62,wF],[84,wF],[104,wF*.85]])s+=`<path d="M${f1(-w*.9)},${y-6} L${f1(-w*.9-13)},${y+12} L${f1(-w*.7)},${y+10} Z" fill="${FU.m}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
     if(acc.has('relogio')&&sd<0&&!hood)s+=`<rect x="${f1(-wF*.8)}" y="104" width="${f1(wF*1.6)}" height="9" rx="3" fill="${INK}"/><rect x="${f1(-6)}" y="101" width="12" height="15" rx="3.5" fill="#3A3F5C" stroke="${INK}" stroke-width="3"/><rect x="-3" y="104" width="6" height="8" rx="1.5" fill="#7FE0C2"/>`;
     if(back)s+=ln(`M${f1(-wU*.55)},22 q${f1(wU*.55)},12 ${f1(wU*1.05)},-2 M${f1(wU*.25)},22 L${f1(wU*.2)},50`,2.6,.15+Tr*.8);   // ferradura do tríceps
-    else s+=ln(`M${f1(wU*.95)},14 Q${f1(wU*.15)},34 ${f1(wU*.7)},52`,2.8,.1+Bi*.85);
+    else{s+=ln(`M${f1(wU*.95)},14 Q${f1(wU*.15)},34 ${f1(wU*.7)},52`,2.8,.1+Bi*.85);if(!hood&&tp!=='camiseta')s+=`<ellipse cx="${f1(wU*.55)}" cy="24" rx="${f1(wU*.3)}" ry="9" fill="${skinH}" opacity="${f1(.15+Bi*.3)}"/>`}
     s+=ln(`M${f1(-wF*.3)},72 q${f1(-wF*.3)},14 0,26`,2.4,FA*.7);
     if(tp==='camiseta')s+=part(u+'sl'+sd,`M${f1(-wU*.95-2)},-6 C${f1(-wU*1.15-2)},12 ${f1(-wU*1.12-2)},24 ${f1(-wU*1.08-2)},32 L${f1(wU*1.42+2)},32 C${f1(wU*1.5+2)},22 ${f1(wU*1.45+2)},6 ${f1(wU*.95+2)},-6 Z`,tank,`M${f1(wU*.3)},-10 L60,-10 L60,40 L${f1(wU*.3)},40Z`,tankS);
     s+=`</g>`;
@@ -1749,7 +1801,8 @@ function charSVG(m0,v,lk,opt){
     :`M${cx-40},${hy-26} C${cx-46},${hy+12} ${f1(cx-36-jaw)},${hy+44} ${cx},${hy+50} C${f1(cx+36+jaw)},${hy+44} ${cx+46},${hy+12} ${cx+40},${hy-26} C${cx+32},${hy-60} ${cx-32},${hy-60} ${cx-40},${hy-26} Z`;
   const SH=FU?spHead(SPc,FU,cx,hy,back):null;
   const ahd0=`M${cx-40},${hy-30} C${cx-46},${hy-8} ${cx-50},${hy+10} ${cx-52},${hy+20} L${cx-43},${hy+24} L${cx-49},${hy+33} C${cx-32},${hy+50} ${cx+32},${hy+50} ${cx+49},${hy+33} L${cx+43},${hy+24} L${cx+52},${hy+20} C${cx+50},${hy+10} ${cx+46},${hy-8} ${cx+40},${hy-30} C${cx+32},${hy-62} ${cx-32},${hy-62} ${cx-40},${hy-30} Z`;
-  s+=part(u+'hd',FU?SH.d:hd,skin,`M${cx+20},${hy-60} Q${cx+32},${hy+12} ${cx-4},${hy+60} L${cx+60},${hy+60} L${cx+60},${hy-60}Z`,skinS,undefined,FU?SH.pat:'');
+  const tig=FU&&SPc.head==='tiger';
+  s+=part(u+'hd',FU?SH.d:hd,skin,tig?`M${cx-70},${hy+52} Q${cx},${hy+70} ${cx+70},${hy+52} L${cx+70},${hy+80} L${cx-70},${hy+80}Z`:`M${cx+20},${hy-60} Q${cx+32},${hy+12} ${cx-4},${hy+60} L${cx+60},${hy+60} L${cx+60},${hy-60}Z`,skinS,undefined,FU?SH.pat:'');
   const cap2=acc.has('bone');
   if(back){
     // cabelo visto de trás
@@ -1793,18 +1846,22 @@ function charSVG(m0,v,lk,opt){
     // ROSTO
     const FX=SPc&&SPc.eye||{dx:16,dy:0}, ey=hy+2+FX.dy, edx=FX.dx, open=V<.22?.3:V<.45?.6:1;
     if(FU)s+=faceBase(SPc,FU,cx,hy);
+    const IR=SPc&&SPc.iris||(FU?'#5A3A1E':'#3B2A20');
     for(const sd of[-1,1]){
-      const ex=cx+sd*edx, id=u+'e'+sd;
-      s+=`<clipPath id="${id}"><ellipse cx="${ex}" cy="${ey}" rx="11.5" ry="13.5"/></clipPath>`;
-      s+=`<ellipse cx="${ex}" cy="${ey}" rx="11.5" ry="13.5" fill="#fff"/>`;
-      const py=V>.7?ey-1:ey+2;
-      s+=`<g clip-path="url(#${id})"><circle cx="${ex+sd*-1}" cy="${py}" r="5.6" fill="${INK}"/><circle cx="${ex+sd*-1+2}" cy="${py-2.2}" r="1.9" fill="#fff"/>`;
-      if(open<1){const ly=f1(ey-13.5+27*(1-open));s+=`<rect x="${ex-13}" y="${ey-16}" width="26" height="${f1(ly-(ey-16))}" fill="${skin}"/>`+ln(`M${ex-12},${ly} L${ex+12},${ly}`,3.2);}
-      s+=`</g><ellipse cx="${ex}" cy="${ey}" rx="11.5" ry="13.5" fill="none" stroke="${INK}" stroke-width="3.5"/>`;
-      if(F)for(let i=0;i<3;i++)s+=ln(`M${f1(ex+sd*(3.5+i*3.4))},${f1(ey-12.6+i*2.4)} l${f1(sd*(3.5+i*.9))},${f1(-5.8+i*1.7)}`,2.6);
-      if(V<.45)s+=ln(`M${ex-8},${ey+17} q8,4 16,0`,2.6,(.45-V)*2.4,'#7a5a8a');
-      const bin=V>.7?ey-17:V<.35?ey-25:ey-21, bout=V>.7?ey-24:V<.35?ey-18:ey-22;
-      s+=ln(`M${ex-sd*10},${bin+(F?-2:0)} L${ex+sd*10},${bout+(F?-2:0)}`,F?4:5.5);
+      const ex=cx+sd*edx, id=u+'e'+sd, tf=`translate(${ex},${ey}) scale(${sd*1.1},1.1)`;
+      // olho amendoado: canto de dentro mais baixo (olhar determinado)
+      const eyeD=F?'M-10,0 C-7,-9 5,-12 12,-6 C9,5 -2,9 -10,0 Z':'M-10,0 C-6,-7 5,-10 12,-6 C9,4 -2,8 -10,0 Z';
+      s+=`<g transform="${tf}"><clipPath id="${id}"><path d="${eyeD}"/></clipPath><path d="${eyeD}" fill="#fff"/>`;
+      const py=V>.7?-1:1;
+      s+=`<g clip-path="url(#${id})"><circle cx="-1" cy="${py}" r="6" fill="${IR}"/><circle cx="-1" cy="${py}" r="3.2" fill="${INK}"/><circle cx="1.4" cy="${py-2.4}" r="1.6" fill="#fff"/>`;
+      if(open<1){const ly=f1(-11+17*(1-open));s+=`<rect x="-13" y="-14" width="27" height="${f1(+ly+14)}" fill="${FU&&SPc.head==='tiger'?FU.c:skin}"/>`+ln(`M-12,${ly} L13,${ly}`,3);}
+      s+=`</g><path d="${eyeD}" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`+ln(F?'M-11,0 C-7,-10 5,-13 13,-6':'M-11,1 C-6,-8 5,-11 13,-6',3.6);
+      if(F)for(let i=0;i<3;i++)s+=ln(`M${f1(8+i*2.2)},${f1(-8.5+i*1.6)} l${f1(2.6+i*.6)},${f1(-3.6+i*1.2)}`,2);
+      // sobrancelha grossa em V (mais suave no feminino e quando cansado)
+      const tilt=V<.35?-3:F?2:7;
+      s+=`<path d="M-13,${f1(-11+tilt*.4)} C-4,${f1(-14-tilt*.2)} 6,${f1(-17-tilt*.5)} 15,${f1(-16-tilt*.4)} L14,${f1(-12-tilt*.3)} C6,${f1(-12.5-tilt*.4)} -4,${f1(-9.5-tilt*.1)} -12,${f1(-7+tilt*.4)} Z" fill="${INK}"/>`;
+      if(V<.45)s+=ln(`M-8,14 q8,4 16,0`,2.4,(.45-V)*2.4,'#7a5a8a');
+      s+=`</g>`;
     }
     if(acc.has('oculos')){
       for(const sd of[-1,1]){const ex=cx+sd*edx;s+=`<rect x="${ex-15}" y="${ey-11}" width="30" height="21" rx="9" fill="${INK}"/>`+ln(`M${ex-9},${ey-4} l7,-4`,2.4,.7,'#fff')+ln(`M${ex+sd*15},${ey-4} L${ex+sd*25},${ey-6}`,3.5)}
@@ -1813,7 +1870,8 @@ function charSVG(m0,v,lk,opt){
     if(!FU)s+=ln(`M${cx-1},${hy+12} q7,6 0,11`,3.2);
     const my=hy+(SPc&&SPc.my||32), mc=F?'#A8325A':INK;
     if(!SPc||SPc.mouth!==false){
-      if(V>=.7){
+      if(V>=.45&&SPc&&(SPc.head==='tiger'||SPc.head==='cat'||SPc.head==='bull'))s+=ln(`M${cx-12},${my-1} Q${cx-5},${my+4} ${cx},${my+1} Q${cx+7},${my+5} ${cx+13},${my-3}`,3.2,null,mc);
+      else if(V>=.7){
         s+=`<clipPath id="${u}mo"><path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z"/></clipPath>`;
         s+=`<path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z" fill="#5a1f2b"/><g clip-path="url(#${u}mo)"><rect x="${cx-16}" y="${my-5}" width="32" height="6" fill="#fff"/><ellipse cx="${cx}" cy="${my+10}" rx="7" ry="4" fill="#ff7a8a"/></g>`;
         s+=`<path d="M${cx-15},${my-4} Q${cx},${my+18} ${cx+15},${my-4} Z" fill="none" stroke="${mc}" stroke-width="3.5" stroke-linejoin="round"/>`;
@@ -1821,7 +1879,7 @@ function charSVG(m0,v,lk,opt){
       else if(V>=.25)s+=ln(`M${cx-9},${my+3} Q${cx},${my+1} ${cx+9},${my+4}`,4,null,mc);
       else s+=ln(`M${cx-11},${my+6} Q${cx},${my-4} ${cx+11},${my+6}`,4,null,mc);
     }
-    if(V>.62||F&&V>.3)for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*(FU?(edx>30?22:Math.max(33,edx+4)):27)}" cy="${hy+(FU?16:21)}" rx="7" ry="4" fill="#ff6f86" opacity="${F?.5:.4}"/>`;
+    if(F&&V>.3)for(const sd of[-1,1])s+=`<ellipse cx="${cx+sd*(FU?(edx>30?22:Math.max(33,edx+4)):27)}" cy="${hy+(FU?16:21)}" rx="7" ry="4" fill="#ff6f86" opacity="${F?.5:.4}"/>`;
     if(FU)s+=faceTop(SPc,FU,cx,hy,V,my,u);
   }
   s+=`</g>`;
