@@ -2304,9 +2304,9 @@ async function renderRanking(){
   $('grpSeg').hidden=!(mode==='cloud'&&myGroups.length>1);
   $('grpSeg').innerHTML=myGroups.map(c=>`<button data-grp="${c}" aria-pressed="${rankGroup===c}">${esc(gName(c))}</button>`).join('');
   $('rankNote').textContent=mode!=='cloud'?'Só neste aparelho':rankState==='loading'?'Carregando…':rankState==='error'?'Sem conexão com o ranking':`${ids.length} jogador${ids.length>1?'es':''}`;
-  $('inviteNote').textContent=mode!=='cloud'?'Crie uma conta na aba Perfil para salvar na nuvem e competir com amigos.'
-    :!myGroups.length?'Você ainda não está em nenhum grupo. Na aba Perfil, crie um grupo ou entre com um código para ver o ranking e o feed dos amigos. Só quem está no mesmo grupo vê seus check-ins e fotos.'
-    :others===0&&inG?'Só você no grupo por enquanto. Mande o convite da aba Perfil para os amigos.'
+  $('inviteNote').textContent=mode!=='cloud'?'Crie uma conta no Perfil (toque no seu avatar, no canto de cima) para salvar na nuvem e competir com amigos.'
+    :!myGroups.length?'Você ainda não está em nenhum grupo. No Perfil (toque no seu avatar, no canto de cima), crie um grupo ou entre com um código para ver o ranking e o feed dos amigos. Só quem está no mesmo grupo vê seus check-ins e fotos.'
+    :others===0&&inG?'Só você no grupo por enquanto. Mande o convite do Perfil (toque no seu avatar) para os amigos.'
     :'A semana zera toda segunda. Força soma o 1RM estimado de supino, agachamento e terra.';
   const rc={}; const okId=okPhoto;
   for(const id of ids){const ra=Array.isArray(all[id].reacts)?all[id].reacts:[];for(const r of ra){if(!Array.isArray(r)||typeof r[0]!=='string')continue;const e=clamp(parseInt(r[1])||0,0,REACTS.length-1);const o=rc[r[0]]=rc[r[0]]||{n:[0,0,0],mine:-1};o.n[e]++;if(id===me)o.mine=e}}
@@ -2395,7 +2395,7 @@ $('chartSeg').onclick=e=>{const b=e.target.closest('[data-ck]');if(b){chartKind=
   box.addEventListener('pointerleave',()=>{tip.hidden=true;const cur=$('evoCur');if(cur)cur.setAttribute('visibility','hidden')});})();
 function renderLift(){
   const n=$('liftSel').value, box=$('liftBody');
-  if(!n){box.innerHTML=`<div class="empty">Registre cargas na aba Hoje. Aqui aparece a evolução de cada exercício, com o 1RM estimado.</div>`;return}
+  if(!n){box.innerHTML=`<div class="empty">Registre cargas na aba Treinos. Aqui aparece a evolução de cada exercício, com o 1RM estimado.</div>`;return}
   const hist=(P.lifts[n]||[]).slice(); const td=P.today.ex.find(e=>e.n===n&&e.kg>0&&e.reps>0);
   if(td)hist.push({d:P.today.d,kg:td.kg,reps:td.reps,e1:epley(td.kg,td.reps),today:true});
   const best=hist.reduce((a,x)=>Math.max(a,x.e1),0), first=hist[0], last=hist[hist.length-1];
@@ -2698,10 +2698,10 @@ function tutSlides(){
   const lk=P?P.profile.look:draftLook, m=(a)=>({arms:a,torso:a,legs:a,core:a});
   const fig=(a,v)=>`<svg viewBox="40 20 220 430" aria-hidden="true">${charSVG(m(a),v,lk,{mini:true,uid:'t'+a+v})}</svg>`;
   return[
-    {t:'Seu personagem é você',x:'Cada treino registrado faz a região trabalhada crescer: braços, tronco, pernas e core. Ficar mais de 6 dias sem treinar uma região faz ela perder massa aos poucos.',a:fig(18,70)+'<span class="big">→</span>'+fig(70,90)},
+    {t:'Seu personagem é você',x:'Cada treino registrado faz crescer os músculos trabalhados (são 14, do peito à panturrilha). Ficar mais de 9 dias sem treinar um músculo faz ele perder massa aos poucos.',a:fig(18,70)+'<span class="big">→</span>'+fig(70,90)},
     {t:'Água e comida mudam o humor',x:'A vitalidade responde na hora: beba sua meta de água, bata a proteína e escolha bem as refeições para o personagem ficar disposto. Se descuidar, ele fica cansado e apagado.',a:fig(45,15)+'<span class="big">→</span>'+fig(45,95)},
     {t:'XP, missões e streak',x:'Tudo que você registra vale XP e sobe seu nível. Todo dia aparecem 3 missões, e toda semana, desafios. Treinar em dias seguidos aumenta o streak e multiplica seu XP.',a:'<span class="big" style="font-size:64px">+125 XP</span>'},
-    {t:'Treine com os amigos',x:'Crie um grupo em Perfil e mande o convite. Vocês disputam o ranking da semana, fazem check-in com foto e reagem aos treinos uns dos outros.',a:fig(40,80)+fig(60,90)+fig(30,75)}
+    {t:'Treine com os amigos',x:'Crie um grupo no Perfil (toque no seu avatar) e mande o convite. Vocês disputam o ranking da semana, fazem check-in com foto e reagem aos treinos uns dos outros.',a:fig(40,80)+fig(60,90)+fig(30,75)}
   ];
 }
 function openTutorial(){tutStep=0;$('tutorial').hidden=false;renderTut();$('tutNext').focus()}
