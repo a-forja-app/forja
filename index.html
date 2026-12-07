@@ -184,7 +184,7 @@ h2{font-size:17px}
 .segc>button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.4;cursor:not-allowed}
-input[type=text],input[type=number],input[type=email],input[type=password],select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:9px 12px;min-width:0}
+input[type=text],input[type=number],input[type=email],input[type=password],select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:9px 12px;min-width:0}
 input[type=text]:focus,input[type=number]:focus,input[type=email]:focus,input[type=password]:focus,select:focus{border-color:var(--accent);outline:none}
 input[type=number],input[inputmode=decimal]{width:80px}
 .fields input[inputmode=decimal],.fgrid input[inputmode=decimal]{width:100%}
@@ -345,7 +345,7 @@ td.r,th.r{text-align:right}
 .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--ink);color:var(--on-ink);border-radius:16px;padding:12px 14px 12px 18px;font-weight:600;font-size:14px}
 .banner .btn{background:var(--accent);color:var(--on-accent)}
 /* piloto: modais, tutorial, painel */
-textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:10px 12px;width:100%;min-height:88px;resize:vertical}
+textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface2);border:1px solid transparent;border-radius:12px;padding:10px 12px;width:100%;min-height:88px;resize:vertical}
 textarea:focus{border-color:var(--accent);outline:none}
 .linkbtn{background:none;border:0;padding:0;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .modal{position:fixed;inset:0;z-index:50;background:#0008;display:flex;align-items:flex-end;justify-content:center;
@@ -639,7 +639,7 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="ch"><div class="tile"><span data-ic="dumbbell"></span></div><h2>Treino de hoje</h2></div>
           <div class="row" style="gap:6px">
             <button class="btn sm" data-tpl="upper">+ Superiores</button><button class="btn sm" data-tpl="lower">+ Pernas</button><button class="btn sm" data-tpl="full">+ Full body</button>
-            <select id="exAdd" aria-label="Adicionar exercício" style="padding:7px 12px;font-size:13px;border-radius:99px"></select>
+            <select id="exAdd" aria-label="Adicionar exercício" style="padding:7px 12px;font-size:16px;border-radius:99px"></select>
           </div>
           <div class="field"><span class="label">Treinar por músculo</span><div class="mchips" id="mChips"></div></div>
           <div class="exlist" id="exList"></div>
@@ -3104,9 +3104,17 @@ init();
 // iPhone: sem zoom por pinça/duplo toque; esconde a barra de abas com o teclado aberto e reposiciona ao fechar
 ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
-(function(){let last=0;document.addEventListener('touchend',e=>{const now=Date.now(),t=e.target;
-  if(now-last<350&&!(t.closest&&t.closest('input,textarea,select,[contenteditable]'))){e.preventDefault();if(t.closest){const c=t.closest('button,a,label,[data-go],[data-m],.mhit,summary')||t;c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}}
-  last=now},{passive:false})})();
+// Toque duplo: o 2º toque rápido (até 0,5 s, perto do 1º) vira um clique comum, sem zoom. Arrastar/rolar não conta como toque.
+(function(){let last=0,lx=0,ly=0,sx=0,sy=0,moved=false;
+  document.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY;moved=e.touches.length>1},{passive:true});
+  document.addEventListener('touchmove',e=>{const p=e.touches[0];if(Math.abs(p.clientX-sx)>10||Math.abs(p.clientY-sy)>10)moved=true},{passive:true});
+  document.addEventListener('touchend',e=>{if(moved||e.touches.length){last=0;return}
+    const now=Date.now(),t=e.target,p=e.changedTouches[0],x=p.clientX,y=p.clientY;
+    if(now-last<500&&Math.abs(x-lx)<50&&Math.abs(y-ly)<50&&!(t.closest&&t.closest('input,textarea,select,[contenteditable]'))){
+      e.preventDefault();if(t.closest){const c=t.closest('button,a,label,[data-go],[data-m],.mhit,summary')||t;c.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}
+    }
+    last=now;lx=x;ly=y},{passive:false})})();
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 (function(){const vv=window.visualViewport;if(!vv)return;let base=vv.height;
   const chk=()=>{if(vv.height>base)base=vv.height;const ed=document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
     const kb=ed&&vv.height<base*0.8;document.body.classList.toggle('kb',kb)};
