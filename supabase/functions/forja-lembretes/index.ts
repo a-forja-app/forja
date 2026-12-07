@@ -107,17 +107,26 @@ export function decide(sub, data, now = new Date()) {
   const kg = data.weights && data.weights.length ? Number(data.weights[data.weights.length - 1].kg) || 70 : 70;
   const goal = Math.round((kg * 35) / 250) * 250;
   const water = opened ? Number(t.waterMl) || 0 : 0;
-  const trained = opened && ((t.ex || []).some((e) => e.reps > 0 && (e.kg > 0 || e.bw)) || (Number(t.cardio) || 0) >= 20);
+  // só conta exercício marcado como feito (✓); linhas antigas sem o campo contam
+  const trained = opened && ((t.ex || []).some((e) => e.done !== false && e.reps > 0 && (e.kg > 0 || e.bw)) || (Number(t.cardio) || 0) >= 20);
   const rest = opened && !!t.rest;
   const meals = opened ? Object.values(t.meals || {}).filter((a) => Array.isArray(a) && a.length).length : 0;
-  const streak = (data.game && data.game.streak) || 0;
+  const g = data.game || {};
+  const streak = Number(g.streak) || 0, shields = Math.max(0, Math.min(2, Number(g.shields) || 0));
+  // o dia conta para o streak? treino, descanso (até 2 seguidos) ou "dia cuidado" (meta de água + 2 refeições)
+  const counts = trained || (rest && (Number(g.restRun) || 0) < 2) || (water >= goal && meals >= 2);
   const url = "./?src=push";
   const slots = [
     { key: "agua1", from: 600, to: 720, ok: prefs.agua && gap < 2 && water < goal * 0.3,
       msg: { title: "💧 Hora do primeiro copo", body: "Seu personagem acordou com sede. Registre 500 ml e ele já fica mais disposto." } },
     { key: "agua2", from: 900, to: 1020, ok: prefs.agua && gap < 2 && water < goal * 0.6,
       msg: { title: "💧 Como está a água hoje?", body: `Você está em ${litros(water)} de ${litros(goal)}. Mais um copo e seu personagem agradece.` } },
-    { key: "treino", from: 1080, to: 1200, ok: prefs.treino && gap < 2 && !trained && !rest,
+    // a partir das 19h, streak de 3+ dias e o dia ainda não conta
+    { key: "streak", from: 1140, to: 1380, ok: prefs.treino && gap < 2 && streak >= 3 && !counts,
+      msg: shields > 0
+        ? { title: `🛡️ Seu streak de ${streak} dias vai gastar um escudo`, body: "Treine, marque descanso ou bata a água + 2 refeições para guardar o escudo." }
+        : { title: `🔥 Seu streak de ${streak} dias acaba hoje`, body: "Treine, marque descanso ou bata a meta de água + 2 refeições para manter a sequência." } },
+    { key: "treino", from: 1080, to: 1200, ok: prefs.treino && gap < 2 && !trained && !rest && streak < 3,
       msg: streak >= 2
         ? { title: `🔥 Seu streak de ${streak} dias está em jogo`, body: "Treine hoje ou marque descanso planejado para não perder a sequência." }
         : { title: "🏋️ Bora treinar hoje?", body: "Cada treino registrado deixa seu personagem mais forte. Até 20 minutos de cardio contam." } },
