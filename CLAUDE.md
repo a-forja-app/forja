@@ -57,15 +57,19 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `charSVG(m,v,lk,{view:'f'|'b',sel,pulse})` desenha frente/costas; áreas tocáveis `.mhit[data-m]` abrem a janela do músculo.
 - Números no desenho (`.mbadge`) e nos botões são a localização fixa de cada músculo (`MNUM`, 1–14, ordem de `MUSC`), não o nível; o nível aparece como "nv N".
 - Personagens: `look.sp` = 'humano' | chave de `SPECIES` (tigre, touro, tubarao, jacare = masculinos; gato, coelho, gaviao = femininos,
-  campo `g` força `look.base`; desenho próprio, sem copiar séries). Cabeça `spHead`, rosto `faceBase`/`faceTop`, costas `backExtras`. `look.skin` vira índice da pelagem
-  (`furs`: c/l/m/p1/p2/pat). Partes de pele passam `pz(...)` como `inner` de `part()` (marcas recortadas). Cauda `tailSVG`, orelhas `earSVG`,
-  calçados `shoeSVG` (`look.shoe`/`look.shc`). Novo animal = nova entrada em `SPECIES` (+ `SPS`).
-- Tigre (arte pronta, não desenhada por código): `TIGER_T` (frente magra, arte original), `TIGER_M` (frente forte), `TIGER_TB`/`TIGER_B` (costas magra/forte,
-  mesmos pontos). `tgMorph()` faz cada músculo crescer sozinho (`tgGrow`: massa 18 = magro, 85 = forte) usando a grade `TGW` (peso de cada músculo por ponto +
-  deslocamento magro↔forte da frente). Costas: interpola ponto a ponto. Frente: entorta as duas artes até o meio e mostra a forte por máscara por músculo.
-  Rosto: `TIGER_FACE` (sad/neutral/happy) por cima da cabeça; o próprio personagem usa `myMood()` (sem água nem comida hoje = triste, um pouco = neutro,
-  água + refeições = feliz); fichas de outros usam a vitalidade (`tgMoodV`). Cores por pelagem/short: `tgmColors(FU,BOT,ART)`.
-- Feminino (`F`): ombros/cintura menores, quadril maior, braços mais finos, busto, cílios e boca rosada.
+  campo `g` força `look.base`; desenho próprio, sem copiar séries). `look.skin` vira índice da pelagem (`furs`: c/l/m/p1/p2/pat).
+- TODOS os personagens usam o corpo da arte do tigre (`charSVG` chama `tgChar`; o código antigo de desenho ficou num `if(false)` só como referência):
+  `TIGER_T` (frente magra), `TIGER_M` (frente forte), `TIGER_TB`/`TIGER_B` (costas magra/forte, mesmos pontos). `tgMorph()` faz cada músculo crescer sozinho
+  (`tgGrow`: massa 18 = magro, 85 = forte) com a grade `TGW`. Costas: interpola ponto a ponto. Frente: entorta as duas artes e mostra a forte por máscara por músculo.
+- `TGX`: etiqueta de cada camada (`tg`: o pelo, c pelo claro, k linha escura, h tênis, w meia, s short), remendos das listras (`st`), máscara da cabeça (`hm`),
+  cauda (`tail`/`tidx`), roupas desenhadas sobre a arte (`cl.f` no espaço da frente forte, `cl.b` no das costas forte) e a grade costas forte→magra (`bt`).
+  `tgPal(lk,...)` monta as cores; `tgCols` recolore por etiqueta; `tgFem(x,y)` afina ombros/cintura e alarga quadril (feminino; também busto em `tgChar`).
+- `tgChar`: corpo + pescoço (`tgNeck`, no lugar da juba do tigre) + pés descalços/chinelo (`tgFeet`) + roupas (`TOPS`/`BOTTOMS`, seguem o crescimento)
+  + acessórios + cauda da espécie (`tgTail`; tigre/gata/touro usam a cauda da arte) + cabeça (`tgHead`) + acessórios da cabeça (`tgHeadAcc`, pelas âncoras
+  `a={cx,top,fy,hw,eyes,er,ears}` que cada cabeça devolve). Tigre e gata usam a cabeça da arte e `TIGER_FACE` (sad/neutral/happy); as outras cabeças
+  (`tgHead`: touro, tubarão-martelo, jacaré, coelha, gaviã, humano com `hHair`) são desenhadas no mesmo estilo, com olhos `hEyes` e boca `hMouth` por humor.
+  Nas costas, sem cauda da arte: a cauda do tigre sai por máscara e é refeita espelhando; `R.tp` remenda o short onde ficava a base da cauda.
+- Humor: o próprio personagem usa `myMood()` (sem água nem comida hoje = triste, um pouco = neutro, água + refeições = feliz); fichas de outros usam a vitalidade (`tgMoodV`).
 - Prévia fixa (`.lookprev`, `drawPrev`) no Perfil e na criação (celular) enquanto monta o visual.
 - `P.lookV<2` mostra o convite "Novos personagens" (Hoje e Perfil) até a pessoa tocar em "Pronto, é esse".
 - XP do músculo aparece na hora (prévia do dia); o tamanho muda ao fechar o dia (`processDay`).
