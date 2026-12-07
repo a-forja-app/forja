@@ -22,6 +22,14 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   seletor `#themeSeg` em Perfil → Aparência. Script no `<head>` aplica antes de desenhar. Cores sempre por variáveis (`--bg`, `--surface`,
   `--surface2`, `--line`, `--ink`, `--muted`, `--accent`...), definidas para os dois temas. Fonte Inter; Archivo (`--brand`) só no logo.
 
+## Recompensa na hora
+- `reward(pv)` (chamado no fim de `live()`) compara com a chamada anterior (`rw`): se `preview().xp` subiu logo depois de um toque/digitação
+  (`lastAct` < 4 s), mostra `floatXP` (+N XP e barrinha do nível) perto do toque; músculos com mais XP pulsam (`pulseUntil`, `.grow`);
+  missão nova cumprida → `celebrateMission` (vibração curta; as 3 → confete). Respeita `prefers-reduced-motion` (`RM()`).
+- Avisos (`#toasts`) ficam fixos acima da barra de abas, fora do palco.
+- `rollover` grava `P.recap` (XP, missões, músculos que subiram, PRs, streak, níveis) e `afterRoll(ev)` abre a janela "Resumo de ontem"
+  uma vez por aparelho (`localStorage` `forja_recap_<uid>`); sem resumo, cai no toast antigo.
+
 ## Grupos e feed
 - Sem placar geral. A lista oficial de grupos é `group_members` (`myGroups` no cliente; `P.groups` é só cópia). `rankGroup` = grupo aberto no ranking.
   `players.grp` guarda o primeiro grupo só para o painel do piloto. `P.group` (versão antiga, um grupo) é migrado em `loadGroups()`.
