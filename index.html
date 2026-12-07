@@ -55,6 +55,12 @@ h2{font-size:17px}
 .label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 .num{font-variant-numeric:tabular-nums}
 .note{font-size:12.5px;color:var(--muted)}
+.explain{font-size:13px;color:var(--muted);background:var(--surface2);border-radius:12px;padding:9px 12px;line-height:1.45}
+.explain summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;display:flex;align-items:center;gap:8px}
+.explain summary::-webkit-details-marker{display:none}
+.explain summary::before{content:'?';display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;flex:none}
+.explain[open] summary{margin-bottom:6px}
+.explain b{color:var(--ink)}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .stack{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -729,6 +735,7 @@ textarea:focus{border-color:var(--accent);outline:none}
         <div class="card stack">
           <div class="ch"><div class="tile"><span data-ic="dumbbell"></span></div><h2>Treino de hoje</h2></div>
           <div class="exlist" id="exList"></div>
+          <details class="explain"><summary>O que é 1RM?</summary><div class="rm1txt"></div></details>
           <div class="row" id="exActs" style="gap:8px"><button class="btn primary" id="exAll">✓ Fiz tudo igual</button><button class="btn ghost" id="exSaveAs">Salvar o treino de hoje como…</button></div>
           <div class="divider"></div>
           <div class="row" style="gap:6px">
@@ -772,6 +779,7 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="ch"><div class="tile a"><span data-ic="trophy"></span></div><h2 id="rankTitle">Ranking</h2><span class="note" id="rankNote"></span></div>
           <div class="seg" id="grpSeg"></div>
           <div class="segc" id="boardSeg"></div>
+          <details class="explain" id="boardHelp"><summary id="boardHelpT"></summary><div id="boardHelpB"></div></details>
           <div class="board" id="board"></div>
           <p class="note" id="inviteNote" style="margin:0"></p>
         </div>
@@ -802,6 +810,7 @@ textarea:focus{border-color:var(--accent);outline:none}
         <div class="card stack">
           <div class="ch"><div class="tile"><span data-ic="dumbbell"></span></div><h2>Cargas</h2><select id="liftSel" aria-label="Escolher exercício" style="max-width:52%"></select></div>
           <div id="liftBody" class="stack"></div>
+          <details class="explain"><summary>O que é 1RM?</summary><div class="rm1txt"></div></details>
         </div>
         <div class="card stack">
           <div class="ch"><div class="tile"><span data-ic="feed"></span></div><h2>Histórico</h2></div>
@@ -2971,6 +2980,7 @@ function renderMissions(c,C){
 }
 
 /* --- Ranking --- */
+const RM1TXT='<b>1RM</b> (uma repetição máxima) é o maior peso que você conseguiria levantar <b>uma vez só</b>, no limite. Ninguém precisa testar isso: o app estima a partir da carga e das repetições que você registra, pela fórmula de Epley: <b>carga × (1 + repetições ÷ 30)</b>. Exemplo: 60 kg × 10 repetições ≈ 80 kg de 1RM.';
 const BOARDS=[['semana','Semana'],['geral','Geral'],['streak','Streak'],['forca','Força'],['peso','Meta de peso']];
 async function renderRanking(){
   miniN=0; $('boardSeg').innerHTML=BOARDS.map(([k,n])=>`<button data-board="${k}" aria-pressed="${board===k}">${n}</button>`).join('');
@@ -2982,6 +2992,12 @@ async function renderRanking(){
   const fmt={semana:v=>[`${v}`,'XP na semana'],geral:(v,p)=>[`Nv ${Number(p.level)||1}`,`${v} XP`],streak:v=>[`${v}`,v===1?'dia':'dias'],
     forca:(v,p)=>[v?`${nf(v,0)} kg`:'—',v?'supino + agach. + terra':'sem registro'],
     peso:v=>[`${v}%`,'da meta pessoal']}[board];
+  const HELP={semana:['Como funciona a Semana?','Soma o XP que cada um ganhou desde segunda-feira. Zera toda segunda.'],
+    geral:['Como funciona o Geral?','Todo o XP desde o começo: treino, água, comida, missões e streak.'],
+    streak:['Como funciona o Streak?','Dias seguidos em que o dia contou (treino, descanso marcado ou água + 2 refeições).'],
+    forca:['O que é 1RM e o número em kg?','O número de cada pessoa é a <b>soma</b> do melhor 1RM estimado em três exercícios: <b>supino reto + agachamento + levantamento terra</b>. Exemplo: 80 kg no supino + 100 no agachamento + 120 no terra = 300 kg.<br><br>'+RM1TXT+'<br><br>Quem ainda não registrou nenhum dos três aparece com “—”.'],
+    peso:['Como funciona a Meta de peso?','Quanto cada um já andou da própria meta de peso, em %. Ninguém vê o peso nem a meta, só a porcentagem.']}[board];
+  $('boardHelpT').textContent=HELP[0]; $('boardHelpB').innerHTML=HELP[1];
   const ids=Object.keys(all).sort((a,b)=>val(all[b])-val(all[a]));
   let names={};
   const nm=id=>{const p=all[id];return (p.nick&&String(p.nick).trim())||(names[id]&&names[id].name)||(id===me?(nickHint||'Você'):'Atleta')};
@@ -2998,7 +3014,7 @@ async function renderRanking(){
   $('inviteNote').textContent=mode!=='cloud'?'Crie uma conta no Perfil (toque no seu avatar, no canto de cima) para salvar na nuvem e competir com amigos.'
     :!myGroups.length?'Você ainda não está em nenhum grupo. No Perfil (toque no seu avatar, no canto de cima), crie um grupo ou entre com um código para ver o ranking e o feed dos amigos. Só quem está no mesmo grupo vê seus check-ins e fotos.'
     :others===0&&inG?'Só você no grupo por enquanto. Mande o convite do Perfil (toque no seu avatar) para os amigos.'
-    :'A semana zera toda segunda. Força soma o 1RM estimado de supino, agachamento e terra.';
+    :'A semana zera toda segunda. Toque na explicação acima do ranking para ver como cada placar é calculado.';
   const rc={}; const okId=okPhoto;
   for(const id of ids){const ra=Array.isArray(all[id].reacts)?all[id].reacts:[];for(const r of ra){if(!Array.isArray(r)||typeof r[0]!=='string')continue;const e=clamp(parseInt(r[1])||0,0,REACTS.length-1);const o=rc[r[0]]=rc[r[0]]||{n:[0,0,0],mine:-1};o.n[e]++;if(id===me)o.mine=e}}
   const feed=[]; for(const id of ids)for(const f of (Array.isArray(all[id].feed)?all[id].feed:[]).slice(0,15))feed.push({id,t:Number(f.t)||0,text:String(f.text||''),ph:okId(f.ph)?f.ph:null});
@@ -3448,6 +3464,7 @@ $('feed').addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(
   renderRanking(); scheduleSave()});
 $('grpSeg').onclick=e=>{const b=e.target.closest('[data-grp]');if(b){rankGroup=b.dataset.grp;try{localStorage.setItem('forja_rg',rankGroup)}catch(_){}rankState='loading';renderRanking();loadPlayers()}};
 $('boardSeg').onclick=e=>{const b=e.target.closest('[data-board]');if(b){board=b.dataset.board;renderRanking()}};
+document.querySelectorAll('.rm1txt').forEach(e=>e.innerHTML=RM1TXT);
 $('wSave').onclick=()=>{
   const kg=parseFloat(String($('wIn').value).replace(',','.'));
   if(!(kg>=30&&kg<=300)){toast([['bad','Digite um peso entre 30 e 300 kg']]);return}
