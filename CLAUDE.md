@@ -66,11 +66,10 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   `tgPal(lk,...)` monta as cores; `tgCols` recolore por etiqueta; `tgFem(x,y)` afina ombros/cintura e alarga quadril (feminino; também busto em `tgChar`).
 - DESLIGADO por enquanto (`CLOTHES_ON=false` antes de `charSVG`): todos desenhados de short, sem acessórios, feminino com top esportivo; o editor só mostra
   cor do top (feminino), cor do short e calçado. As escolhas antigas ficam salvas no look. Blusas/calças/acessórios não encaixavam bem na arte.
-- Top feminino (`top==='top'`): frente = `TOPF` ([brilho relativo, caminho no espaço da frente forte], tirado da arte vetorizada da coelha que o usuário mandou),
-  preparado em `R.R.TP` (e `R.R.TL` = ponto do logo) e recolorido pela cor escolhida (`tank`); segue o crescimento e `tgFem`. Costas = nadador
-  (forma `C.regata` com recorte `sh.cut`, faixa inferior e logo). `tgFem` aproxima braços/ombros das proporções dessa arte.
-  No corpo magro o top desce até 40 (`(1-g.peito)*40`) para cobrir o peitoral.
-  Feminino com cabeça desenhada: a cabeça sobe 45 e fica 90% (em torno de y 440, `HT` em `tgChar`) para aparecerem alças e decote como na arte.
+- Top feminino (`top==='top'`, frente e costas): recortado do próprio corpo = silhueta do `#tgb` (encolhida 9, mais o pescoço `R.NK[0]`)
+  ∩ área `keep` − zonas dos braços (`R.Z` ombros/bíceps/tríceps/antebraço, já com crescimento e `tgFem`; cabeça da arte `R.hm` na gata).
+  Frente: altura pelo `peito` (topo = decote/alças, faixa 30 abaixo do peitoral), cavas até a axila, sombras das taças pelas zonas do peito.
+  Costas: nadador pela zona `costas`. Só a cor (`tank`) muda; logo na faixa. Depois redesenha o contorno do ombro (`R.NK[1]`).
 - Pescoço das cabeças desenhadas: `TG_NECK` (espaço da arte forte, preparado em `R.NK` e desenhado com o `path()` do morph, então segue
   crescimento e feminino). O último caminho é a área cortada do corpo (máscara `tgnk` no `#tgb`) para tirar as pontas da juba do tigre
   e deixar trapézio/ombro lisos. Calçado fixo: só tênis (`charSVG` força `shoe:'tenis'`); o editor mostra só a cor do tênis.
