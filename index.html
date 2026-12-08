@@ -635,8 +635,8 @@ textarea:focus{border-color:var(--accent);outline:none}
       </div>
       <p class="note" style="margin:-6px 0 0">Altura e idade calculam seu IMC e deixam a meta de calorias mais precisa. Ninguém mais vê esses dados.</p>
       <div class="lookprev" id="oPrevBox"><svg id="oPrev" viewBox="20 6 260 444" role="img" aria-label="Prévia do personagem"></svg><button class="btn sm" id="oPrevFlip" type="button">Ver de costas</button></div>
-      <div class="field"><span class="label">Personagem</span><div class="seg" id="oSp"></div><span class="note" style="margin-top:4px">Humano tem versão masculina e feminina. Tigre, touro, tubarão-martelo e jacaré são masculinos; gata, coelha e gavião são femininos.</span></div>
-      <div class="field" id="oBaseF"><span class="label">Corpo base</span><div class="seg" id="oBase"></div></div>
+      <div class="field" id="oBaseF"><span class="label">Gênero</span><div class="seg" id="oBase"></div></div>
+      <div class="field"><span class="label">Personagem</span><div class="seg" id="oSp"></div></div>
       <div class="field"><span class="label" id="oSkinL">Tom de pele</span><div class="swatches" id="oSkin"></div></div>
       <div class="field" id="oHairF"><span class="label">Cabelo</span><div class="seg" id="oHair"></div></div>
       <div class="field" id="oTopF"><span class="label" id="oTopL">Parte de cima</span><div class="seg" id="oTop"></div><div class="swatches" id="oTank"></div></div>
@@ -861,8 +861,8 @@ textarea:focus{border-color:var(--accent);outline:none}
             <div class="field"><label class="label" for="pSex">Sexo (para os cálculos)</label><select id="pSex"><option value="m">Masculino</option><option value="f">Feminino</option></select></div>
           </div>
           <div class="lookprev" id="pPrevBox"><svg id="pPrev" viewBox="20 6 260 444" role="img" aria-label="Prévia do personagem"></svg><button class="btn sm" id="pPrevFlip" type="button">Ver de costas</button></div>
-      <div class="field"><span class="label">Personagem</span><div class="seg" id="pSp"></div><span class="note" style="margin-top:4px">Humano tem versão masculina e feminina. Tigre, touro, tubarão-martelo e jacaré são masculinos; gata, coelha e gavião são femininos.</span></div>
-      <div class="field" id="pBaseF"><span class="label">Corpo base</span><div class="seg" id="pBase"></div></div>
+      <div class="field" id="pBaseF"><span class="label">Gênero</span><div class="seg" id="pBase"></div></div>
+      <div class="field"><span class="label">Personagem</span><div class="seg" id="pSp"></div></div>
           <div class="field"><span class="label" id="pSkinL">Tom de pele</span><div class="swatches" id="pSkin"></div></div>
           <div class="field" id="pHairF"><span class="label">Cabelo</span><div class="seg" id="pHair"></div></div>
           <div class="field" id="pTopF"><span class="label" id="pTopL">Parte de cima</span><div class="seg" id="pTop"></div><div class="swatches" id="pTank"></div></div>
@@ -3360,8 +3360,8 @@ function renderLift(){
 function lookControls(pre,lk,onChange,lvl){
   lvl=lvl||1;
   const sp=SPECIES[lk.sp], fi=lk.base==='f'?1:0;
-  if($(pre+'Sp'))$(pre+'Sp').innerHTML=SPS.map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.sp===v}">${nm[fi]}</button>`).join('');
-  if($(pre+'HairF'))$(pre+'HairF').hidden=!!sp; if($(pre+'BaseF'))$(pre+'BaseF').hidden=!!sp; if($(pre+'SkinL'))$(pre+'SkinL').textContent=sp?'Pelagem':'Tom de pele';
+  if($(pre+'Sp'))$(pre+'Sp').innerHTML=SPS.filter(([v])=>v==='humano'||SPECIES[v].g===lk.base).map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.sp===v}">${nm[fi]}</button>`).join('');
+  if($(pre+'HairF'))$(pre+'HairF').hidden=!!sp; if($(pre+'SkinL'))$(pre+'SkinL').textContent=sp?'Pelagem':'Tom de pele';
   if($(pre+'Shoe'))$(pre+'Shoe').innerHTML=SHOES.map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.shoe===v}">${nm}</button>`).join('');
   if($(pre+'Shc'))$(pre+'Shc').innerHTML=SHOEC.map((c,i)=>`<button class="sw" style="--c:${c}" data-i="${i}" aria-pressed="${lk.shc===i}" aria-label="Cor do calçado"></button>`).join('');
   $(pre+'Base').innerHTML=BASES.map(([v,n])=>`<button data-v="${v}" aria-pressed="${lk.base===v}">${n}</button>`).join('');
@@ -3377,7 +3377,7 @@ function lookControls(pre,lk,onChange,lvl){
     if($(pre+'BotL'))$(pre+'BotL').textContent='Cor do short'}
   const on=(id,sel,fn)=>{$(pre+id).onclick=e=>{const b=e.target.closest(sel);if(b&&!b.disabled){fn(b);onChange()}}};
   if($(pre+'Sp'))on('Sp','button',b=>{lk.sp=b.dataset.v;lk.skin=0;if(SPECIES[lk.sp])lk.base=SPECIES[lk.sp].g}); if($(pre+'Shoe'))on('Shoe','button',b=>lk.shoe=b.dataset.v); if($(pre+'Shc'))on('Shc','.sw',b=>lk.shc=+b.dataset.i);
-  on('Base','button',b=>lk.base=b.dataset.v); on('Hair','button',b=>lk.hair=b.dataset.v); on('Skin','.sw',b=>lk.skin=+b.dataset.i);
+  on('Base','button',b=>{lk.base=b.dataset.v;if(SPECIES[lk.sp]&&SPECIES[lk.sp].g!==lk.base){lk.sp='humano';lk.skin=0}}); on('Hair','button',b=>lk.hair=b.dataset.v); on('Skin','.sw',b=>lk.skin=+b.dataset.i);
   on('Top','button',b=>lk.top=b.dataset.v); on('Tank','.sw',b=>lk.tank=b.dataset.c);
   on('Bottom','button',b=>lk.bottom=b.dataset.v); on('Botc','.sw',b=>lk.botc=+b.dataset.i);
   on('Acc','button',b=>{const v=b.dataset.v;lk.acc=lk.acc.includes(v)?lk.acc.filter(x=>x!==v):[...lk.acc,v]});

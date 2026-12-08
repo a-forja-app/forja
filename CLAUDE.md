@@ -79,6 +79,8 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   (`tgHead`: touro, tubarão-martelo, jacaré, coelha, gaviã, humano com `hHair`) são desenhadas no mesmo estilo, com olhos `hEyes` e boca `hMouth` por humor.
   Nas costas, sem cauda da arte: a cauda do tigre sai por máscara e é refeita espelhando; `R.tp` remenda o short onde ficava a base da cauda.
 - Humor: o próprio personagem usa `myMood()` (sem água nem comida hoje = triste, um pouco = neutro, água + refeições = feliz); fichas de outros usam a vitalidade (`tgMoodV`).
+- Gênero no editor (`oBase`/`pBase`, rótulo "Gênero") vem antes de Personagem e filtra a lista (`lookControls`: humano + espécies com `g` igual);
+  trocar o gênero com espécie do outro gênero volta para humano. Feminino sempre de top (só a cor muda), masculino sempre sem camisa.
 - Prévia fixa (`.lookprev`, `drawPrev`) no Perfil e na criação (celular) enquanto monta o visual.
 - `P.lookV<2` mostra o convite "Novos personagens" (Hoje e Perfil) até a pessoa tocar em "Pronto, é esse".
 - XP do músculo aparece na hora (prévia do dia); o tamanho muda ao fechar o dia (`processDay`).
