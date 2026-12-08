@@ -2078,8 +2078,8 @@ function tgChar(M,lk,V,opt,u,mini,back,F,SPc,FU,BOT){
   if(back&&!artHead)s+=tgTail(sp,pal,u);
   // CABEÇA
   const H=tgHead(sp,back,mood,pal,lk,F,u,FU,SPc);
-  s+=H.svg;
-  s+=tgHeadAcc(H.a,acc,tank,back,u);
+  const HY=F&&!artHead?45:0,HS=F&&!artHead?.9:1,HT=HY||HS!==1?`translate(691 ${440-HY}) scale(${HS}) translate(-691 -440)`:'';
+  s+=(HT?`<g transform="${HT}">`:'')+H.svg+tgHeadAcc(H.a,acc,tank,back,u)+(HT?'</g>':'');
   return{svg:`<g transform="${TGM_TF}">${s}</g>`,hits:R.hits,badge:R.badge};
 }
 // Acessórios da cabeça a partir das âncoras de cada cabeça: a={cx,top,fy,hw,eyes:[[x,y],[x,y]],er,ears:[[x,y],[x,y]],ey}

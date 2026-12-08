@@ -70,6 +70,7 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   preparado em `R.R.TP` (e `R.R.TL` = ponto do logo) e recolorido pela cor escolhida (`tank`); segue o crescimento e `tgFem`. Costas = nadador
   (forma `C.regata` com recorte `sh.cut`, faixa inferior e logo). `tgFem` aproxima braços/ombros das proporções dessa arte.
   No corpo magro o top desce até 40 (`(1-g.peito)*40`) para cobrir o peitoral.
+  Feminino com cabeça desenhada: a cabeça sobe 45 e fica 90% (em torno de y 440, `HT` em `tgChar`) para aparecerem alças e decote como na arte.
 - Pescoço das cabeças desenhadas: `TG_NECK` (espaço da arte forte, preparado em `R.NK` e desenhado com o `path()` do morph, então segue
   crescimento e feminino). O último caminho é a área cortada do corpo (máscara `tgnk` no `#tgb`) para tirar as pontas da juba do tigre
   e deixar trapézio/ombro lisos. Calçado fixo: só tênis (`charSVG` força `shoe:'tenis'`); o editor mostra só a cor do tênis.
