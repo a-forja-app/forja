@@ -1,7 +1,7 @@
 /* Service worker da Forja: deixa o app abrir sem internet.
    Arquivos do próprio app: busca na rede primeiro e guarda cópia; sem rede, usa a cópia.
    Fontes do Google: cópia primeiro. Supabase (dados e fotos) nunca passa pelo cache. */
-const VERSION = 'forja-v29';
+const VERSION = 'forja-v30';
 const SHELL = ['./', './index.html', './config.js', './supabase.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './data/taco.json'];
 

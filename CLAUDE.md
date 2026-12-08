@@ -82,6 +82,15 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   `a={cx,top,fy,hw,eyes,er,ears}` que cada cabeça devolve). Tigre e gata usam a cabeça da arte e `TIGER_FACE` (sad/neutral/happy); as outras cabeças
   (`tgHead`: touro, tubarão-martelo, jacaré, coelha, gaviã, humano com `hHair`) são desenhadas no mesmo estilo, com olhos `hEyes` e boca `hMouth` por humor.
   Nas costas, sem cauda da arte: a cauda do tigre sai por máscara e é refeita espelhando; `R.tp` remenda o short onde ficava a base da cauda.
+- CORPO FEMININO NOVO (coelha, gata, gaviã; `charSVG` chama `tfChar` quando `lk.base==='f'`): arte própria `FEMART` (magra `T` e forte `M`,
+  frente `f` e costas `b`), já convertida para o espaço da arte do tigre (`x'=80+.95x, y'=.95y` dos SVGs originais 1287x1989).
+  Camadas `[cor,d,etiqueta]`: k contorno, o pelo, p top, s short, h tênis, q pompom, . fixo. `tfCols` recolore pela claridade
+  (pelo pela `pal.fur`, top pela cor `tank`, short, tênis, pompom pela `pal.light`). `tfMorph`: como a frente do tigre, a magra é entortada até a
+  forte (grade `tm`) e a forte até a magra (`mt`), grades de fluxo óptico (OpenCV DIS) passo 32; a forte aparece por músculo pelas zonas do tigre
+  (`tgPrep(...).Z` com `tgFem`), que também dão os toques (`.mhit`) e os números. Coelha usa a cabeça e o pompom da arte; as outras tiram a
+  cabeça por máscara (`o.cut`/curva acima do pescoço), o pompom vira short, e entra a cabeça da espécie (gata: cabeça da arte do tigre via
+  `tgMorph` recortada; gaviã: `tgHead`) e a cauda (`tgTail`, inclui gata). O top é parte da arte (o bloco antigo de top não é usado aqui).
+- `mini` (avatares): filtros usam `<feOffset/>` no lugar do desfoque (filtro vazio escondia o corpo).
 - Humor: o próprio personagem usa `myMood()` (sem água nem comida hoje = triste, um pouco = neutro, água + refeições = feliz); fichas de outros usam a vitalidade (`tgMoodV`).
 - Só personagens animais (`SPS` sem humano; cabelo escondido). Gênero no editor (`oBase`/`pBase`) vem antes de Personagem e filtra a lista
   (`lookControls`: espécies com `g` igual); trocar o gênero leva à primeira espécie dele. Saves com humano (`isHumanLook`): ao abrir o app vão para
