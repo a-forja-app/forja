@@ -69,6 +69,10 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - Top feminino (`top==='top'`): frente = `TOPF` ([brilho relativo, caminho no espaço da frente forte], tirado da arte vetorizada da coelha que o usuário mandou),
   preparado em `R.R.TP` (e `R.R.TL` = ponto do logo) e recolorido pela cor escolhida (`tank`); segue o crescimento e `tgFem`. Costas = nadador
   (forma `C.regata` com recorte `sh.cut`, faixa inferior e logo). `tgFem` aproxima braços/ombros das proporções dessa arte.
+  No corpo magro o top desce até 40 (`(1-g.peito)*40`) para cobrir o peitoral.
+- Pescoço das cabeças desenhadas: `TG_NECK` (espaço da arte forte, preparado em `R.NK` e desenhado com o `path()` do morph, então segue
+  crescimento e feminino). O último caminho é a área cortada do corpo (máscara `tgnk` no `#tgb`) para tirar as pontas da juba do tigre
+  e deixar trapézio/ombro lisos. Calçado fixo: só tênis (`charSVG` força `shoe:'tenis'`); o editor mostra só a cor do tênis.
 - Roupas (`tgChar`, bloco ROUPAS): cada peça = (forma da peça engordada) ∩ (silhueta do próprio corpo `#tgb{u}`, via filtro `sil`). Assim seguem
   músculos, espécie e feminino. `wear(k,d,cor,o,W,inner,cut,add,neck,drop,sh)`: `add` soma áreas sem pele na arte (quadril sob o short, remendo da cauda
   `R.R.tp` nas costas), `neck` = elipse da gola, `sh` = ombro liso para cabeças desenhadas, com calça a blusa é cortada abaixo do cós (y 980, só no tronco).

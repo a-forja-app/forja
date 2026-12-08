@@ -641,7 +641,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div class="field" id="oHairF"><span class="label">Cabelo</span><div class="seg" id="oHair"></div></div>
       <div class="field" id="oTopF"><span class="label" id="oTopL">Parte de cima</span><div class="seg" id="oTop"></div><div class="swatches" id="oTank"></div></div>
       <div class="field"><span class="label" id="oBotL">Parte de baixo</span><div class="seg" id="oBottom"></div><div class="swatches" id="oBotc"></div></div>
-      <div class="field"><span class="label">Calçado</span><div class="seg" id="oShoe"></div><div class="swatches" id="oShc"></div></div>
+      <div class="field"><span class="label" id="oShoeL">Calçado</span><div class="seg" id="oShoe"></div><div class="swatches" id="oShc"></div></div>
       <div class="field" id="oAccF"><span class="label">Acessórios</span><div class="seg" id="oAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
       <p class="note" id="oErr" style="color:var(--bad);margin:0" hidden></p>
       <button class="btn primary" id="oCreate" style="padding:15px;font-size:16px">Criar personagem</button>
@@ -867,7 +867,7 @@ textarea:focus{border-color:var(--accent);outline:none}
           <div class="field" id="pHairF"><span class="label">Cabelo</span><div class="seg" id="pHair"></div></div>
           <div class="field" id="pTopF"><span class="label" id="pTopL">Parte de cima</span><div class="seg" id="pTop"></div><div class="swatches" id="pTank"></div></div>
       <div class="field"><span class="label" id="pBotL">Parte de baixo</span><div class="seg" id="pBottom"></div><div class="swatches" id="pBotc"></div></div>
-      <div class="field"><span class="label">Calçado</span><div class="seg" id="pShoe"></div><div class="swatches" id="pShc"></div></div>
+      <div class="field"><span class="label" id="pShoeL">Calçado</span><div class="seg" id="pShoe"></div><div class="swatches" id="pShc"></div></div>
       <div class="field" id="pAccF"><span class="label">Acessórios</span><div class="seg" id="pAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
         </div>
         <div class="card stack" id="groupCard">
@@ -1861,7 +1861,7 @@ function tgPrep(back){
     R.L=TIGER_B.L.map((l,i)=>pair(l[1],TIGER_TB.L[i][1]));R.S=TGX.st.B.map((d,i)=>pair(d,TGX.st.TB[i]));
     R.Z={};for(const k in TIGER_B.Z)R.Z[k]=TIGER_B.Z[k].map((d,i)=>pair(d,TIGER_TB.Z[k][i]));
     for(const k in TGX.cl.b)R.C[k]=fromB(TGX.cl.b[k]);
-    R.tail=fromB(TGX.tail);R.hm=TGX.hm.b;
+    R.tail=fromB(TGX.tail);R.hm=TGX.hm.b;R.NK=TG_NECK.b.map(fromB);
     const fromTB=d=>mk(d,(x,y)=>{const ex=bil(bt,x,y,0),ey=bil(bt,x,y,1);return[x,y,-ex,-ey,x-ex,y-ey]});
     R.C.hip=fromTB('M505 958 L472 1060 L450 1180 L442 1262 L600 1272 L662 1272 L684 1196 L699 1196 L721 1272 L783 1272 L941 1262 L933 1180 L911 1060 L878 958 Z');
     R.tp=fromTB('M642 1026 L732 1026 L734 1118 L716 1150 L702 1170 L692 1208 L668 1216 L650 1166 L640 1096 Z');R.ts=fromTB('M694 1030 L694 1160');
@@ -1873,7 +1873,7 @@ function tgPrep(back){
     R.T=TIGER_T.L.map((l,i)=>i>=23&&i<=68?{f:fromT(l[1])}:fromT(l[1]));R.L=TIGER_M.L.map((l,i)=>i>=27&&i<=74?{f:fromM(l[1])}:fromM(l[1]));
     R.TS=TGX.st.T.map(fromT);R.LS=TGX.st.M.map(fromM);
     for(const k in TGX.cl.f)R.C[k]=fromM(TGX.cl.f[k]);
-    R.TP=TOPF.map(l=>fromM(l[1]));R.TL=fromM('M691 707');
+    R.TP=TOPF.map(l=>fromM(l[1]));R.TL=fromM('M691 707');R.NK=TG_NECK.f.map(fromM);
     R.C.hip=fromT('M505 958 L472 1060 L450 1180 L442 1262 L600 1272 L662 1272 L684 1196 L699 1196 L721 1272 L783 1272 L941 1262 L933 1180 L911 1060 L878 958 Z');
     R.hm=TGX.hm.f;
   }
@@ -2009,7 +2009,8 @@ function tgChar(M,lk,V,opt,u,mini,back,F,SPc,FU,BOT){
   const ex={F,noHead:!artHead,keepTail,redrawTail:true,hide:(bt!=='short'?'s':'')+(pal.bare?'hw':'')};
   const R=tgMorph(back,M,pal,mood,u,mini,ex),C=R.R.C,path=R.path;
   let s=(pal.bare?tgFeet(back,pal,lk.shoe,F,sp,u):'')+`<g id="tgb${u}">${R.svg}</g>`;
-  if(!artHead)s+=tgNeck(back,pal.fur);
+  if(!artHead){s=s.replace(`<g id="tgb${u}">`,`<mask id="tgnk${u}" maskUnits="userSpaceOnUse" x="-40" y="-40" width="1463" height="1931"><rect x="-40" y="-40" width="1463" height="1931" fill="#fff"/><path d="${path(R.R.NK[back?2:3])}" fill="#000"/></mask><g id="tgb${u}" mask="url(#tgnk${u})">`);
+    s+=tgNeck(back,pal.fur,R.R,path,u)}
   const ol=(d,fill,w)=>`<path d="${d}" fill="${fill}" stroke="${TK}" stroke-width="${w||12}" stroke-linejoin="round"/>`;
   // ROUPAS: cada peça = (forma da peça, engordada) ∩ (silhueta do próprio corpo, um pouco maior). Assim ela acompanha
   // o tamanho de cada músculo e de cada personagem. A silhueta vem do corpo desenhado (filtro: tudo vira branco, depois engorda/afina).
@@ -2044,9 +2045,9 @@ function tgChar(M,lk,V,opt,u,mini,back,F,SPc,FU,BOT){
   if(top==='top'){const tone=k=>k<.45?TK:k<=1?shade(tank,k-1):shade(tank,Math.min(.6,(k-1)*2.2)),fx=(x,y)=>F?Math.round(tgFem(x,y)):x;
     if(!back){
       // frente: o top da arte (camadas na cor escolhida), com contorno pela silhueta do corpo
-      const L=R.R.TP.map(path),all=L.filter((d,i)=>TOPF[i][0]>=.45).join(' ');
+      const dy=Math.round((1-(R.g.peito||0))*40),sy=d=>{let k=0;return d.replace(/-?\d+(\.\d+)?/g,n=>k++%2?String(+n+dy):n)},L=R.R.TP.map(d=>sy(path(d))),all=L.filter((d,i)=>TOPF[i][0]>=.45).join(' ');
       const g=L.map((d,i)=>`<path fill="${tone(TOPF[i][0])}" d="${d}"/>`).join('');
-      const lp=path(R.R.TL).match(/-?\d+/g).map(Number),bd=tone(.83);
+      const lp=sy(path(R.R.TL)).match(/-?\d+/g).map(Number),bd=tone(.83);
       s+=wear('t',all,tank,2,8,g+LOGO(lp[0],lp[1]+2,.3,emC(bd),bd),null,artHead?null:all,null,0,null);
     }else{
       // costas: modelo nadador (alças se juntam no meio das costas), elástico embaixo e logo
@@ -2138,12 +2139,18 @@ function hMouth(cx,y,w,mood,o,u){o=o||{};
   if(o.teeth&&mood!=='sad')for(let i=-2;i<=2;i++)s+=`<path d="M${cx+i*w*.32-w*.1} ${y+w*.08} L${cx+i*w*.32} ${y+w*.3} L${cx+i*w*.32+w*.1} ${y+w*.08} Z" fill="#fff" stroke="${TK}" stroke-width="5"/>`;
   return s+`<path d="${d}" fill="none" stroke="${TK}" stroke-width="12" stroke-linecap="round"/>`}
 // pescoço/ombros no lugar da juba do tigre (fica embaixo das roupas)
-function tgNeck(back,f){
-  if(back)return`<path d="M478 398 C505 425 530 448 560 450 C590 448 615 436 640 420 L640 360 L742 360 L742 420 C767 436 792 448 822 450 C852 448 877 425 904 398 L880 472 L691 486 L502 472 Z" fill="${f}"/>`
-    +`<path d="M478 398 C505 425 530 448 560 450 C590 448 615 436 640 420 M742 420 C767 436 792 448 822 450 C852 448 877 425 904 398" fill="none" stroke="${TK}" stroke-width="14" stroke-linecap="round"/>`;
-  return`<path d="M440 494 C470 474 540 450 594 432 L594 360 L788 360 L788 432 C842 450 912 474 942 500 L942 514 C860 520 760 540 691 556 C622 540 522 520 440 512 Z" fill="${f}"/>`
-    +`<path d="M440 494 C470 474 540 450 594 432 L594 380 M788 380 L788 432 C842 450 912 474 942 500" fill="none" stroke="${TK}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`
-    +`<path d="M600 452 Q691 520 782 452" fill="none" stroke="${shade(f,-.25)}" stroke-width="10" stroke-linecap="round" opacity=".6"/>`;
+// pescoço das cabeças desenhadas (espaço da arte forte; segue o crescimento e o corpo feminino pelo path() do tgMorph)
+const TG_NECK={
+  b:['M520 462 C560 455 610 440 640 420 L640 360 L742 360 L742 420 C772 440 822 455 862 462 L866 482 L691 494 L516 482 Z',
+     'M462 468 C485 465 500 464 520 462 C560 455 610 440 640 420 M742 420 C772 440 822 455 862 462 C882 464 897 465 920 468',
+     'M-40 -40 L1423 -40 L1423 466 L920 468 C897 465 882 464 862 462 C822 455 772 440 742 420 L640 420 C610 440 560 455 520 462 C500 464 485 465 462 468 L-40 466 Z'],
+  f:['M440 494 C470 474 540 450 594 432 L594 360 L788 360 L788 432 C842 450 912 474 942 500 L942 514 C860 520 760 540 691 556 C622 540 522 520 440 512 Z',
+     'M332 580 C360 530 405 502 440 497 C470 474 540 450 594 432 L594 380 M788 380 L788 432 C842 450 912 474 942 497 C977 502 1022 530 1050 580','M600 452 Q691 520 782 452',
+     'M-40 -40 L1423 -40 L1423 640 L1083 640 C1070 600 1060 590 1050 580 C1022 530 977 502 942 497 C912 474 842 450 788 432 L594 432 C540 450 470 474 440 497 C405 502 360 530 332 580 C322 590 312 600 300 640 L-40 640 Z']};
+function tgNeck(back,f,R,path,u){const N=R.NK.map(path);R={u};
+  if(back)return`<linearGradient id="tgnf${R.u}" gradientUnits="userSpaceOnUse" x1="0" y1="440" x2="0" y2="494"><stop offset="0" stop-color="${f}"/><stop offset="1" stop-color="${f}" stop-opacity="0"/></linearGradient><path d="${N[0]}" fill="url(#tgnf${R.u})"/><path d="${N[1]}" fill="none" stroke="${TK}" stroke-width="14" stroke-linecap="round"/>`;
+  return`<path d="${N[0]}" fill="${f}"/><path d="${N[1]}" fill="none" stroke="${TK}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`
+    +`<path d="${N[2]}" fill="none" stroke="${shade(f,-.25)}" stroke-width="10" stroke-linecap="round" opacity=".6"/>`;
 }
 // cabelo humano (frente/costas)
 function hHair(st,back,u){const C=HAIRC,Hh=HAIRH;let s='';
@@ -2280,7 +2287,7 @@ function myMood(){const t=P&&P.today;if(!t)return null;const ml=Number(t.waterMl
 // O que a pessoa escolheu antes continua salvo no look; só não é desenhado. Para religar, ponha CLOTHES_ON=true.
 const CLOTHES_ON=false;
 function charSVG(m0,v,lk,opt){
-  if(!CLOTHES_ON&&lk)lk={...lk,top:'top',bottom:'short',acc:[]};
+  if(!CLOTHES_ON&&lk)lk={...lk,top:'top',bottom:'short',acc:[],shoe:'tenis'};
   opt=opt||{}; const u=opt.uid||'c', mini=!!opt.mini, back=opt.view==='b', sel=opt.sel||null, pulse=opt.pulse||{};
   const M=sanitizeMass(m0), n=k=>M[k]/100, V=v/100, cx=150, F=lk.base==='f';
   const SPc=SPECIES[lk.sp]||null, FU=SPc?SPc.furs[(lk.skin||0)%SPc.furs.length]:null, pz=(seed,x1,y1,x2,y2)=>FU?furPat(FU,x1,y1,x2,y2,seed):'';
@@ -3374,7 +3381,7 @@ function lookControls(pre,lk,onChange,lvl){
   $(pre+'Acc').innerHTML=ACCS.map(([v,n,lv])=>`<button data-v="${v}" aria-pressed="${lk.acc.includes(v)}" ${lvl<lv?'disabled':''}>${n}${lvl<lv?`<small>nível ${lv}</small>`:''}</button>`).join('');
   if(!CLOTHES_ON){const F=lk.base==='f';$(pre+'Top').hidden=true;$(pre+'Bottom').hidden=true;
     if($(pre+'AccF'))$(pre+'AccF').hidden=true;if($(pre+'TopF'))$(pre+'TopF').hidden=!F;if($(pre+'TopL'))$(pre+'TopL').textContent='Cor do top';
-    if($(pre+'BotL'))$(pre+'BotL').textContent='Cor do short'}
+    if($(pre+'BotL'))$(pre+'BotL').textContent='Cor do short';if($(pre+'Shoe'))$(pre+'Shoe').hidden=true;if($(pre+'ShoeL'))$(pre+'ShoeL').textContent='Cor do tênis'}
   const on=(id,sel,fn)=>{$(pre+id).onclick=e=>{const b=e.target.closest(sel);if(b&&!b.disabled){fn(b);onChange()}}};
   if($(pre+'Sp'))on('Sp','button',b=>{lk.sp=b.dataset.v;lk.skin=0;if(SPECIES[lk.sp])lk.base=SPECIES[lk.sp].g}); if($(pre+'Shoe'))on('Shoe','button',b=>lk.shoe=b.dataset.v); if($(pre+'Shc'))on('Shc','.sw',b=>lk.shc=+b.dataset.i);
   on('Base','button',b=>{lk.base=b.dataset.v;if(SPECIES[lk.sp]&&SPECIES[lk.sp].g!==lk.base){lk.sp='humano';lk.skin=0}}); on('Hair','button',b=>lk.hair=b.dataset.v); on('Skin','.sw',b=>lk.skin=+b.dataset.i);
