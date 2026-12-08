@@ -639,10 +639,10 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div class="field" id="oBaseF"><span class="label">Corpo base</span><div class="seg" id="oBase"></div></div>
       <div class="field"><span class="label" id="oSkinL">Tom de pele</span><div class="swatches" id="oSkin"></div></div>
       <div class="field" id="oHairF"><span class="label">Cabelo</span><div class="seg" id="oHair"></div></div>
-      <div class="field"><span class="label">Parte de cima</span><div class="seg" id="oTop"></div><div class="swatches" id="oTank"></div></div>
-      <div class="field"><span class="label">Parte de baixo</span><div class="seg" id="oBottom"></div><div class="swatches" id="oBotc"></div></div>
+      <div class="field" id="oTopF"><span class="label" id="oTopL">Parte de cima</span><div class="seg" id="oTop"></div><div class="swatches" id="oTank"></div></div>
+      <div class="field"><span class="label" id="oBotL">Parte de baixo</span><div class="seg" id="oBottom"></div><div class="swatches" id="oBotc"></div></div>
       <div class="field"><span class="label">Calçado</span><div class="seg" id="oShoe"></div><div class="swatches" id="oShc"></div></div>
-      <div class="field"><span class="label">Acessórios</span><div class="seg" id="oAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
+      <div class="field" id="oAccF"><span class="label">Acessórios</span><div class="seg" id="oAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
       <p class="note" id="oErr" style="color:var(--bad);margin:0" hidden></p>
       <button class="btn primary" id="oCreate" style="padding:15px;font-size:16px">Criar personagem</button>
       <p class="note" style="margin:0;font-size:12.5px">A Forja ajuda e motiva, mas não substitui o acompanhamento de médico, nutricionista ou profissional de educação física.</p>
@@ -865,10 +865,10 @@ textarea:focus{border-color:var(--accent);outline:none}
       <div class="field" id="pBaseF"><span class="label">Corpo base</span><div class="seg" id="pBase"></div></div>
           <div class="field"><span class="label" id="pSkinL">Tom de pele</span><div class="swatches" id="pSkin"></div></div>
           <div class="field" id="pHairF"><span class="label">Cabelo</span><div class="seg" id="pHair"></div></div>
-          <div class="field"><span class="label">Parte de cima</span><div class="seg" id="pTop"></div><div class="swatches" id="pTank"></div></div>
-      <div class="field"><span class="label">Parte de baixo</span><div class="seg" id="pBottom"></div><div class="swatches" id="pBotc"></div></div>
+          <div class="field" id="pTopF"><span class="label" id="pTopL">Parte de cima</span><div class="seg" id="pTop"></div><div class="swatches" id="pTank"></div></div>
+      <div class="field"><span class="label" id="pBotL">Parte de baixo</span><div class="seg" id="pBottom"></div><div class="swatches" id="pBotc"></div></div>
       <div class="field"><span class="label">Calçado</span><div class="seg" id="pShoe"></div><div class="swatches" id="pShc"></div></div>
-      <div class="field"><span class="label">Acessórios</span><div class="seg" id="pAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
+      <div class="field" id="pAccF"><span class="label">Acessórios</span><div class="seg" id="pAcc"></div><span class="note">Alguns acessórios desbloqueiam conforme você sobe de nível.</span></div>
         </div>
         <div class="card stack" id="groupCard">
           <div class="ch"><div class="tile a"><span data-ic="trophy"></span></div><h2>Grupos</h2></div>
@@ -2268,7 +2268,11 @@ function tgTail(sp,pal,u){const fur=pal.fur,lt=pal.light,mk=shade(fur,-.38);
   return''}
 function myMood(){const t=P&&P.today;if(!t)return null;const ml=Number(t.waterMl)||0,ml_=dayFood(P).logged;
   if(ml<=0&&!ml_)return'sad';const sc=Math.min(1,ml/waterGoalFor(P,false))+Math.min(3,ml_)/3;return sc>=1.3?'happy':'neutral'}
+// Roupas e acessórios desligados por enquanto (não encaixavam bem): todos de short, feminino com top esportivo.
+// O que a pessoa escolheu antes continua salvo no look; só não é desenhado. Para religar, ponha CLOTHES_ON=true.
+const CLOTHES_ON=false;
 function charSVG(m0,v,lk,opt){
+  if(!CLOTHES_ON&&lk)lk={...lk,top:'top',bottom:'short',acc:[]};
   opt=opt||{}; const u=opt.uid||'c', mini=!!opt.mini, back=opt.view==='b', sel=opt.sel||null, pulse=opt.pulse||{};
   const M=sanitizeMass(m0), n=k=>M[k]/100, V=v/100, cx=150, F=lk.base==='f';
   const SPc=SPECIES[lk.sp]||null, FU=SPc?SPc.furs[(lk.skin||0)%SPc.furs.length]:null, pz=(seed,x1,y1,x2,y2)=>FU?furPat(FU,x1,y1,x2,y2,seed):'';
@@ -3360,6 +3364,9 @@ function lookControls(pre,lk,onChange,lvl){
   $(pre+'Bottom').innerHTML=BOTTOMS.map(([v,n])=>`<button data-v="${v}" aria-pressed="${lk.bottom===v}">${n}</button>`).join('');
   $(pre+'Botc').innerHTML=BOTCS.map((c,i)=>`<button class="sw" style="--c:${c}" data-i="${i}" aria-pressed="${lk.botc===i}" aria-label="Cor da parte de baixo"></button>`).join('');
   $(pre+'Acc').innerHTML=ACCS.map(([v,n,lv])=>`<button data-v="${v}" aria-pressed="${lk.acc.includes(v)}" ${lvl<lv?'disabled':''}>${n}${lvl<lv?`<small>nível ${lv}</small>`:''}</button>`).join('');
+  if(!CLOTHES_ON){const F=lk.base==='f';$(pre+'Top').hidden=true;$(pre+'Bottom').hidden=true;
+    if($(pre+'AccF'))$(pre+'AccF').hidden=true;if($(pre+'TopF'))$(pre+'TopF').hidden=!F;if($(pre+'TopL'))$(pre+'TopL').textContent='Cor do top';
+    if($(pre+'BotL'))$(pre+'BotL').textContent='Cor do short'}
   const on=(id,sel,fn)=>{$(pre+id).onclick=e=>{const b=e.target.closest(sel);if(b&&!b.disabled){fn(b);onChange()}}};
   if($(pre+'Sp'))on('Sp','button',b=>{lk.sp=b.dataset.v;lk.skin=0;if(SPECIES[lk.sp])lk.base=SPECIES[lk.sp].g}); if($(pre+'Shoe'))on('Shoe','button',b=>lk.shoe=b.dataset.v); if($(pre+'Shc'))on('Shc','.sw',b=>lk.shc=+b.dataset.i);
   on('Base','button',b=>lk.base=b.dataset.v); on('Hair','button',b=>lk.hair=b.dataset.v); on('Skin','.sw',b=>lk.skin=+b.dataset.i);
