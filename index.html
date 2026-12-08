@@ -706,7 +706,7 @@ textarea:focus{border-color:var(--accent);outline:none}
       <!-- HOJE -->
       <div id="tab-hoje" class="col">
         <div class="card stack" id="surveyCard" hidden></div>
-        <div class="card newlook" id="lookNewH" hidden><b>Novos personagens chegaram!</b><span>Agora dá para ser tigre, touro, tubarão-martelo, jacaré, gata, coelha ou gavião e usar roupas, calçados e acessórios novos. Recrie seu personagem no Perfil. Nível, XP e treinos continuam iguais.</span><div class="row"><button class="btn sm primary" id="lookGo">Recriar meu personagem</button></div></div>
+        <div class="card newlook" id="lookNewH" hidden><b>Novos personagens chegaram!</b><span>A Forja agora tem só personagens animais: tigre, touro, tubarão-martelo, jacaré, gata, coelha e gavião. Escolha o seu no Perfil. Nível, XP e treinos continuam iguais.</span><div class="row"><button class="btn sm primary" id="lookGo">Recriar meu personagem</button></div></div>
         <div class="card stack" id="pushNudge" hidden></div>
         <div class="card stack">
           <div class="ch"><div class="tile w"><span data-ic="drop"></span></div><h2>Água</h2><span class="note" id="waterCalc"></span></div>
@@ -851,7 +851,7 @@ textarea:focus{border-color:var(--accent);outline:none}
         </div>
         <div class="card stack" style="gap:18px">
           <div class="ch"><div class="tile"><span data-ic="user"></span></div><h2>Perfil e metas</h2></div>
-          <div class="newlook" id="lookNewP" hidden><b>Novos personagens chegaram!</b><span>Escolha seu personagem (humano ou um dos 7 animais) e monte o visual com as roupas, calçados e acessórios novos logo abaixo. Seu progresso continua o mesmo.</span><div class="row"><button class="btn sm primary" id="lookDone">Pronto, é esse</button></div></div>
+          <div class="newlook" id="lookNewP" hidden><b id="lookNewPT">Novos personagens chegaram!</b><span id="lookNewPS"></span><div class="row"><button class="btn sm primary" id="lookDone">Pronto, é esse</button></div></div>
           <div class="fields">
             <div class="field"><label class="label" for="pNick">Apelido no ranking</label><input type="text" id="pNick" maxlength="18"></div>
             <div class="field"><label class="label" for="pGoal">Objetivo</label><select id="pGoal"><option value="perder">Perder gordura</option><option value="ganhar">Ganhar massa</option><option value="manter">Manter e ficar forte</option></select></div>
@@ -1188,7 +1188,8 @@ const SPECIES={
   gaviao:{n:'Gavião',g:'f',head:'bird',ear:'crest',tail:'fan',mouth:false,wings:true,furs:[
     {c:'#44506E',l:'#D3D8E2',m:'#2A3248',pat:'penas'},{c:'#7A5636',l:'#EBDCC6',m:'#4A321E',pat:'penas'},
     {c:'#A0522D',l:'#F1DCC8',m:'#5E2E16',pat:'penas'},{c:'#6F7680',l:'#E4E6EA',m:'#41464E',pat:'penas'}]}};
-const SPS=[['humano',['Humano','Humana']],...Object.entries(SPECIES).map(([k,v])=>[k,[v.n,v.n]])];
+const SPS=Object.entries(SPECIES).map(([k,v])=>[k,[v.n,v.n]]);   // só animais (humano saiu; saves antigos com humano são levados ao editor)
+const isHumanLook=lk=>!SPECIES[(lk||{}).sp];
 const SHOES=[['tenis','Tênis'],['cano','Tênis de cano alto'],['chinelo','Chinelo'],['descalco','Descalço']];
 const SHOEC=['#FBFBFD','#1E2026','#FF6A33','#2F8CFF','#22B573','#E2489C'];
 const TIERS=[[0,'Frágil'],[15,'Iniciante'],[35,'Definido'],[55,'Atlético'],[75,'Musculoso'],[90,'Elite']];
@@ -3384,8 +3385,8 @@ function renderLift(){
 function lookControls(pre,lk,onChange,lvl){
   lvl=lvl||1;
   const sp=SPECIES[lk.sp], fi=lk.base==='f'?1:0;
-  if($(pre+'Sp'))$(pre+'Sp').innerHTML=SPS.filter(([v])=>v==='humano'||SPECIES[v].g===lk.base).map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.sp===v}">${nm[fi]}</button>`).join('');
-  if($(pre+'HairF'))$(pre+'HairF').hidden=!!sp; if($(pre+'SkinL'))$(pre+'SkinL').textContent=sp?'Pelagem':'Tom de pele';
+  if($(pre+'Sp'))$(pre+'Sp').innerHTML=SPS.filter(([v])=>SPECIES[v].g===lk.base).map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.sp===v}">${nm[fi]}</button>`).join('');
+  if($(pre+'HairF'))$(pre+'HairF').hidden=true; if($(pre+'SkinL'))$(pre+'SkinL').textContent=sp?'Pelagem':'Tom de pele';
   if($(pre+'Shoe'))$(pre+'Shoe').innerHTML=SHOES.map(([v,nm])=>`<button data-v="${v}" aria-pressed="${lk.shoe===v}">${nm}</button>`).join('');
   if($(pre+'Shc'))$(pre+'Shc').innerHTML=SHOEC.map((c,i)=>`<button class="sw" style="--c:${c}" data-i="${i}" aria-pressed="${lk.shc===i}" aria-label="Cor do calçado"></button>`).join('');
   $(pre+'Base').innerHTML=BASES.map(([v,n])=>`<button data-v="${v}" aria-pressed="${lk.base===v}">${n}</button>`).join('');
@@ -3401,7 +3402,7 @@ function lookControls(pre,lk,onChange,lvl){
     if($(pre+'BotL'))$(pre+'BotL').textContent='Cor do short';if($(pre+'Shoe'))$(pre+'Shoe').hidden=true;if($(pre+'ShoeL'))$(pre+'ShoeL').textContent='Cor do tênis'}
   const on=(id,sel,fn)=>{$(pre+id).onclick=e=>{const b=e.target.closest(sel);if(b&&!b.disabled){fn(b);onChange()}}};
   if($(pre+'Sp'))on('Sp','button',b=>{lk.sp=b.dataset.v;lk.skin=0;if(SPECIES[lk.sp])lk.base=SPECIES[lk.sp].g}); if($(pre+'Shoe'))on('Shoe','button',b=>lk.shoe=b.dataset.v); if($(pre+'Shc'))on('Shc','.sw',b=>lk.shc=+b.dataset.i);
-  on('Base','button',b=>{lk.base=b.dataset.v;if(SPECIES[lk.sp]&&SPECIES[lk.sp].g!==lk.base){lk.sp='humano';lk.skin=0}}); on('Hair','button',b=>lk.hair=b.dataset.v); on('Skin','.sw',b=>lk.skin=+b.dataset.i);
+  on('Base','button',b=>{lk.base=b.dataset.v;if(!SPECIES[lk.sp]||SPECIES[lk.sp].g!==lk.base){lk.sp=SPS.find(([v])=>SPECIES[v].g===lk.base)[0];lk.skin=0}}); on('Hair','button',b=>lk.hair=b.dataset.v); on('Skin','.sw',b=>lk.skin=+b.dataset.i);
   on('Top','button',b=>lk.top=b.dataset.v); on('Tank','.sw',b=>lk.tank=b.dataset.c);
   on('Bottom','button',b=>lk.bottom=b.dataset.v); on('Botc','.sw',b=>lk.botc=+b.dataset.i);
   on('Acc','button',b=>{const v=b.dataset.v;lk.acc=lk.acc.includes(v)?lk.acc.filter(x=>x!==v):[...lk.acc,v]});
@@ -3430,7 +3431,8 @@ function renderInstall(){
     :ios?'No iPhone: abra no Safari, toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”.'
     :'No Android, abra no Chrome e toque no menu ⋮ e depois em “Instalar app”. No computador, use o ícone de instalar na barra de endereço.';
 }
-function renderLookNew(){const need=!!(P&&!(P.lookV>=2));$('lookNewP').hidden=!need;$('lookNewH').hidden=!need}
+function renderLookNew(){const hu=!!(P&&isHumanLook(P.profile.look)),need=!!(P&&(!(P.lookV>=2)||hu));$('lookNewP').hidden=!need;$('lookNewH').hidden=!need;
+  if(need){$('lookNewPT').textContent=hu?'Escolha seu novo personagem':'Novos personagens chegaram!';$('lookNewPS').textContent=hu?'A Forja agora só tem personagens animais. Escolha o seu logo abaixo e toque em "Pronto, é esse". Nível, XP e treinos continuam iguais.':'Escolha seu personagem entre os animais e monte o visual logo abaixo. Seu progresso continua o mesmo.'}}
 let prevView={o:'f',p:'f'};
 function drawPrev(pre,mass,lk){const el=$(pre+'Prev');if(!el)return;el.innerHTML=charSVG(mass,82,lk,{uid:'pv'+pre,view:prevView[pre]});$(pre+'PrevFlip').textContent=prevView[pre]==='b'?'Ver de frente':'Ver de costas'}
 function renderProfile(){
@@ -3790,7 +3792,7 @@ $('wSave').onclick=()=>{
 };
 $('liftSel').onchange=renderLift;
 $('pPrevFlip').onclick=()=>{prevView.p=prevView.p==='b'?'f':'b';drawPrev('p',P.game.mass,P.profile.look)};
-$('lookDone').onclick=()=>{P.lookV=2;track('look_new',{sp:P.profile.look.sp,top:P.profile.look.top,shoe:P.profile.look.shoe});renderLookNew();toast([['good','Personagem salvo!']]);scheduleSave()};
+$('lookDone').onclick=()=>{if(isHumanLook(P.profile.look)){toast([['bad','Escolha um dos animais primeiro.']]);$('pSp').scrollIntoView({behavior:'smooth',block:'center'});return}P.lookV=2;track('look_new',{sp:P.profile.look.sp,top:P.profile.look.top,shoe:P.profile.look.shoe});renderLookNew();toast([['good','Personagem salvo!']]);scheduleSave()};
 $('lookGo').onclick=()=>{goTab('perfil');setTimeout(()=>$('lookNewP').scrollIntoView({behavior:'smooth',block:'start'}),60)};
 $('pNick').oninput=e=>{P.profile.nick=e.target.value.trim().slice(0,18);live();scheduleSave()};
 $('pGoal').onchange=e=>{P.profile.goal=e.target.value;renderEvo();changed()};
@@ -4287,6 +4289,7 @@ function enterGame(){
   if(mode==='cloud'){try{evq=JSON.parse(localStorage.getItem('forja_evq_'+uid)||'[]')}catch(e){evq=[]} trackOpen(); flushEvents(); checkAdmin(); refreshPush();
     if(new URLSearchParams(location.search).get('src')==='push'){track('push_open');history.replaceState(null,'',location.pathname)}}
   if(!P.tutorialDone)setTimeout(openTutorial,600);
+  else if(isHumanLook(P.profile.look))setTimeout(()=>{goTab('perfil');setTimeout(()=>$('lookNewP').scrollIntoView({behavior:'smooth',block:'start'}),80)},400);
 }
 function startTimers(){
   if(timersOn)return; timersOn=true;
