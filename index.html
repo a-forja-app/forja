@@ -2020,6 +2020,9 @@ function tgChar(M,lk,V,opt,u,mini,back,F,SPc,FU,BOT){
     return sil(a,o,add)+sil(b,o+10,add)+`<mask id="${rg}" ${AREA}>${P(W,'#fff')}${N(0)}</mask><mask id="${rd}" ${AREA}>${P(W+22,'#fff')}${N(12)}</mask>`
       +`<g${ct}><g mask="url(#${b})"><g mask="url(#${rd})"><rect x="-40" y="-40" width="1463" height="1931" fill="${TK}"/></g></g>`
       +`<g mask="url(#${a})"><g mask="url(#${rg})">${inner}</g></g></g>`};
+  // estampa do logo da Forja (chama + barra), centro (x,y), largura ~100*k; cor da estampa c, miolo da chama na cor da peça b
+  const LOGO=(x,y,k,c,b)=>`<g transform="translate(${x-50*k} ${y-51*k}) scale(${k})"><path d="M50 4 C58 20 77 30 77 55 C77 73 65 84 50 84 C35 84 23 73 23 55 C23 43 29 35 36 28 C36.5 37 40 43 45.5 45.5 C41.5 31 43.5 16 50 4 Z" fill="${c}"/><path d="M50 38 C54.5 48 62 53 62 64 C62 72.5 56.5 78.5 50 78.5 C43.5 78.5 38 72.5 38 64 C38 58 41.5 53.5 44.5 50 C45.5 55.5 48 58 50.5 58.5 C48.5 52 48.5 45 50 38 Z" fill="${b}"/><g fill="${c}"><rect x="16" y="84" width="68" height="7.5" rx="3.5"/><rect x="5" y="76" width="8" height="23" rx="3"/><rect x="14" y="80" width="6.5" height="15" rx="2.5"/><rect x="87" y="76" width="8" height="23" rx="3"/><rect x="79.5" y="80" width="6.5" height="15" rx="2.5"/></g></g>`;
+  const emC=c=>c==='#F4F4F8'||c==='#FFC83D'?'#FF6A33':'#FBFBFD';
   const shadeIn=(d,col,sc,W,drop)=>`<rect x="-40" y="-40" width="1463" height="1931" fill="${sc}"/><path d="${d}" fill="${col}" stroke="${col}" stroke-width="${W}" stroke-linejoin="round" transform="translate(24,-14)"/>`+(drop?`<path d="${d}" fill="${col}" stroke="${col}" stroke-width="${W}" stroke-linejoin="round" transform="translate(24,${drop-14})"/>`:'');
   if(bt!=='short'){const k=bt==='bermuda'?'bermuda':bt==='legging'?'legging':'calca',dl=path(C[k]),dh=path(C.hip),bS=shade(BOT,-.3),bL=shade(BOT,.18),d=dh+' '+dl;
     const o=bt==='legging'?0:bt==='calca'?8:10, W=bt==='legging'?30:40;
@@ -2027,7 +2030,7 @@ function tgChar(M,lk,V,opt,u,mini,back,F,SPc,FU,BOT){
       +`<rect x="0" y="930" width="1383" height="${back?62:60}" fill="${shade(BOT,-.12)}"/><path d="M0 ${back?992:990} H1383" stroke="${bS}" stroke-width="7"/>`
       +(bt==='legging'?`<path d="M${back?560:566} 1010 L${back?548:552} 1700 M${back?822:816} 1010 L${back?834:830} 1700" stroke="${bL}" stroke-width="10" opacity=".6"/>`:'')
       +(bt==='calca'?`<path d="M470 1010 L456 1720 M912 1010 L926 1720" stroke="${bL}" stroke-width="12" opacity=".5"/>`:'')
-      +`<path d="M691 ${back?996:994} L691 1150" stroke="${bS}" stroke-width="7"/>`,null,dh+(back&&R.R.tp?' '+path(R.R.tp):''));
+      +`<path d="M691 ${back?996:994} L691 1150" stroke="${bS}" stroke-width="7"/>`+(back?'':`<g opacity=".85">${LOGO(F?Math.round(tgFem(560,1080)):560,1080,.42,emC(BOT),BOT)}</g>`),null,dh+(back&&R.R.tp?' '+path(R.R.tp):''));
   }
   const top=tp==='top'?(F?'top':null):tp, NECK=back?[691,400,150,110]:[691,420,F?118:135,100];
   // ombros lisos para as cabeças desenhadas (a arte tem o contorno da juba do tigre ali)
@@ -2044,13 +2047,13 @@ function tgChar(M,lk,V,opt,u,mini,back,F,SPc,FU,BOT){
           +`<ellipse cx="${fx(cx-k*-18,y1-40)}" cy="${y1-40}" rx="34" ry="18" fill="${tL}" opacity=".55" transform="rotate(${k*-14} ${fx(cx-k*-18,y1-40)} ${y1-40})"/>`}
       g+=`<path d="M691 ${ub-hb-70} L691 ${ub-hb}" stroke="${tD}" stroke-width="7" stroke-linecap="round"/>`}
     else g+=`<path d="M${fx(586,560)} 560 Q691 ${ub-150} 691 ${ub-hb} M${fx(796,560)} 560 Q691 ${ub-150} 691 ${ub-hb}" fill="none" stroke="${tD}" stroke-width="7" stroke-linecap="round"/>`;
-    g+=`<rect x="0" y="${ub-hb}" width="1383" height="${hb}" fill="${bd}"/><path d="M0 ${ub-hb+12} H1383" stroke="${tL}" stroke-width="5" opacity=".5"/><path d="M0 ${ub-hb} H1383" stroke="${TK}" stroke-width="8"/><path d="M0 ${ub-6} H1383" stroke="${TK}" stroke-width="12"/>`;
+    g+=`<rect x="0" y="${ub-hb}" width="1383" height="${hb}" fill="${bd}"/><path d="M0 ${ub-hb+12} H1383" stroke="${tL}" stroke-width="5" opacity=".5"/><path d="M0 ${ub-hb} H1383" stroke="${TK}" stroke-width="8"/><path d="M0 ${ub-6} H1383" stroke="${TK}" stroke-width="12"/>`+LOGO(691,ub-hb/2-1,.32,emC(bd),bd);
     s+=`<clipPath id="tgtc${u}"><rect x="-40" y="-40" width="1463" height="${ub+40}"/></clipPath>`+wear('t',d,tank,2,W,g,`tgtc${u}`,null,NECK,0,SH);
   }
   else if(top){const d=path(C[top]),tS=shade(tank,-.22),W=top==='moletom'?40:44;
     let g=shadeIn(d,tank,tS,W,14);
     if(F&&!back){const fx=(x,y)=>Math.round(tgFem(x,y));g+=`<path d="M${fx(566,690)} 690 C${fx(600,742)} 742 ${fx(660,744)} 744 ${fx(684,712)} 712 M${fx(698,712)} 712 C${fx(722,744)} 744 ${fx(782,742)} 742 ${fx(816,690)} 690" fill="none" stroke="${shade(tank,-.3)}" stroke-width="8" stroke-linecap="round"/>`}
-    if(!back){const em=tank==='#F4F4F8'?'#FF6A33':'#FBFBFD';g+=`<path d="M792 640 l26 -6 l-14 22 l24 -4 l-40 40 l12 -28 l-22 4 Z" fill="${em}" opacity=".9"/>`}
+    g+=back?`<g opacity=".92">${LOGO(691,660,1.5,emC(tank),tank)}</g>`:`<g opacity=".92">${LOGO(F?Math.round(tgFem(800,650)):800,655,.8,emC(tank),tank)}</g>`;
     s+=wear('t',d,tank,top==='moletom'?8:3,W,g,null,null,NECK,14,SH);
   }
   if(acc.has('cinto'))s+=ol(path(C.belt),'#6B3E26',10)+(back?'':`<rect x="668" y="${back?990:985}" width="46" height="40" rx="6" fill="#F2C230" stroke="${TK}" stroke-width="8"/>`);

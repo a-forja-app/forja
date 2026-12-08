@@ -67,6 +67,7 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - Roupas (`tgChar`, bloco ROUPAS): cada peça = (forma da peça engordada) ∩ (silhueta do próprio corpo `#tgb{u}`, via filtro `sil`). Assim seguem
   músculos, espécie e feminino. `wear(k,d,cor,o,W,inner,cut,add,neck,drop,sh)`: `add` soma áreas sem pele na arte (quadril sob o short, remendo da cauda
   `R.R.tp` nas costas), `neck` = elipse da gola, `sh` = ombro liso para cabeças desenhadas, com calça a blusa é cortada abaixo do cós (y 980, só no tronco).
+  Estampa do logo (chama + barra): `LOGO(x,y,escala,cor,miolo)`, cor por `emC(cor da peça)`; peito e costas das blusas, elástico do top, coxa da calça.
 - `tgChar`: corpo + pescoço (`tgNeck`, no lugar da juba do tigre) + pés descalços/chinelo (`tgFeet`, desenhados POR BAIXO do corpo com a largura do tornozelo da arte; a arte é cortada em y 1600 e tênis/meia somem pela máscara `hide:'hw'`) + roupas (`TOPS`/`BOTTOMS`, seguem o crescimento)
   + acessórios + cauda da espécie (`tgTail`; tigre/gata/touro usam a cauda da arte) + cabeça (`tgHead`) + acessórios da cabeça (`tgHeadAcc`, pelas âncoras
   `a={cx,top,fy,hw,eyes,er,ears}` que cada cabeça devolve). Tigre e gata usam a cabeça da arte e `TIGER_FACE` (sad/neutral/happy); as outras cabeças
