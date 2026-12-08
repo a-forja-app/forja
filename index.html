@@ -2005,41 +2005,53 @@ function tgChar(M,lk,V,opt,u,mini,back,F,SPc,FU,BOT){
   const tp=lk.top||'regata',bt=lk.bottom||'short',acc=new Set(lk.acc||[]),tank=lk.tank||TANKS[0];
   const ex={F,noHead:!artHead,keepTail,redrawTail:true,hide:(bt!=='short'?'s':'')+(pal.bare?'hw':'')};
   const R=tgMorph(back,M,pal,mood,u,mini,ex),C=R.R.C,path=R.path;
-  let s=(pal.bare?tgFeet(back,pal,lk.shoe,F,sp,u):'')+R.svg;
+  let s=(pal.bare?tgFeet(back,pal,lk.shoe,F,sp,u):'')+`<g id="tgb${u}">${R.svg}</g>`;
   if(!artHead)s+=tgNeck(back,pal.fur);
   const ol=(d,fill,w)=>`<path d="${d}" fill="${fill}" stroke="${TK}" stroke-width="${w||12}" stroke-linejoin="round"/>`;
-  // ROUPAS
-  if(bt!=='short'){const k=bt==='bermuda'?'bermuda':bt==='legging'?'legging':'calca',dl=path(C[k]),dh=path(C.hip),bS=shade(BOT,-.3),bL=shade(BOT,.18);
-    // quadril + pernas como uma peça só: contorno das duas e depois o recheio por cima (some a emenda)
-    s+=`<clipPath id="tgpc${u}"><path d="${dh}"/><path d="${dl}"/></clipPath>`+ol(dh,BOT,14)+ol(dl,BOT,14)+`<path d="${dh}" fill="${BOT}"/><path d="${dl}" fill="${BOT}"/>`;
-    s+=`<g clip-path="url(#tgpc${u})"><path d="${dl}" fill="${bS}" transform="translate(-30,0)" opacity=".5"/><rect x="0" y="930" width="1383" height="${back?62:60}" fill="${bS}"/><path d="M0 ${back?992:990} H1383" stroke="${TK}" stroke-width="8"/>`
-      +(bt==='legging'?`<path d="M${back?560:566} 1010 L${back?548:552} 1700 M${back?822:816} 1010 L${back?834:830} 1700" stroke="${bL}" stroke-width="10" opacity=".7"/>`:'')
-      +(bt==='calca'?`<path d="M470 1010 L456 1720 M912 1010 L926 1720" stroke="${bL}" stroke-width="12" opacity=".6"/>`:'')
-      +`<path d="M691 ${back?996:994} L691 1150" stroke="${bS}" stroke-width="7"/></g>`;
-    if(bt==='bermuda')s+=`<g clip-path="url(#tgpc${u})"><path d="${dl}" fill="none" stroke="${bS}" stroke-width="22" transform="translate(0,-6)" opacity=".0"/></g>`;
+  // ROUPAS: cada peça = (forma da peça, engordada) ∩ (silhueta do próprio corpo, um pouco maior). Assim ela acompanha
+  // o tamanho de cada músculo e de cada personagem. A silhueta vem do corpo desenhado (filtro: tudo vira branco, depois engorda/afina).
+  const AREA='maskUnits="userSpaceOnUse" x="-40" y="-40" width="1463" height="1931"';
+  const sil=(id,r,add)=>`<filter id="${id}f" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1463" height="1931" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 60 0"/><feGaussianBlur stdDeviation="7"/><feComponentTransfer><feFuncA type="linear" slope="8" intercept="-3.6"/></feComponentTransfer>${r?`<feMorphology operator="${r>0?'dilate':'erode'}" radius="${Math.abs(r)}"/>`:''}</filter><mask id="${id}" ${AREA}><use href="#tgb${u}" filter="url(#${id}f)"/>${add?`<path d="${add}" fill="#fff" stroke="#fff" stroke-width="${12+2*Math.max(0,r)}" stroke-linejoin="round"/>`:''}</mask>`;
+  const wear=(k,d,col,o,W,inner,cut,add,neck,drop,sh)=>{const a=`tgw${k}a${u}`,b=`tgw${k}b${u}`,rg=`tgw${k}r${u}`,rd=`tgw${k}d${u}`,ct=cut?` clip-path="url(#${cut})"`:'';
+    // gola lisa: uma elipse tira o recorte do pescoço (a silhueta ali é serrilhada); drop = barra mais comprida (cobre o cós)
+    const P=(w,c)=>`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`+(drop?`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" transform="translate(0,${drop})"/>`:'');
+    const N=g=>(bt!=='short'&&k==='t'?`<rect x="420" y="${980-g}" width="543" height="1000" fill="#000"/>`:'')+(neck?`<ellipse cx="${neck[0]}" cy="${neck[1]}" rx="${neck[2]-g}" ry="${neck[3]-g}" fill="#000"/>`:'')+(sh?`<path d="${sh.cut}" fill="#000" transform="translate(0,${-g})"/>`:'');
+    if(sh)add=(add?add+' ':'')+sh.add;
+    return sil(a,o,add)+sil(b,o+10,add)+`<mask id="${rg}" ${AREA}>${P(W,'#fff')}${N(0)}</mask><mask id="${rd}" ${AREA}>${P(W+22,'#fff')}${N(12)}</mask>`
+      +`<g${ct}><g mask="url(#${b})"><g mask="url(#${rd})"><rect x="-40" y="-40" width="1463" height="1931" fill="${TK}"/></g></g>`
+      +`<g mask="url(#${a})"><g mask="url(#${rg})">${inner}</g></g></g>`};
+  const shadeIn=(d,col,sc,W,drop)=>`<rect x="-40" y="-40" width="1463" height="1931" fill="${sc}"/><path d="${d}" fill="${col}" stroke="${col}" stroke-width="${W}" stroke-linejoin="round" transform="translate(24,-14)"/>`+(drop?`<path d="${d}" fill="${col}" stroke="${col}" stroke-width="${W}" stroke-linejoin="round" transform="translate(24,${drop-14})"/>`:'');
+  if(bt!=='short'){const k=bt==='bermuda'?'bermuda':bt==='legging'?'legging':'calca',dl=path(C[k]),dh=path(C.hip),bS=shade(BOT,-.3),bL=shade(BOT,.18),d=dh+' '+dl;
+    const o=bt==='legging'?0:bt==='calca'?8:10, W=bt==='legging'?30:40;
+    s+=wear('p',d,BOT,o,W,shadeIn(d,BOT,bS,W)
+      +`<rect x="0" y="930" width="1383" height="${back?62:60}" fill="${shade(BOT,-.12)}"/><path d="M0 ${back?992:990} H1383" stroke="${bS}" stroke-width="7"/>`
+      +(bt==='legging'?`<path d="M${back?560:566} 1010 L${back?548:552} 1700 M${back?822:816} 1010 L${back?834:830} 1700" stroke="${bL}" stroke-width="10" opacity=".6"/>`:'')
+      +(bt==='calca'?`<path d="M470 1010 L456 1720 M912 1010 L926 1720" stroke="${bL}" stroke-width="12" opacity=".5"/>`:'')
+      +`<path d="M691 ${back?996:994} L691 1150" stroke="${bS}" stroke-width="7"/>`,null,dh+(back&&R.R.tp?' '+path(R.R.tp):''));
   }
-  const top=tp==='top'?(F?'top':null):tp;
+  const top=tp==='top'?(F?'top':null):tp, NECK=back?[691,400,150,110]:[691,420,F?118:135,100];
+  // ombros lisos para as cabeças desenhadas (a arte tem o contorno da juba do tigre ali)
+  const SH=(()=>{if(artHead)return null;const X=(x,y)=>F?Math.round(tgFem(x,y)):x,y0=back?505:500;
+    const c=`C${X(330,560)} 560 ${X(420,y0+15)} ${y0+15} ${X(560,y0)} ${y0} L${X(822,y0)} ${y0} C${X(963,y0+15)} ${y0+15} ${X(1053,560)} 560 ${X(1083,640)} 640`;
+    return{cut:`M-40 -40 H1423 V640 L${X(1083,640)} 640 C${X(1053,560)} 560 ${X(963,y0+15)} ${y0+15} ${X(822,y0)} ${y0} L${X(560,y0)} ${y0} C${X(420,y0+15)} ${y0+15} ${X(330,560)} 560 ${X(300,640)} 640 L-40 640 Z`,
+      add:`M${X(430,y0+40)} ${y0+40} C${X(470,y0+8)} ${y0+8} ${X(520,y0)} ${y0} ${X(560,y0)} ${y0} L${X(822,y0)} ${y0} C${X(862,y0)} ${y0} ${X(912,y0+8)} ${y0+8} ${X(952,y0+40)} ${y0+40} L${X(952,700)} 700 L${X(430,700)} 700 Z`}})();
   if(top==='top'){const d=path(C.regata),ub=back?Math.round(800+40*(R.g.costas||0)):Math.round(752+46*(R.g.peito||0)),tS=shade(tank,-.25),tD=shade(tank,-.42),tL=shade(tank,.28),bd=shade(tank,-.32);
-    const fx=(x,y)=>F?Math.round(tgFem(x,y)):x,hb=44;
-    // top esportivo: mesma peça da regata cortada embaixo do peito, com volume, costura central e elástico
-    let g=`<path d="${d}" fill="${tS}" transform="translate(-34,0)"/><path d="${d}" fill="${tank}" transform="translate(22,-14)"/>`;
+    const fx=(x,y)=>F?Math.round(tgFem(x,y)):x,hb=44,W=44;
+    // top esportivo: a regata cortada embaixo do peito, com volume, costura central e elástico
+    let g=shadeIn(d,tank,tS,W);
     if(!back){for(const k of[-1,1]){const cx=691+k*94,r=84,y1=ub-hb-58,y2=ub-hb-4;
         g+=`<path d="M${fx(cx-r,y1)} ${y1} C${fx(cx-r*.8,y2+4)} ${y2+4} ${fx(cx+r*.8,y2+4)} ${y2+4} ${fx(cx+r,y1)} ${y1} C${fx(cx+r*.6,y2-22)} ${y2-22} ${fx(cx-r*.6,y2-22)} ${y2-22} ${fx(cx-r,y1)} ${y1} Z" fill="${tD}" opacity=".55"/>`
           +`<ellipse cx="${fx(cx-k*-18,y1-40)}" cy="${y1-40}" rx="34" ry="18" fill="${tL}" opacity=".55" transform="rotate(${k*-14} ${fx(cx-k*-18,y1-40)} ${y1-40})"/>`}
       g+=`<path d="M691 ${ub-hb-70} L691 ${ub-hb}" stroke="${tD}" stroke-width="7" stroke-linecap="round"/>`}
     else g+=`<path d="M${fx(586,560)} 560 Q691 ${ub-150} 691 ${ub-hb} M${fx(796,560)} 560 Q691 ${ub-150} 691 ${ub-hb}" fill="none" stroke="${tD}" stroke-width="7" stroke-linecap="round"/>`;
-    g+=`<rect x="0" y="${ub-hb}" width="1383" height="${hb}" fill="${bd}"/><path d="M0 ${ub-hb+12} H1383" stroke="${tL}" stroke-width="5" opacity=".5"/><path d="M0 ${ub-hb} H1383" stroke="${TK}" stroke-width="8"/>`;
-    s+=`<clipPath id="tgtc${u}"><rect width="1383" height="${ub}"/></clipPath><clipPath id="tgtr${u}"><path d="${d}"/></clipPath><g clip-path="url(#tgtc${u})">`
-      +ol(d,tank,13)+`<g clip-path="url(#tgtr${u})">${g}</g><path d="${d}" fill="none" stroke="${TK}" stroke-width="13" stroke-linejoin="round"/><path d="M0 ${ub-5} H1383" stroke="${TK}" stroke-width="12" clip-path="url(#tgtr${u})"/></g>`;
+    g+=`<rect x="0" y="${ub-hb}" width="1383" height="${hb}" fill="${bd}"/><path d="M0 ${ub-hb+12} H1383" stroke="${tL}" stroke-width="5" opacity=".5"/><path d="M0 ${ub-hb} H1383" stroke="${TK}" stroke-width="8"/><path d="M0 ${ub-6} H1383" stroke="${TK}" stroke-width="12"/>`;
+    s+=`<clipPath id="tgtc${u}"><rect x="-40" y="-40" width="1463" height="${ub+40}"/></clipPath>`+wear('t',d,tank,2,W,g,`tgtc${u}`,null,NECK,0,SH);
   }
-  else if(top){const d=path(C[top]),tS=shade(tank,-.22);
-    s+=`<clipPath id="tgcl${u}"><path d="${d}"/></clipPath>`+ol(d,tank);
-    // sombra do lado esquerdo e dobras, para não ficar chapado
-    s+=`<g clip-path="url(#tgcl${u})" opacity=".55"><path d="${d}" fill="${tS}" transform="translate(-34,0)"/><path d="${d}" fill="${tank}" transform="translate(22,-14)"/></g>`;
-    s+=`<path d="${d}" fill="none" stroke="${TK}" stroke-width="12" stroke-linejoin="round"/>`;
-    if(F&&top!=='top'&&!back){const fx=(x,y)=>Math.round(tgFem(x,y));s+=`<path d="M${fx(566,690)} 690 C${fx(600,742)} 742 ${fx(660,744)} 744 ${fx(684,712)} 712 M${fx(698,712)} 712 C${fx(722,744)} 744 ${fx(782,742)} 742 ${fx(816,690)} 690" fill="none" stroke="${shade(tank,-.3)}" stroke-width="8" stroke-linecap="round"/>`}
-    if(top==='top'&&!back){const fx=(x,y)=>Math.round(tgFem(x,y));s+=`<path d="M${fx(560,700)} 700 C${fx(600,745)} 745 ${fx(660,748)} 748 ${fx(685,712)} 712 M${fx(697,712)} 712 C${fx(722,748)} 748 ${fx(782,745)} 745 ${fx(822,700)} 700" fill="none" stroke="${shade(tank,-.4)}" stroke-width="8" stroke-linecap="round"/>`}
-    if(top!=='top'&&!back){const em=tank==='#F4F4F8'?'#FF6A33':'#FBFBFD';s+=`<path d="M792 640 l26 -6 l-14 22 l24 -4 l-40 40 l12 -28 l-22 4 Z" fill="${em}" opacity=".9"/>`}
+  else if(top){const d=path(C[top]),tS=shade(tank,-.22),W=top==='moletom'?40:44;
+    let g=shadeIn(d,tank,tS,W,14);
+    if(F&&!back){const fx=(x,y)=>Math.round(tgFem(x,y));g+=`<path d="M${fx(566,690)} 690 C${fx(600,742)} 742 ${fx(660,744)} 744 ${fx(684,712)} 712 M${fx(698,712)} 712 C${fx(722,744)} 744 ${fx(782,742)} 742 ${fx(816,690)} 690" fill="none" stroke="${shade(tank,-.3)}" stroke-width="8" stroke-linecap="round"/>`}
+    if(!back){const em=tank==='#F4F4F8'?'#FF6A33':'#FBFBFD';g+=`<path d="M792 640 l26 -6 l-14 22 l24 -4 l-40 40 l12 -28 l-22 4 Z" fill="${em}" opacity=".9"/>`}
+    s+=wear('t',d,tank,top==='moletom'?8:3,W,g,null,null,NECK,14,SH);
   }
   if(acc.has('cinto'))s+=ol(path(C.belt),'#6B3E26',10)+(back?'':`<rect x="668" y="${back?990:985}" width="46" height="40" rx="6" fill="#F2C230" stroke="${TK}" stroke-width="8"/>`);
   if(acc.has('munhequeira')&&tp!=='moletom')s+=ol(path(C.wb),tank,10);
