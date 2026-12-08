@@ -66,6 +66,9 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   `tgPal(lk,...)` monta as cores; `tgCols` recolore por etiqueta; `tgFem(x,y)` afina ombros/cintura e alarga quadril (feminino; também busto em `tgChar`).
 - DESLIGADO por enquanto (`CLOTHES_ON=false` antes de `charSVG`): todos desenhados de short, sem acessórios, feminino com top esportivo; o editor só mostra
   cor do top (feminino), cor do short e calçado. As escolhas antigas ficam salvas no look. Blusas/calças/acessórios não encaixavam bem na arte.
+- Top feminino (`top==='top'`): frente = `TOPF` ([brilho relativo, caminho no espaço da frente forte], tirado da arte vetorizada da coelha que o usuário mandou),
+  preparado em `R.R.TP` (e `R.R.TL` = ponto do logo) e recolorido pela cor escolhida (`tank`); segue o crescimento e `tgFem`. Costas = nadador
+  (forma `C.regata` com recorte `sh.cut`, faixa inferior e logo). `tgFem` aproxima braços/ombros das proporções dessa arte.
 - Roupas (`tgChar`, bloco ROUPAS): cada peça = (forma da peça engordada) ∩ (silhueta do próprio corpo `#tgb{u}`, via filtro `sil`). Assim seguem
   músculos, espécie e feminino. `wear(k,d,cor,o,W,inner,cut,add,neck,drop,sh)`: `add` soma áreas sem pele na arte (quadril sob o short, remendo da cauda
   `R.R.tp` nas costas), `neck` = elipse da gola, `sh` = ombro liso para cabeças desenhadas, com calça a blusa é cortada abaixo do cós (y 980, só no tronco).
