@@ -88,6 +88,9 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
   não depender da base estar carregada. Itens antigos `[id, qtd]` são convertidos por `mealItems()`.
 - Bases: `FOODS` (porções médias, inclui suplementos genéricos), `data/taco.json` (TACO, 591 alimentos, gerado de raulfdm/taco-api, MIT),
   Open Food Facts (código de barras via `/api/v2/product`, busca por nome via search.openfoodfacts.org) e `P.myFoods` (criados pelo usuário).
+- Busca (`searchFoods`): ignora palavras como "de/com" (`FSTOP`), aceita plural e sinônimos (`FSYN`: empanado = milanesa, aipim = mandioca…) e
+  joga itens crus da TACO para baixo. Com 3+ letras, `queueOff` busca também na Open Food Facts (0,7 s depois de digitar, cache `offCache`) e mostra
+  "Produtos de marca" abaixo; ao escolher um, ele vai para `P.myFoods`. `FOODS` tem ~180 itens sem marca (inclui pratos prontos, categoria `prato`).
 - Campos decimais usam `type="text" inputmode="decimal"` (vírgula funciona no iPhone).
 
 ## Lembretes (Web Push)
