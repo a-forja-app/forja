@@ -80,7 +80,7 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - Registro do dia: `P.today.acts=[{id,a,min,km,lv,nm,upd}]` (exclusões em `P.today.actDel`; `mergeToday` junta por id, vence `upd` maior).
   `P.today.liftMin` = duração da musculação (MET `LIFT_MET`). Gasto: `actKcal(a,kg)` = MET × peso × horas; corrida/esteira/caminhada/bike com
   distância usam o ritmo (`ASPD`). `choicesFromToday` devolve `acts`, `actMin`, `burn`, `cardio` (minutos que contam para a missão de cardio).
-- Atividade ≥ 5 min conta (`actOk`); ≥ 20 min no total = dia treinado; dá XP aos músculos por `actWork`. `t.cardio` antigo vira atividade `legacy` em `migrate`.
+- Atividade ≥ 5 min conta (`actOk`); ≥ 20 min no total = dia treinado; dá XP aos músculos por `actWork` (proporcional ao tempo, sem limite). `t.cardio` antigo vira atividade `legacy` em `migrate`.
 - Ao fechar o dia, `recordActs` grava em `P.actLog` (Evolução → cartão Atividades, `renderActEvo`).
 
 ## Alimentação
