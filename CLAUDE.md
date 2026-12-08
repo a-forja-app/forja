@@ -74,6 +74,15 @@ https://a-forja-app.github.io/forja/ a partir da branch `main` (raiz). Backend: 
 - `P.lookV<2` mostra o convite "Novos personagens" (Hoje e Perfil) até a pessoa tocar em "Pronto, é esse".
 - XP do músculo aparece na hora (prévia do dia); o tamanho muda ao fechar o dia (`processDay`).
 
+## Cardio, aulas e esportes
+- `ACTS` (catálogo: cardio, aulas como Tônus/Velocity/Hot Sculpt/spinning, lutas, pilates/yoga, esportes coletivos e individuais, `outra` com nome livre),
+  categorias em `ACAT`. Cada um tem `met:[leve,moderada,intensa]` (Compendium of Physical Activities 2024), `km` (registra distância) e `m` (músculos).
+- Registro do dia: `P.today.acts=[{id,a,min,km,lv,nm,upd}]` (exclusões em `P.today.actDel`; `mergeToday` junta por id, vence `upd` maior).
+  `P.today.liftMin` = duração da musculação (MET `LIFT_MET`). Gasto: `actKcal(a,kg)` = MET × peso × horas; corrida/esteira/caminhada/bike com
+  distância usam o ritmo (`ASPD`). `choicesFromToday` devolve `acts`, `actMin`, `burn`, `cardio` (minutos que contam para a missão de cardio).
+- Atividade ≥ 5 min conta (`actOk`); ≥ 20 min no total = dia treinado; dá XP aos músculos por `actWork`. `t.cardio` antigo vira atividade `legacy` em `migrate`.
+- Ao fechar o dia, `recordActs` grava em `P.actLog` (Evolução → cartão Atividades, `renderActEvo`).
+
 ## Alimentação
 - Item de refeição: `[id, quantidade, info]`; `info` guarda nome, base (`u:'p'` porções ou `u:'g'` gramas por 100 g) e macros, para o registro
   não depender da base estar carregada. Itens antigos `[id, qtd]` são convertidos por `mealItems()`.
